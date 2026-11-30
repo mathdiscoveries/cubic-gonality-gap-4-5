@@ -1,0 +1,38 @@
+# Simple Cubic Graphs with Divisorial Gonality 4 and Multiplicity-Free Gonality 5: Complete Order Characterization
+
+Pure core Lean 4 (zero Mathlib imports, `leanprover/lean4:v4.35.0`) formalization settling Question 5.9 of Frances Dean, Max Everett, and Ralph Morrison (*Electronic Journal of Graph Theory and Applications* 11(2), 2023, 357–380; `doi:10.5614/ejgta.2023.11.2.2`, `arXiv:2107.12955`) with a complete order characterization for finite simple connected 3-regular (cubic) graphs.
+
+- **Author / Maintainer:** Tyler B. Hughes
+- **Main Result Coverage (G11):** Main results: 6 of 6 in Lean (100%); abstract claims: 6 of 6 in Lean (100%) · 0 by certificate · 0 by written proof only (`250` public theorems verified in `CubicGonalityGap45/Verify.lean`, zero `sorry`, zero `native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only).
+- **Companion page:** https://mathdiscoveries.org/results/cubic-gonality-gap-4-5
+- **Repository:** https://github.com/mathdiscoveries/cubic-gonality-gap-4-5
+- **License:** Apache-2.0
+
+## Main Formalized Theorems (`Challenge.lean` <-> `Solution.lean`)
+
+`Challenge.lean` is the frozen specification (`Spec.lean` in the companion paper), and `CubicGonalityGap45/Sanity.lean` holds the 23 positive and 23 negative definition calibration tests together with the `K_4` non-vacuity witness for `claim4_no_gap_below_12`. All six compared theorems live in `namespace CubicGonalityGap45` and match `Challenge.lean` via kernel-Expr Comparator:
+
+1. `CubicGonalityGap45.claim1_witness_W`: The 12-vertex simple graph `graphW 0` is connected and 3-regular, with `gon(W_0) = 4` and `mfgon(W_0) = 5`.
+2. `CubicGonalityGap45.claim2_family_W`: For every natural number `t`, the diamond-chain graph `graphW t` on `12 + 4t` vertices is connected and 3-regular, with `gon(W_t) = 4` and `mfgon(W_t) = 5`.
+3. `CubicGonalityGap45.claim3_family_X`: For every natural number `t`, the diamond-chain graph `graphX t` on `14 + 4t` vertices is connected and 3-regular, with `gon(X_t) = 4` and `mfgon(X_t) = 5`.
+4. `CubicGonalityGap45.claim4_no_gap_below_12`: Every simple connected 3-regular graph on fewer than 12 vertices satisfies `gon(G) = mfgon(G) <= 4` (verified exhaustively across all 27 isomorphism classes on `n in {4, 6, 8, 10}`).
+5. `CubicGonalityGap45.claim5_order_char_4_5`: There exists a simple connected 3-regular graph on `n` vertices with `gon(G) = 4` and `mfgon(G) = 5` if and only if `n` is even and `n >= 12`.
+6. `CubicGonalityGap45.claim6_order_char_any_gap`: There exists a simple connected 3-regular graph on `n` vertices with `gon(G) < mfgon(G)` if and only if `n` is even and `n >= 12`.
+
+## Scope, Related Formalizations, and Open Questions
+
+This formalization covers finite simple connected 3-regular graphs on `Fin n`. Separate from this package (and not counted among its Lean results), the companion manuscript reports an exhaustive computation over all 120 isomorphism classes of connected loopless cubic multigraphs on at most 10 vertices (`93` non-simple), finding `gon(G) = mfgon(G) <= 4` on every class. A Lean proof of that multigraph extension, cubic gap families with `gon(G) >= 5`, whether `mfgon(G) <= gon(G) + 1` holds for all 3-regular graphs, and uniqueness of the positive-rank degree-4 class outside `W_t` and `X_t` remain open.
+
+An earlier public Lean 4 benchmark statement of Dean–Everett–Morrison Question 5.9 (left unproved with `sorry`) appears in `cmu-l3/reuF2F` (`https://github.com/cmu-l3/reuF2F/blob/main/lean/reuF2F/dean2023multiplicity.lean`). This package proves the question affirmatively in its own self-contained pure-core definitions (`claim1_witness_W`, `claim6_order_char_any_gap`) and has not been checked against the `reuF2F` statement or definitions.
+
+## Build and Verification
+
+```bash
+lake build
+lake env lean CubicGonalityGap45/Verify.lean
+lake env lean CubicGonalityGap45/Sanity.lean
+```
+
+## Provenance and Review Status
+
+Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.

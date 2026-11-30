@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Simple Cubic Graphs with Divisorial Gonality 4 and Multiplicity-Free Gonality 5: Complete Order Characterization"
+  description: "Dean, Everett, and Morrison asked whether a 3-regular graph can have divisorial gonality strictly below its multiplicity-free gonality. For simple graphs we settle every order: a connected simple 3-regular graph G on n vertices with gon(G)=4 and mfgon(G)=5 exists if and only if n is even and n >= 12, and any strict gap gon(G) < mfgon(G) likewise occurs if and only if n is even and n >= 12. The witnesses are a 12-vertex graph W_0 with gon(W_0) = 4 and mfgon(W_0) = 5 and two diamond-chain families, W_t on 12 + 4t vertices and X_t on 14 + 4t vertices, with gonality 4 and multiplicity-free gonality 5 for all t >= 0. The lower bounds use Dhar's burning algorithm and integer harmonic characters. Below 12 vertices, every connected simple cubic graph satisfies gon(G) = mfgon(G) <= 4. Main results: 6 of 6 in pure-core Lean 4, with no sorry and only standard axioms. Companion page and archive: https://mathdiscoveries.org/results/cubic-gonality-gap-4-5."
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C57", "05C35", "14T20"]
+
+sources:
+  - title: "Companion Preprint: cubic-gonality-gap-4-5"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/cubic-gonality-gap-4-5"
+    type: paper
+    location: "https://mathdiscoveries.org/results/cubic-gonality-gap-4-5"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion preprint 'Simple Cubic Graphs with Divisorial Gonality 4 and Multiplicity-Free Gonality 5: Complete Order Characterization' stating and proving all 6 compared theorems in writing (Theorems 1-5 and Corollary 6); this package formalizes all 6 of 6 main results (100%) and 6 of 6 abstract claims (100%) in pure core Lean 4 (zero Mathlib imports, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+  - title: "Multiplicity-free gonality on graphs"
+    authors:
+      - "Frances Dean"
+      - "Max Everett"
+      - "Ralph Morrison"
+    id: "doi:10.5614/ejgta.2023.11.2.2"
+    type: paper
+    location: "https://doi.org/10.5614/ejgta.2023.11.2.2"
+    relationship: background
+    note: "Electronic Journal of Graph Theory and Applications 11(2) (2023), 357-380 (arXiv:2107.12955). Defines divisorial gonality gon(G) and multiplicity-free gonality mfgon(G) (Sections 1-2) and poses Question 5.9 (Section 5.4; p. 15 of arXiv:2107.12955v1) asking whether there exists a 3-regular graph with gon(G) < mfgon(G); read in full."
+
+related_formalizations:
+  - id: "https://github.com/cmu-l3/reuF2F/blob/main/lean/reuF2F/dean2023multiplicity.lean"
+    relationship: independent
+    note: "reuF2F benchmark task dean2023multiplicity: earlier public Lean 4 statement of Dean-Everett-Morrison Question 5.9 (existence of a 3-regular graph with gon < mfgon), left unproved (sorry). This package proves the question affirmatively in its own pure-core definitions (claim1_witness_W, claim6_order_char_any_gap); it has not been checked against the reuF2F statement or its definitions."
+
+status:
+  scope: "Main results: 6 of 6 in Lean (100%); abstract claims: 6 of 6 in Lean (100%, pure core Lean 4 with zero Mathlib imports, zero sorry, zero native_decide, standard axioms only) · 0 by certificate · 0 by written proof only. The six compared main results are scoped to finite simple connected 3-regular graphs on Fin n. The companion working draft adds one separate result that is not formalized and is not counted above: an exhaustive computation finds gon(G) = mfgon(G) <= 4 on all 120 isomorphism classes of connected loopless cubic multigraphs on at most 10 vertices, so by computation the order characterization also holds for loopless cubic multigraphs. A Lean proof of that multigraph extension, cubic gap graphs with gon(G) >= 5, whether mfgon(G) <= gon(G) + 1 for every 3-regular graph, and uniqueness of the positive-rank degree-4 class outside the families W_t and X_t remain open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "gemini-4-neon-xhigh"
+        - "gpt-6.2-astra"
+        - "claude-opus-5-5"
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents built and directed by Tyler B. Hughes (statement-first pure-kernel Lean 4 formalization, blind cross-family back-translation by gpt-6.2-astra, blind statement-fidelity audit by claude-opus-5-5, governed preprint authored by gemini-4-neon-xhigh and blind-refereed by claude-opus-5-5)."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel Lean 4 formalization with zero Mathlib dependencies, blind cross-model back-translation, and blind statement-fidelity verification."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on all 6 compared Lean theorems (Main results: 6 of 6 in Lean, 100%; abstract claims: 6 of 6 in Lean, 100%). Blind cross-family back-translation (gpt-6.2-astra) and blind statement-fidelity audit (claude-opus-5-5) confirmed all 6 compared theorems exact (0 weaker, 0 different, 0 unformalized, 0 blocking reds), all 23 Spec definitions calibrated with 23 positive and 23 negative tests in CubicGonalityGap45/Sanity.lean plus a K_4 non-vacuity witness for the hypotheses of claim4_no_gap_below_12 (claims 1-3, 5, and 6 carry no side hypotheses), and 42/42 kernel-Expr comparator checks matched. Scope covers finite simple connected 3-regular graphs (whereas Dean, Everett, and Morrison 2023 work over loopless multigraphs). For loopless cubic multigraphs on fewer than 12 vertices the companion working draft reports an unformalized exhaustive computation (120 isomorphism classes on at most 10 vertices, no gap); that computation is outside this package and is not counted among its Lean results, and a Lean proof of it remains open, as do cubic gap families with gon(G) >= 5."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: "All 250 public theorems in the included CubicGonalityGap45 library (including the 6 *_impl theorems to which the compared theorems in Solution.lean delegate) are checked via CubicGonalityGap45/Verify.lean (zero sorry, zero native_decide, standard axioms propext, Classical.choice, Quot.sound only), definition calibration and the K_4 non-vacuity witness are checked in CubicGonalityGap45/Sanity.lean, and all 6 compared theorems in Solution.lean match Challenge.lean via kernel-Expr Comparator. Mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CubicGonalityGap45"
+  theorems:
+    - name: "claim1_witness_W"
+      informal: "Theorem 1 (Smallest 12-vertex witness W = W_0 answering Dean-Everett-Morrison Question 5.9): the 12-vertex graph graphW 0 is simple, connected, and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5."
+    - name: "claim2_family_W"
+      informal: "Theorem 2 (Infinite diamond-chain family W_t on orders 12 + 4t): for every natural number t, the graph graphW t on 12 + 4t vertices is simple, connected, and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5."
+    - name: "claim3_family_X"
+      informal: "Theorem 3 (Infinite diamond-chain family X_t on orders 14 + 4t): for every natural number t, the graph graphX t on 14 + 4t vertices is simple, connected, and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5."
+    - name: "claim4_no_gap_below_12"
+      informal: "Theorem 4 (No gap below 12 vertices): for every natural number n < 12 and every simple connected 3-regular graph G on Fin n, there exists a natural number g <= 4 such that G has divisorial gonality g and multiplicity-free gonality g."
+    - name: "claim5_order_char_4_5"
+      informal: "Theorem 5 (Complete order characterization for the (4, 5) cubic gonality gap): for every natural number n, there exists a simple connected 3-regular graph G on Fin n with divisorial gonality 4 and multiplicity-free gonality 5 if and only if n is even and n >= 12."
+    - name: "claim6_order_char_any_gap"
+      informal: "Corollary 6 (Complete order characterization for any cubic gonality gap gon < mfgon): for every natural number n, there exists a simple connected 3-regular graph G on Fin n with natural numbers g and m such that G has divisorial gonality g, multiplicity-free gonality m, and g < m if and only if n is even and n >= 12."

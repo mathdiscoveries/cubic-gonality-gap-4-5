@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CubicGonalityGap45.claim1_witness_W",
+    "CubicGonalityGap45.claim2_family_W",
+    "CubicGonalityGap45.claim3_family_X",
+    "CubicGonalityGap45.claim4_no_gap_below_12",
+    "CubicGonalityGap45.claim5_order_char_4_5",
+    "CubicGonalityGap45.claim6_order_char_any_gap"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

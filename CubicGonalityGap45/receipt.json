@@ -1,0 +1,1423 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "verify_file": "CubicGonalityGap45/Verify.lean",
+  "declarations_verified": 250,
+  "axioms_stdout_sha256": "2ecec34390f0dba9b7cedbc6afc58cf9b39314dd8d091f15a86b01f4747af123",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Spec.lean",
+      "line": 77,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubicGonalityGap45.LinEquiv",
+      "snippet": "\u2203 f : Fin n \u2192 Int, \u2200 v : Fin n, D' v = D v - laplacian G f v",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Spec.lean",
+      "line": 73,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubicGonalityGap45.laplacian",
+      "snippet": "sumFinInt n (fun u => if G.adj v u then f v - f u else 0)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 6,
+    "exact_lean_claims": 6,
+    "counts_by_fidelity": {
+      "exact": 6,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "6 of 6 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "2fefa22e8a07b3f520621a0b55a5b21151844e87610a41c774b13154f663ff58",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "CubicGonalityGap45.sumFin_congr": "\u2200 {n : Nat} {f g : Fin n \u2192 Nat},   (\u2200 (i : Fin n), Eq (f i) (g i)) \u2192 Eq (CubicGonalityGap45.sumFin n f) (CubicGonalityGap45.sumFin n g)",
+      "CubicGonalityGap45.sumFin_le_of_le": "\u2200 {n : Nat} {f g : Fin n \u2192 Nat},   (\u2200 (i : Fin n), instLENat.le (f i) (g i)) \u2192     instLENat.le (CubicGonalityGap45.sumFin n f) (CubicGonalityGap45.sumFin n g)",
+      "CubicGonalityGap45.sumFinInt_congr": "\u2200 {n : Nat} {f g : Fin n \u2192 Int},   (\u2200 (i : Fin n), Eq (f i) (g i)) \u2192 Eq (CubicGonalityGap45.sumFinInt n f) (CubicGonalityGap45.sumFinInt n g)",
+      "CubicGonalityGap45.Reachable.trans": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {u v w : Fin n},   CubicGonalityGap45.Reachable G u v \u2192 CubicGonalityGap45.Reachable G v w \u2192 CubicGonalityGap45.Reachable G u w",
+      "CubicGonalityGap45.Reachable.symm": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {u v : Fin n},   CubicGonalityGap45.Reachable G u v \u2192 CubicGonalityGap45.Reachable G v u",
+      "CubicGonalityGap45.isConnected_of_root": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (v0 : Fin n),   (\u2200 (v : Fin n), CubicGonalityGap45.Reachable G v0 v) \u2192 CubicGonalityGap45.IsConnected G",
+      "CubicGonalityGap45.linEquiv_fireSubset": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (S : Fin n \u2192 Bool) (D D' : Fin n \u2192 Int),   (\u2200 (v : Fin n),       Eq (D' v) (instHSub.hSub (D v) (CubicGonalityGap45.laplacian G (CubicGonalityGap45.subsetIndicator S) v))) \u2192     CubicGonalityGap45.LinEquiv G D D'",
+      "CubicGonalityGap45.iso_isConnected": "\u2200 {n : Nat} {G1 G2 : CubicGonalityGap45.SimpleGraph n} (\u03c3 \u03c4 : Fin n \u2192 Fin n),   (\u2200 (i : Fin n), Eq (\u03c4 (\u03c3 i)) i) \u2192     (\u2200 (j : Fin n), Eq (\u03c3 (\u03c4 j)) j) \u2192       (\u2200 (u v : Fin n), Eq (G1.adj u v) (G2.adj (\u03c3 u) (\u03c3 v))) \u2192         CubicGonalityGap45.IsConnected G1 \u2192 CubicGonalityGap45.IsConnected G2",
+      "CubicGonalityGap45.hasPosRank_of_scripts": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (D : Fin n \u2192 Int) (scripts : Fin n \u2192 Fin n \u2192 Int),   (\u2200 (v u : Fin n), Int.instLEInt.le 0 (instHSub.hSub (D u) (CubicGonalityGap45.laplacian G (scripts v) u))) \u2192     (\u2200 (v : Fin n), Int.instLEInt.le 1 (instHSub.hSub (D v) (CubicGonalityGap45.laplacian G (scripts v) v))) \u2192       CubicGonalityGap45.HasPosRank G D",
+      "CubicGonalityGap45.charJ_eq_zero_of_not_interior": "\u2200 (C : CubicGonalityGap45.ChainCore) (j : Nat) {n : Nat} (v : Fin n),   Not (CubicGonalityGap45.isInteriorOf C j v) \u2192 Eq (CubicGonalityGap45.charJ C j v) 0",
+      "CubicGonalityGap45.charJ_bounds": "\u2200 (C : CubicGonalityGap45.ChainCore) (j : Nat) {n : Nat} (v : Fin n),   Or (Eq (CubicGonalityGap45.charJ C j v) 1)     (Or (Eq (CubicGonalityGap45.charJ C j v) (-1)) (Eq (CubicGonalityGap45.charJ C j v) 0))",
+      "CubicGonalityGap45.certX_m_inj": "Eq   (CubicGonalityGap45.allM fun m1 =>     CubicGonalityGap45.allM fun m2 =>       (forall_prop_decidable fun a => Eq m1 m2).decide         (Eq (instHMod.hMod (instHMul.hMul 2487 m1) 470) (instHMod.hMod (instHMul.hMul 2487 m2) 470) \u2192 Eq m1 m2))   Bool.true",
+      "CubicGonalityGap45.forceNat_eq": "\u2200 {\u03b1 : Type} (n : Nat) (k : Nat \u2192 \u03b1), Eq (CubicGonalityGap45.forceNat n k) (k n)",
+      "CubicGonalityGap45.div4_effective": "\u2200 (n c0 c1 c2 c3 : Nat), CubicGonalityGap45.IsEffective (CubicGonalityGap45.div4 n c0 c1 c2 c3)",
+      "CubicGonalityGap45.swapFin_invol": "\u2200 {n : Nat} (a b : Nat) (ha : instLTNat.lt a n) (hb : instLTNat.lt b n) (v : Fin n),   Eq (CubicGonalityGap45.swapFin a b ha hb (CubicGonalityGap45.swapFin a b ha hb v)) v",
+      "CubicGonalityGap45.finNe": "\u2200 {n a b : Nat} {ha : instLTNat.lt a n} {hb : instLTNat.lt b n}, Ne a b \u2192 Ne \u27e8a, ha\u27e9 \u27e8b, hb\u27e9",
+      "CubicGonalityGap45.sumFin_zero": "\u2200 (n : Nat), Eq (CubicGonalityGap45.sumFin n fun x => 0) 0",
+      "CubicGonalityGap45.sumFin_add": "\u2200 {n : Nat} (f g : Fin n \u2192 Nat),   Eq (CubicGonalityGap45.sumFin n fun i => instHAdd.hAdd (f i) (g i))     (instHAdd.hAdd (CubicGonalityGap45.sumFin n f) (CubicGonalityGap45.sumFin n g))",
+      "CubicGonalityGap45.sumFin_const": "\u2200 (n c : Nat), Eq (CubicGonalityGap45.sumFin n fun x => c) (instHMul.hMul n c)",
+      "CubicGonalityGap45.sumFin_single": "\u2200 {n : Nat} (a : Fin n) (c : Nat), Eq (CubicGonalityGap45.sumFin n fun i => ite (Eq i a) c 0) c",
+      "CubicGonalityGap45.sumFin_swap": "\u2200 {m n : Nat} (f : Fin m \u2192 Fin n \u2192 Nat),   Eq (CubicGonalityGap45.sumFin m fun i => CubicGonalityGap45.sumFin n fun j => f i j)     (CubicGonalityGap45.sumFin n fun j => CubicGonalityGap45.sumFin m fun i => f i j)",
+      "CubicGonalityGap45.sumFin_of_triple": "\u2200 {n : Nat} {f : Fin n \u2192 Nat} (a b c : Fin n),   Ne a b \u2192     Ne a c \u2192       Ne b c \u2192         (\u2200 (i : Fin n), Eq (f i) (ite (Or (Eq i a) (Or (Eq i b) (Eq i c))) 1 0)) \u2192 Eq (CubicGonalityGap45.sumFin n f) 3",
+      "CubicGonalityGap45.sumFinInt_zero": "\u2200 (n : Nat), Eq (CubicGonalityGap45.sumFinInt n fun x => 0) 0",
+      "CubicGonalityGap45.sumFinInt_add": "\u2200 {n : Nat} (f g : Fin n \u2192 Int),   Eq (CubicGonalityGap45.sumFinInt n fun i => instHAdd.hAdd (f i) (g i))     (instHAdd.hAdd (CubicGonalityGap45.sumFinInt n f) (CubicGonalityGap45.sumFinInt n g))",
+      "CubicGonalityGap45.sumFinInt_sub": "\u2200 {n : Nat} (f g : Fin n \u2192 Int),   Eq (CubicGonalityGap45.sumFinInt n fun i => instHSub.hSub (f i) (g i))     (instHSub.hSub (CubicGonalityGap45.sumFinInt n f) (CubicGonalityGap45.sumFinInt n g))",
+      "CubicGonalityGap45.sumFinInt_neg": "\u2200 {n : Nat} (f : Fin n \u2192 Int),   Eq (CubicGonalityGap45.sumFinInt n fun i => Int.instNegInt.neg (f i))     (Int.instNegInt.neg (CubicGonalityGap45.sumFinInt n f))",
+      "CubicGonalityGap45.sumFinInt_mul_left": "\u2200 {n : Nat} (c : Int) (f : Fin n \u2192 Int),   Eq (CubicGonalityGap45.sumFinInt n fun i => instHMul.hMul c (f i))     (instHMul.hMul c (CubicGonalityGap45.sumFinInt n f))",
+      "CubicGonalityGap45.sumFinInt_mul_right": "\u2200 {n : Nat} (f : Fin n \u2192 Int) (c : Int),   Eq (CubicGonalityGap45.sumFinInt n fun i => instHMul.hMul (f i) c)     (instHMul.hMul (CubicGonalityGap45.sumFinInt n f) c)",
+      "CubicGonalityGap45.sumFinInt_swap": "\u2200 {m n : Nat} (f : Fin m \u2192 Fin n \u2192 Int),   Eq (CubicGonalityGap45.sumFinInt m fun i => CubicGonalityGap45.sumFinInt n fun j => f i j)     (CubicGonalityGap45.sumFinInt n fun j => CubicGonalityGap45.sumFinInt m fun i => f i j)",
+      "CubicGonalityGap45.sumFinInt_single": "\u2200 {n : Nat} (a : Fin n) (c : Int), Eq (CubicGonalityGap45.sumFinInt n fun i => ite (Eq i a) c 0) c",
+      "CubicGonalityGap45.sumFinInt_le_of_le": "\u2200 {n : Nat} {f g : Fin n \u2192 Int},   (\u2200 (i : Fin n), Int.instLEInt.le (f i) (g i)) \u2192     Int.instLEInt.le (CubicGonalityGap45.sumFinInt n f) (CubicGonalityGap45.sumFinInt n g)",
+      "CubicGonalityGap45.sumFinInt_nonneg": "\u2200 {n : Nat} {f : Fin n \u2192 Int},   (\u2200 (i : Fin n), Int.instLEInt.le 0 (f i)) \u2192 Int.instLEInt.le 0 (CubicGonalityGap45.sumFinInt n f)",
+      "CubicGonalityGap45.sumFinInt_of_nonneg_ge": "\u2200 {n : Nat} {f : Fin n \u2192 Int},   (\u2200 (i : Fin n), Int.instLEInt.le 0 (f i)) \u2192 \u2200 (a : Fin n), Int.instLEInt.le (f a) (CubicGonalityGap45.sumFinInt n f)",
+      "CubicGonalityGap45.sumFinInt_of_nat": "\u2200 {n : Nat} (f : Fin n \u2192 Nat),   Eq (CubicGonalityGap45.sumFinInt n fun i => (f i).cast) (CubicGonalityGap45.sumFin n f).cast",
+      "CubicGonalityGap45.sumFinInt_dvd": "\u2200 {n : Nat} {M : Int} {f : Fin n \u2192 Int},   (\u2200 (i : Fin n), Int.instDvd.dvd M (f i)) \u2192 Int.instDvd.dvd M (CubicGonalityGap45.sumFinInt n f)",
+      "CubicGonalityGap45.sumFinInt_of_triple": "\u2200 {n : Nat} {f : Fin n \u2192 Int} (a b c : Fin n),   Ne a b \u2192     Ne a c \u2192       Ne b c \u2192         (\u2200 (i : Fin n), Ne i a \u2192 Ne i b \u2192 Ne i c \u2192 Eq (f i) 0) \u2192           Eq (CubicGonalityGap45.sumFinInt n f) (instHAdd.hAdd (instHAdd.hAdd (f a) (f b)) (f c))",
+      "CubicGonalityGap45.sumFinInt_extract": "\u2200 {n : Nat} (f : Fin n \u2192 Int) (a : Fin n),   Eq (CubicGonalityGap45.sumFinInt n f)     (instHAdd.hAdd (f a) (CubicGonalityGap45.sumFinInt n fun i => ite (Eq i a) 0 (f i)))",
+      "CubicGonalityGap45.sumFinInt_bijection": "\u2200 {n : Nat} (\u03c3 \u03c4 : Fin n \u2192 Fin n),   (\u2200 (i : Fin n), Eq (\u03c4 (\u03c3 i)) i) \u2192     (\u2200 (j : Fin n), Eq (\u03c3 (\u03c4 j)) j) \u2192       \u2200 (f : Fin n \u2192 Int), Eq (CubicGonalityGap45.sumFinInt n fun i => f (\u03c3 i)) (CubicGonalityGap45.sumFinInt n f)",
+      "CubicGonalityGap45.sumFin_bijection": "\u2200 {n : Nat} (\u03c3 \u03c4 : Fin n \u2192 Fin n),   (\u2200 (i : Fin n), Eq (\u03c4 (\u03c3 i)) i) \u2192     (\u2200 (j : Fin n), Eq (\u03c3 (\u03c4 j)) j) \u2192       \u2200 (f : Fin n \u2192 Nat), Eq (CubicGonalityGap45.sumFin n fun i => f (\u03c3 i)) (CubicGonalityGap45.sumFin n f)",
+      "CubicGonalityGap45.sum_deg_even": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n),   Exists fun e => Eq (CubicGonalityGap45.sumFin n fun v => CubicGonalityGap45.deg G v) (instHMul.hMul 2 e)",
+      "CubicGonalityGap45.cubic_even_order": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n),   CubicGonalityGap45.IsCubic G \u2192 Exists fun m => Eq n (instHMul.hMul 2 m)",
+      "CubicGonalityGap45.connected_cubic_ge_4": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n),   CubicGonalityGap45.IsConnected G \u2192 CubicGonalityGap45.IsCubic G \u2192 instLENat.le 4 n",
+      "CubicGonalityGap45.laplacian_zero": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (v : Fin n), Eq (CubicGonalityGap45.laplacian G (fun x => 0) v) 0",
+      "CubicGonalityGap45.laplacian_add": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (f g : Fin n \u2192 Int) (v : Fin n),   Eq (CubicGonalityGap45.laplacian G (fun u => instHAdd.hAdd (f u) (g u)) v)     (instHAdd.hAdd (CubicGonalityGap45.laplacian G f v) (CubicGonalityGap45.laplacian G g v))",
+      "CubicGonalityGap45.laplacian_neg": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (f : Fin n \u2192 Int) (v : Fin n),   Eq (CubicGonalityGap45.laplacian G (fun u => Int.instNegInt.neg (f u)) v)     (Int.instNegInt.neg (CubicGonalityGap45.laplacian G f v))",
+      "CubicGonalityGap45.laplacian_sub": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (f g : Fin n \u2192 Int) (v : Fin n),   Eq (CubicGonalityGap45.laplacian G (fun u => instHSub.hSub (f u) (g u)) v)     (instHSub.hSub (CubicGonalityGap45.laplacian G f v) (CubicGonalityGap45.laplacian G g v))",
+      "CubicGonalityGap45.laplacian_add_const": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (f : Fin n \u2192 Int) (c : Int) (v : Fin n),   Eq (CubicGonalityGap45.laplacian G (fun u => instHAdd.hAdd (f u) c) v) (CubicGonalityGap45.laplacian G f v)",
+      "CubicGonalityGap45.laplacian_symm": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (h f : Fin n \u2192 Int),   Eq (CubicGonalityGap45.sumFinInt n fun v => instHMul.hMul (h v) (CubicGonalityGap45.laplacian G f v))     (CubicGonalityGap45.sumFinInt n fun v => instHMul.hMul (f v) (CubicGonalityGap45.laplacian G h v))",
+      "CubicGonalityGap45.sum_laplacian_zero": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (f : Fin n \u2192 Int),   Eq (CubicGonalityGap45.sumFinInt n fun v => CubicGonalityGap45.laplacian G f v) 0",
+      "CubicGonalityGap45.LinEquiv.refl": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (D : Fin n \u2192 Int), CubicGonalityGap45.LinEquiv G D D",
+      "CubicGonalityGap45.LinEquiv.symm": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {D D' : Fin n \u2192 Int},   CubicGonalityGap45.LinEquiv G D D' \u2192 CubicGonalityGap45.LinEquiv G D' D",
+      "CubicGonalityGap45.LinEquiv.trans": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {D1 D2 D3 : Fin n \u2192 Int},   CubicGonalityGap45.LinEquiv G D1 D2 \u2192 CubicGonalityGap45.LinEquiv G D2 D3 \u2192 CubicGonalityGap45.LinEquiv G D1 D3",
+      "CubicGonalityGap45.LinEquiv.divDeg_eq": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {D D' : Fin n \u2192 Int},   CubicGonalityGap45.LinEquiv G D D' \u2192 Eq (CubicGonalityGap45.divDeg D') (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.LinEquiv.hasPosRank_iff": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {D D' : Fin n \u2192 Int},   CubicGonalityGap45.LinEquiv G D D' \u2192 Iff (CubicGonalityGap45.HasPosRank G D) (CubicGonalityGap45.HasPosRank G D')",
+      "CubicGonalityGap45.HasPosRank.add_effective": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {D E : Fin n \u2192 Int},   CubicGonalityGap45.HasPosRank G D \u2192     CubicGonalityGap45.IsEffective E \u2192 CubicGonalityGap45.HasPosRank G fun v => instHAdd.hAdd (D v) (E v)",
+      "CubicGonalityGap45.IsMultFree.isEffective": "\u2200 {n : Nat} {D : Fin n \u2192 Int}, CubicGonalityGap45.IsMultFree D \u2192 CubicGonalityGap45.IsEffective D",
+      "CubicGonalityGap45.HasGon.unique": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {g1 g2 : Nat},   CubicGonalityGap45.HasGon G g1 \u2192 CubicGonalityGap45.HasGon G g2 \u2192 Eq g1 g2",
+      "CubicGonalityGap45.HasMfGon.unique": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {m1 m2 : Nat},   CubicGonalityGap45.HasMfGon G m1 \u2192 CubicGonalityGap45.HasMfGon G m2 \u2192 Eq m1 m2",
+      "CubicGonalityGap45.harmonic_char_invariant": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (h : Fin n \u2192 Int) (M : Int),   (\u2200 (v : Fin n), Int.instDvd.dvd M (CubicGonalityGap45.laplacian G h v)) \u2192     \u2200 {D D' : Fin n \u2192 Int},       CubicGonalityGap45.LinEquiv G D D' \u2192         Int.instDvd.dvd M (instHSub.hSub (CubicGonalityGap45.evalChar h D) (CubicGonalityGap45.evalChar h D'))",
+      "CubicGonalityGap45.iso_isCubic": "\u2200 {n : Nat} {G1 G2 : CubicGonalityGap45.SimpleGraph n} (\u03c3 \u03c4 : Fin n \u2192 Fin n),   (\u2200 (i : Fin n), Eq (\u03c4 (\u03c3 i)) i) \u2192     (\u2200 (j : Fin n), Eq (\u03c3 (\u03c4 j)) j) \u2192       (\u2200 (u v : Fin n), Eq (G1.adj u v) (G2.adj (\u03c3 u) (\u03c3 v))) \u2192         CubicGonalityGap45.IsCubic G1 \u2192 CubicGonalityGap45.IsCubic G2",
+      "CubicGonalityGap45.iso_laplacian": "\u2200 {n : Nat} {G1 G2 : CubicGonalityGap45.SimpleGraph n} (\u03c3 \u03c4 : Fin n \u2192 Fin n),   (\u2200 (i : Fin n), Eq (\u03c4 (\u03c3 i)) i) \u2192     (\u2200 (j : Fin n), Eq (\u03c3 (\u03c4 j)) j) \u2192       (\u2200 (u v : Fin n), Eq (G1.adj u v) (G2.adj (\u03c3 u) (\u03c3 v))) \u2192         \u2200 (f : Fin n \u2192 Int) (v : Fin n),           Eq (CubicGonalityGap45.laplacian G1 (fun u => f (\u03c3 u)) v) (CubicGonalityGap45.laplacian G2 f (\u03c3 v))",
+      "CubicGonalityGap45.iso_hasPosRank": "\u2200 {n : Nat} {G1 G2 : CubicGonalityGap45.SimpleGraph n} (\u03c3 \u03c4 : Fin n \u2192 Fin n),   (\u2200 (i : Fin n), Eq (\u03c4 (\u03c3 i)) i) \u2192     (\u2200 (j : Fin n), Eq (\u03c3 (\u03c4 j)) j) \u2192       (\u2200 (u v : Fin n), Eq (G1.adj u v) (G2.adj (\u03c3 u) (\u03c3 v))) \u2192         \u2200 (D : Fin n \u2192 Int), (CubicGonalityGap45.HasPosRank G1 fun u => D (\u03c3 u)) \u2192 CubicGonalityGap45.HasPosRank G2 D",
+      "CubicGonalityGap45.iso_hasGon": "\u2200 {n : Nat} {G1 G2 : CubicGonalityGap45.SimpleGraph n} (\u03c3 \u03c4 : Fin n \u2192 Fin n),   (\u2200 (i : Fin n), Eq (\u03c4 (\u03c3 i)) i) \u2192     (\u2200 (j : Fin n), Eq (\u03c3 (\u03c4 j)) j) \u2192       (\u2200 (u v : Fin n), Eq (G1.adj u v) (G2.adj (\u03c3 u) (\u03c3 v))) \u2192         \u2200 {g : Nat}, CubicGonalityGap45.HasGon G1 g \u2192 CubicGonalityGap45.HasGon G2 g",
+      "CubicGonalityGap45.iso_hasMfGon": "\u2200 {n : Nat} {G1 G2 : CubicGonalityGap45.SimpleGraph n} (\u03c3 \u03c4 : Fin n \u2192 Fin n),   (\u2200 (i : Fin n), Eq (\u03c4 (\u03c3 i)) i) \u2192     (\u2200 (j : Fin n), Eq (\u03c3 (\u03c4 j)) j) \u2192       (\u2200 (u v : Fin n), Eq (G1.adj u v) (G2.adj (\u03c3 u) (\u03c3 v))) \u2192         \u2200 {m : Nat}, CubicGonalityGap45.HasMfGon G1 m \u2192 CubicGonalityGap45.HasMfGon G2 m",
+      "CubicGonalityGap45.maxFinAux_ge": "\u2200 {k : Nat} (f : Fin (instHAdd.hAdd k 1) \u2192 Int) (i : Fin (instHAdd.hAdd k 1)),   Int.instLEInt.le (f i) (CubicGonalityGap45.maxFinAux k f)",
+      "CubicGonalityGap45.maxFinAux_attained": "\u2200 {k : Nat} (f : Fin (instHAdd.hAdd k 1) \u2192 Int), Exists fun i => Eq (f i) (CubicGonalityGap45.maxFinAux k f)",
+      "CubicGonalityGap45.not_posRank_of_qReduced": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (D : Fin n \u2192 Int) (q : Fin n),   Eq (D q) 0 \u2192     (\u2200 (S : Fin n \u2192 Bool),         Eq (S q) Bool.false \u2192           (Exists fun v => Eq (S v) Bool.true) \u2192             Exists fun v => And (Eq (S v) Bool.true) (Int.instLTInt.lt (D v) (CubicGonalityGap45.outDeg G S v))) \u2192       Not (CubicGonalityGap45.HasPosRank G D)",
+      "CubicGonalityGap45.dharBurnIter_qReduced": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (D : Fin n \u2192 Int) (q : Fin n) (steps : Nat),   (\u2200 (v : Fin n), Eq (CubicGonalityGap45.dharBurnIter G D q steps v) Bool.true) \u2192     \u2200 (S : Fin n \u2192 Bool),       Eq (S q) Bool.false \u2192         (Exists fun v => Eq (S v) Bool.true) \u2192           Exists fun v => And (Eq (S v) Bool.true) (Int.instLTInt.lt (D v) (CubicGonalityGap45.outDeg G S v))",
+      "CubicGonalityGap45.dharCheckAux_sound": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (q : Fin n) (fuel : Nat) (D : Fin n \u2192 Int),   Eq (CubicGonalityGap45.dharCheckAux G q fuel D) Bool.true \u2192 Not (CubicGonalityGap45.HasPosRank G D)",
+      "CubicGonalityGap45.anyBelow_eq_true": "\u2200 {k : Nat} {p : Nat \u2192 Bool},   Iff (Eq (CubicGonalityGap45.anyBelow k p) Bool.true) (Exists fun i => And (instLTNat.lt i k) (Eq (p i) Bool.true))",
+      "CubicGonalityGap45.laplacian_of_triple": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (f : Fin n \u2192 Int) (v a b c : Fin n),   Ne a b \u2192     Ne a c \u2192       Ne b c \u2192         (\u2200 (u : Fin n), Iff (Eq (G.adj v u) Bool.true) (Or (Eq u a) (Or (Eq u b) (Eq u c)))) \u2192           Eq (CubicGonalityGap45.laplacian G f v)             (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f v)) (f a)) (f b)) (f c))",
+      "CubicGonalityGap45.deg_of_triple": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (v a b c : Fin n),   Ne a b \u2192     Ne a c \u2192       Ne b c \u2192         (\u2200 (u : Fin n), Iff (Eq (G.adj v u) Bool.true) (Or (Eq u a) (Or (Eq u b) (Eq u c)))) \u2192           Eq (CubicGonalityGap45.deg G v) 3",
+      "CubicGonalityGap45.chip_val_eq": "\u2200 {n : Nat} (u v : Fin n), Eq (CubicGonalityGap45.chip u v) (ite (Eq v.val u.val) 1 0)",
+      "CubicGonalityGap45.diamondChainRaw_succ_iff": "\u2200 (base p q k' u v : Nat),   Iff (Eq (CubicGonalityGap45.diamondChainRaw base p q (instHAdd.hAdd k' 1) u v) Bool.true)     (Or (And (Eq u p) (Eq v base))       (Or (And (Eq u (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 k')) 3)) (Eq v q))         (Or           (Exists fun i =>             And (instLTNat.lt i (instHAdd.hAdd k' 1))               (Or                 (And (Eq u (instHAdd.hAdd base (instHMul.hMul 4 i)))                   (Eq v (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 1)))                 (Or                   (And (Eq u (instHAdd.hAdd base (instHMul.hMul 4 i)))                     (Eq v (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 2)))                   (Or                     (And (Eq u (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 1))                       (Eq v (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 2)))                     (Or                       (And (Eq u (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 1))                         (Eq v (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 3)))                       (And (Eq u (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 2))                         (Eq v (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 3))))))))           (Exists fun i =>             And (instLTNat.lt i k')               (And (Eq u (instHAdd.hAdd (instHAdd.hAdd base (instHMul.hMul 4 i)) 3))                 (Eq v (instHAdd.hAdd base (instHMul.hMul 4 (instHAdd.hAdd i 1)))))))))",
+      "CubicGonalityGap45.chainGraph_adj_iff": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat) (u v : Fin n),   Iff (Eq ((CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n).adj u v) Bool.true)     (And (Ne u.val v.val)       (Or (Eq (C.coreRaw u.val v.val) Bool.true)         (Or (Eq (C.coreRaw v.val u.val) Bool.true)           (Or (Eq (CubicGonalityGap45.diamondChainRaw C.base C.p C.q (instHAdd.hAdd k' 1) u.val v.val) Bool.true)             (Eq (CubicGonalityGap45.diamondChainRaw C.base C.p C.q (instHAdd.hAdd k' 1) v.val u.val) Bool.true)))))",
+      "CubicGonalityGap45.chA_val": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLENat.le i (instHAdd.hAdd k' 1)),   Eq (CubicGonalityGap45.chA C k' n hn i hi).val     (ite (instLTNat.lt i (instHAdd.hAdd k' 1)) (instHAdd.hAdd C.base (instHMul.hMul 4 i)) C.q)",
+      "CubicGonalityGap45.chX_val": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)),   Eq (CubicGonalityGap45.chX C k' n hn i hi).val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 i)) 1)",
+      "CubicGonalityGap45.chY_val": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)),   Eq (CubicGonalityGap45.chY C k' n hn i hi).val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 i)) 2)",
+      "CubicGonalityGap45.chB_val": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (j : Nat)   (hj : instLENat.le j (instHAdd.hAdd k' 1)),   Eq (CubicGonalityGap45.chB C k' n hn j hj).val     (ite (Eq j 0) C.p (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 (instHSub.hSub j 1))) 3))",
+      "CubicGonalityGap45.chainGraph_adj_a": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)) (u : Fin n),   Iff     (Eq ((CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n).adj (CubicGonalityGap45.chA C k' n hn i \u22ef) u)       Bool.true)     (Or (Eq u (CubicGonalityGap45.chB C k' n hn i \u22ef))       (Or (Eq u (CubicGonalityGap45.chX C k' n hn i hi)) (Eq u (CubicGonalityGap45.chY C k' n hn i hi))))",
+      "CubicGonalityGap45.chainGraph_adj_x": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)) (u : Fin n),   Iff     (Eq ((CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n).adj (CubicGonalityGap45.chX C k' n hn i hi) u)       Bool.true)     (Or (Eq u (CubicGonalityGap45.chA C k' n hn i \u22ef))       (Or (Eq u (CubicGonalityGap45.chY C k' n hn i hi))         (Eq u (CubicGonalityGap45.chB C k' n hn (instHAdd.hAdd i 1) hi))))",
+      "CubicGonalityGap45.chainGraph_adj_y": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)) (u : Fin n),   Iff     (Eq ((CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n).adj (CubicGonalityGap45.chY C k' n hn i hi) u)       Bool.true)     (Or (Eq u (CubicGonalityGap45.chA C k' n hn i \u22ef))       (Or (Eq u (CubicGonalityGap45.chX C k' n hn i hi))         (Eq u (CubicGonalityGap45.chB C k' n hn (instHAdd.hAdd i 1) hi))))",
+      "CubicGonalityGap45.chainGraph_adj_b": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)) (u : Fin n),   Iff     (Eq       ((CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n).adj         (CubicGonalityGap45.chB C k' n hn (instHAdd.hAdd i 1) hi) u)       Bool.true)     (Or (Eq u (CubicGonalityGap45.chX C k' n hn i hi))       (Or (Eq u (CubicGonalityGap45.chY C k' n hn i hi))         (Eq u (CubicGonalityGap45.chA C k' n hn (instHAdd.hAdd i 1) hi))))",
+      "CubicGonalityGap45.chainGraph_adj_core": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat) (v u : Fin n),   instLTNat.lt v.val C.base \u2192     Iff (Eq ((CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n).adj v u) Bool.true)       (Or (And (Ne v.val u.val) (Or (Eq (C.coreRaw v.val u.val) Bool.true) (Eq (C.coreRaw u.val v.val) Bool.true)))         (Or (And (Eq v.val C.p) (Eq u.val C.base))           (And (Eq v.val C.q) (Eq u.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 k')) 3)))))",
+      "CubicGonalityGap45.chainGraph_deg_chain": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat),   Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 (v : Fin n),       instLENat.le C.base v.val \u2192         Eq (CubicGonalityGap45.deg (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) v) 3",
+      "CubicGonalityGap45.chainGraph_reach_chain": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)),   And     (CubicGonalityGap45.Reachable (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) \u27e8C.p, \u22ef\u27e9       (CubicGonalityGap45.chA C k' n hn i \u22ef))     (And       (CubicGonalityGap45.Reachable (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) \u27e8C.p, \u22ef\u27e9         (CubicGonalityGap45.chX C k' n hn i hi))       (And         (CubicGonalityGap45.Reachable (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) \u27e8C.p, \u22ef\u27e9           (CubicGonalityGap45.chY C k' n hn i hi))         (CubicGonalityGap45.Reachable (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) \u27e8C.p, \u22ef\u27e9           (CubicGonalityGap45.chB C k' n hn (instHAdd.hAdd i 1) hi))))",
+      "CubicGonalityGap45.foldDX_isEffective": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)), CubicGonalityGap45.IsEffective (CubicGonalityGap45.foldDX C k' n hn i hi)",
+      "CubicGonalityGap45.foldDY_isEffective": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (j : Nat)   (hj : instLENat.le j (instHAdd.hAdd k' 1)), CubicGonalityGap45.IsEffective (CubicGonalityGap45.foldDY C k' n hn j hj)",
+      "CubicGonalityGap45.foldDY_divDeg": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (j : Nat)   (hj : instLENat.le j (instHAdd.hAdd k' 1)),   Eq (CubicGonalityGap45.divDeg (CubicGonalityGap45.foldDY C k' n hn j hj)) 4",
+      "CubicGonalityGap45.chainGraph_laplacian_core_const": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (S : Fin n \u2192 Bool) (c : Bool),   (\u2200 (u : Fin n), instLTNat.lt u.val C.base \u2192 Eq (S u) c) \u2192     \u2200 (v : Fin n),       instLTNat.lt v.val C.base \u2192         Eq           (CubicGonalityGap45.laplacian (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)             (CubicGonalityGap45.subsetIndicator S) v)           (instHAdd.hAdd             (ite (Eq v.val C.p)               (instHSub.hSub (CubicGonalityGap45.subsetIndicator S v)                 (CubicGonalityGap45.subsetIndicator S (CubicGonalityGap45.chA C k' n hn 0 \u22ef)))               0)             (ite (Eq v.val C.q)               (instHSub.hSub (CubicGonalityGap45.subsetIndicator S v)                 (CubicGonalityGap45.subsetIndicator S (CubicGonalityGap45.chB C k' n hn (instHAdd.hAdd k' 1) \u22ef)))               0))",
+      "CubicGonalityGap45.laplacian_chain_vertex": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (f : Fin n \u2192 Int) (v : Fin n),   instLENat.le C.base v.val \u2192     \u2200 (hi : instLTNat.lt (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) (instHAdd.hAdd k' 1)),       And         (Eq (instHMod.hMod (instHSub.hSub v.val C.base) 4) 0 \u2192           Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) f v)             (instHSub.hSub               (instHSub.hSub                 (instHSub.hSub (instHMul.hMul 3 (f v))                   (f (CubicGonalityGap45.chB C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) \u22ef)))                 (f (CubicGonalityGap45.chX C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) hi)))               (f (CubicGonalityGap45.chY C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) hi))))         (And           (Eq (instHMod.hMod (instHSub.hSub v.val C.base) 4) 1 \u2192             Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) f v)               (instHSub.hSub                 (instHSub.hSub                   (instHSub.hSub (instHMul.hMul 3 (f v))                     (f (CubicGonalityGap45.chA C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) \u22ef)))                   (f (CubicGonalityGap45.chY C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) hi)))                 (f                   (CubicGonalityGap45.chB C k' n hn (instHAdd.hAdd (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) 1)                     hi))))           (And             (Eq (instHMod.hMod (instHSub.hSub v.val C.base) 4) 2 \u2192               Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) f v)                 (instHSub.hSub                   (instHSub.hSub                     (instHSub.hSub (instHMul.hMul 3 (f v))                       (f (CubicGonalityGap45.chA C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) \u22ef)))                     (f (CubicGonalityGap45.chX C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) hi)))                   (f                     (CubicGonalityGap45.chB C k' n hn (instHAdd.hAdd (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) 1)                       hi))))             (Eq (instHMod.hMod (instHSub.hSub v.val C.base) 4) 3 \u2192               Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) f v)                 (instHSub.hSub                   (instHSub.hSub                     (instHSub.hSub (instHMul.hMul 3 (f v))                       (f (CubicGonalityGap45.chX C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) hi)))                     (f (CubicGonalityGap45.chY C k' n hn (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) hi)))                   (f                     (CubicGonalityGap45.chA C k' n hn (instHAdd.hAdd (instHDiv.hDiv (instHSub.hSub v.val C.base) 4) 1)                       hi))))))",
+      "CubicGonalityGap45.chainGraph_laplacian_chain_const": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (f : Fin n \u2192 Int) (sc : Int),   (\u2200 (u : Fin n), instLENat.le C.base u.val \u2192 Eq (f u) sc) \u2192     \u2200 (v : Fin n) (hv : instLENat.le C.base v.val),       Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) f v)         (instHAdd.hAdd (ite (Eq v.val C.base) (instHSub.hSub sc (f \u27e8C.p, \u22ef\u27e9)) 0)           (ite (Eq v.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 k')) 3)) (instHSub.hSub sc (f \u27e8C.q, \u22ef\u27e9))             0))",
+      "CubicGonalityGap45.chain_move_S4": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))),   CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)     (CubicGonalityGap45.foldDY C k' n hn (instHAdd.hAdd k' 1) \u22ef) (CubicGonalityGap45.foldDY C k' n hn 0 \u22ef)",
+      "CubicGonalityGap45.chain_move_S1": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)),   CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)     (CubicGonalityGap45.foldDX C k' n hn i hi)     (CubicGonalityGap45.foldDY C k' n hn (instHSub.hSub (instHAdd.hAdd k' 1) i) \u22ef)",
+      "CubicGonalityGap45.chain_move_S2": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)),   CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)     (CubicGonalityGap45.foldDY C k' n hn (instHSub.hSub (instHAdd.hAdd k' 1) i) \u22ef)     (CubicGonalityGap45.foldDY C k' n hn i \u22ef)",
+      "CubicGonalityGap45.chain_move_S3": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)),   instLTNat.lt i (instHSub.hSub k' i) \u2192     CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)       (CubicGonalityGap45.foldDX C k' n hn i hi) (CubicGonalityGap45.foldDX C k' n hn (instHSub.hSub k' i) \u22ef)",
+      "CubicGonalityGap45.chain_move_S3_any": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (i : Nat)   (hi : instLTNat.lt i (instHAdd.hAdd k' 1)),   CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)     (CubicGonalityGap45.foldDX C k' n hn i hi) (CubicGonalityGap45.foldDX C k' n hn (instHSub.hSub k' i) \u22ef)",
+      "CubicGonalityGap45.chain_fold_all_equiv": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))),   And     (\u2200 (i : Nat) (hi : instLTNat.lt i (instHAdd.hAdd k' 1)),       CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)         (CubicGonalityGap45.foldDY C k' n hn 0 \u22ef) (CubicGonalityGap45.foldDX C k' n hn i hi))     (\u2200 (j : Nat) (hj : instLENat.le j (instHAdd.hAdd k' 1)),       CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)         (CubicGonalityGap45.foldDY C k' n hn 0 \u22ef) (CubicGonalityGap45.foldDY C k' n hn j hj))",
+      "CubicGonalityGap45.chain_fold_covers_chain": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (v : Fin n),   instLENat.le C.base v.val \u2192     Exists fun D' =>       And         (CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)           (CubicGonalityGap45.foldDY C k' n hn 0 \u22ef) D')         (And (CubicGonalityGap45.IsEffective D') (Int.instLEInt.le 1 (D' v)))",
+      "CubicGonalityGap45.graphW_eq_chainGraph": "\u2200 (t : Nat),   Eq (CubicGonalityGap45.graphW t)     (CubicGonalityGap45.chainGraph CubicGonalityGap45.coreW (instHAdd.hAdd t 1) (instHAdd.hAdd 12 (instHMul.hMul 4 t)))",
+      "CubicGonalityGap45.hnW": "\u2200 (t : Nat),   Eq (instHAdd.hAdd 12 (instHMul.hMul 4 t))     (instHAdd.hAdd CubicGonalityGap45.coreW.base (instHMul.hMul 4 (instHAdd.hAdd t 1)))",
+      "CubicGonalityGap45.graphW_isCubic": "\u2200 (t : Nat), CubicGonalityGap45.IsCubic (CubicGonalityGap45.graphW t)",
+      "CubicGonalityGap45.graphW_isConnected": "\u2200 (t : Nat), CubicGonalityGap45.IsConnected (CubicGonalityGap45.graphW t)",
+      "CubicGonalityGap45.graphW_laplacian_core": "\u2200 (t : Nat) (f : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t)) \u2192 Int) (v : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t))),   And     (Eq v.val 0 \u2192       Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)         (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e80, \u22ef\u27e9)) (f \u27e83, \u22ef\u27e9)) (f \u27e85, \u22ef\u27e9))           (f \u27e8instHAdd.hAdd (instHAdd.hAdd 8 (instHMul.hMul 4 t)) 3, \u22ef\u27e9)))     (And       (Eq v.val 1 \u2192         Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)           (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e81, \u22ef\u27e9)) (f \u27e84, \u22ef\u27e9)) (f \u27e85, \u22ef\u27e9)) (f \u27e87, \u22ef\u27e9)))       (And         (Eq v.val 2 \u2192           Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)             (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e82, \u22ef\u27e9)) (f \u27e86, \u22ef\u27e9)) (f \u27e87, \u22ef\u27e9))               (f \u27e88, \u22ef\u27e9)))         (And           (Eq v.val 3 \u2192             Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)               (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e83, \u22ef\u27e9)) (f \u27e80, \u22ef\u27e9)) (f \u27e85, \u22ef\u27e9))                 (f \u27e86, \u22ef\u27e9)))           (And             (Eq v.val 4 \u2192               Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)                 (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e84, \u22ef\u27e9)) (f \u27e81, \u22ef\u27e9)) (f \u27e86, \u22ef\u27e9))                   (f \u27e87, \u22ef\u27e9)))             (And               (Eq v.val 5 \u2192                 Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)                   (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e85, \u22ef\u27e9)) (f \u27e80, \u22ef\u27e9)) (f \u27e81, \u22ef\u27e9))                     (f \u27e83, \u22ef\u27e9)))               (And                 (Eq v.val 6 \u2192                   Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)                     (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e86, \u22ef\u27e9)) (f \u27e82, \u22ef\u27e9)) (f \u27e83, \u22ef\u27e9))                       (f \u27e84, \u22ef\u27e9)))                 (Eq v.val 7 \u2192                   Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)                     (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e87, \u22ef\u27e9)) (f \u27e81, \u22ef\u27e9)) (f \u27e82, \u22ef\u27e9))                       (f \u27e84, \u22ef\u27e9)))))))))",
+      "CubicGonalityGap45.graphW_laplacian_chain_const": "\u2200 (t : Nat) (f : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t)) \u2192 Int) (sc : Int),   (\u2200 (u : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t))), instLENat.le 8 u.val \u2192 Eq (f u) sc) \u2192     \u2200 (v : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t))),       instLENat.le 8 v.val \u2192         Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphW t) f v)           (instHAdd.hAdd (ite (Eq v.val 8) (instHSub.hSub sc (f \u27e82, \u22ef\u27e9)) 0)             (ite (Eq v.val (instHAdd.hAdd (instHAdd.hAdd 8 (instHMul.hMul 4 t)) 3)) (instHSub.hSub sc (f \u27e80, \u22ef\u27e9)) 0))",
+      "CubicGonalityGap45.graphW_foldBase_posRank": "\u2200 (t : Nat),   And (CubicGonalityGap45.IsEffective (CubicGonalityGap45.foldBaseW t))     (And (Eq (CubicGonalityGap45.divDeg (CubicGonalityGap45.foldBaseW t)) 4)       (CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW t) (CubicGonalityGap45.foldBaseW t)))",
+      "CubicGonalityGap45.graphW_mfgon_le_5": "\u2200 (t : Nat),   Exists fun D =>     And (CubicGonalityGap45.IsMultFree D)       (And (Eq (CubicGonalityGap45.divDeg D) 5) (CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW t) D))",
+      "CubicGonalityGap45.graphX_succ_eq_chainGraph": "\u2200 (k' : Nat),   Eq (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1))     (CubicGonalityGap45.chainGraph CubicGonalityGap45.coreX (instHAdd.hAdd k' 1)       (instHAdd.hAdd 14 (instHMul.hMul 4 (instHAdd.hAdd k' 1))))",
+      "CubicGonalityGap45.hnX": "\u2200 (k' : Nat),   Eq (instHAdd.hAdd 14 (instHMul.hMul 4 (instHAdd.hAdd k' 1)))     (instHAdd.hAdd CubicGonalityGap45.coreX.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))",
+      "CubicGonalityGap45.graphX_isCubic": "\u2200 (t : Nat), CubicGonalityGap45.IsCubic (CubicGonalityGap45.graphX t)",
+      "CubicGonalityGap45.graphX_isConnected": "\u2200 (t : Nat), CubicGonalityGap45.IsConnected (CubicGonalityGap45.graphX t)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core": "\u2200 (k' : Nat) (f : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192 Int)   (v : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 (instHAdd.hAdd k' 1)))),   And     (Eq v.val 0 \u2192       Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)         (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e80, \u22ef\u27e9)) (f \u27e86, \u22ef\u27e9)) (f \u27e811, \u22ef\u27e9)) (f \u27e813, \u22ef\u27e9)))     (And       (Eq v.val 1 \u2192         Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)           (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e81, \u22ef\u27e9)) (f \u27e87, \u22ef\u27e9)) (f \u27e810, \u22ef\u27e9))             (f \u27e811, \u22ef\u27e9)))       (And         (Eq v.val 2 \u2192           Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)             (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e82, \u22ef\u27e9)) (f \u27e87, \u22ef\u27e9)) (f \u27e812, \u22ef\u27e9))               (f \u27e814, \u22ef\u27e9)))         (And           (Eq v.val 3 \u2192             Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)               (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e83, \u22ef\u27e9)) (f \u27e88, \u22ef\u27e9)) (f \u27e89, \u22ef\u27e9))                 (f \u27e810, \u22ef\u27e9)))           (And             (Eq v.val 4 \u2192               Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                 (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e84, \u22ef\u27e9)) (f \u27e88, \u22ef\u27e9)) (f \u27e89, \u22ef\u27e9))                   (f \u27e810, \u22ef\u27e9)))             (And               (Eq v.val 5 \u2192                 Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                   (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e85, \u22ef\u27e9)) (f \u27e88, \u22ef\u27e9)) (f \u27e89, \u22ef\u27e9))                     (f \u27e812, \u22ef\u27e9)))               (And                 (Eq v.val 6 \u2192                   Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                     (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e86, \u22ef\u27e9)) (f \u27e80, \u22ef\u27e9)) (f \u27e812, \u22ef\u27e9))                       (f \u27e813, \u22ef\u27e9)))                 (And                   (Eq v.val 7 \u2192                     Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                       (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e87, \u22ef\u27e9)) (f \u27e81, \u22ef\u27e9)) (f \u27e82, \u22ef\u27e9))                         (f \u27e811, \u22ef\u27e9)))                   (And                     (Eq v.val 8 \u2192                       Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                         (instHSub.hSub                           (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e88, \u22ef\u27e9)) (f \u27e83, \u22ef\u27e9)) (f \u27e84, \u22ef\u27e9))                           (f \u27e85, \u22ef\u27e9)))                     (And                       (Eq v.val 9 \u2192                         Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                           (instHSub.hSub                             (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e89, \u22ef\u27e9)) (f \u27e83, \u22ef\u27e9)) (f \u27e84, \u22ef\u27e9))                             (f \u27e85, \u22ef\u27e9)))                       (And                         (Eq v.val 10 \u2192                           Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                             (instHSub.hSub                               (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e810, \u22ef\u27e9)) (f \u27e81, \u22ef\u27e9)) (f \u27e83, \u22ef\u27e9))                               (f \u27e84, \u22ef\u27e9)))                         (And                           (Eq v.val 11 \u2192                             Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                               (instHSub.hSub                                 (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e811, \u22ef\u27e9)) (f \u27e80, \u22ef\u27e9)) (f \u27e81, \u22ef\u27e9))                                 (f \u27e87, \u22ef\u27e9)))                           (And                             (Eq v.val 12 \u2192                               Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                                 (instHSub.hSub                                   (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e812, \u22ef\u27e9)) (f \u27e82, \u22ef\u27e9)) (f \u27e85, \u22ef\u27e9))                                   (f \u27e86, \u22ef\u27e9)))                             (Eq v.val 13 \u2192                               Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)                                 (instHSub.hSub                                   (instHSub.hSub (instHSub.hSub (instHMul.hMul 3 (f \u27e813, \u22ef\u27e9)) (f \u27e80, \u22ef\u27e9)) (f \u27e86, \u22ef\u27e9))                                   (f \u27e8instHAdd.hAdd (instHAdd.hAdd 14 (instHMul.hMul 4 k')) 3, \u22ef\u27e9)))))))))))))))",
+      "CubicGonalityGap45.graphX_succ_laplacian_chain_const": "\u2200 (k' : Nat) (f : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192 Int) (sc : Int),   (\u2200 (u : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 (instHAdd.hAdd k' 1)))), instLENat.le 14 u.val \u2192 Eq (f u) sc) \u2192     \u2200 (v : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 (instHAdd.hAdd k' 1)))),       instLENat.le 14 v.val \u2192         Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.graphX (instHAdd.hAdd k' 1)) f v)           (instHAdd.hAdd (ite (Eq v.val 14) (instHSub.hSub sc (f \u27e82, \u22ef\u27e9)) 0)             (ite (Eq v.val (instHAdd.hAdd (instHAdd.hAdd 14 (instHMul.hMul 4 k')) 3)) (instHSub.hSub sc (f \u27e813, \u22ef\u27e9)) 0))",
+      "CubicGonalityGap45.graphX_foldBase_posRank": "\u2200 (t : Nat),   And (CubicGonalityGap45.IsEffective (CubicGonalityGap45.foldBaseX t))     (And (Eq (CubicGonalityGap45.divDeg (CubicGonalityGap45.foldBaseX t)) 4)       (CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX t) (CubicGonalityGap45.foldBaseX t)))",
+      "CubicGonalityGap45.graphX_mfgon_le_5": "\u2200 (t : Nat),   Exists fun D =>     And (CubicGonalityGap45.IsMultFree D)       (And (Eq (CubicGonalityGap45.divDeg D) 5) (CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX t) D))",
+      "CubicGonalityGap45.listCountInt_nonneg": "\u2200 {n : Nat} (v : Fin n) (L : List (Fin n)), Int.instLEInt.le 0 (CubicGonalityGap45.listCountInt v L)",
+      "CubicGonalityGap45.sumFinInt_eq_zero_of_nonneg": "\u2200 {n : Nat} {f : Fin n \u2192 Int},   (\u2200 (v : Fin n), Int.instLEInt.le 0 (f v)) \u2192 Eq (CubicGonalityGap45.sumFinInt n f) 0 \u2192 \u2200 (v : Fin n), Eq (f v) 0",
+      "CubicGonalityGap45.exists_pos_of_sumFinInt_pos": "\u2200 {n : Nat} {f : Fin n \u2192 Int},   (\u2200 (v : Fin n), Int.instLEInt.le 0 (f v)) \u2192     Int.instLTInt.lt 0 (CubicGonalityGap45.sumFinInt n f) \u2192 Exists fun v => Int.instLEInt.le 1 (f v)",
+      "CubicGonalityGap45.evalChar_of_listCount": "\u2200 {n : Nat} (h D : Fin n \u2192 Int) (L : List (Fin n)),   (\u2200 (v : Fin n), Eq (D v) (CubicGonalityGap45.listCountInt v L)) \u2192     Eq (CubicGonalityGap45.evalChar h D) (CubicGonalityGap45.listSumBy h L)",
+      "CubicGonalityGap45.effective_eq_listCount": "\u2200 {n : Nat} (d : Nat) (D : Fin n \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) d.cast \u2192       Exists fun L => And (Eq L.length d) (\u2200 (v : Fin n), Eq (D v) (CubicGonalityGap45.listCountInt v L))",
+      "CubicGonalityGap45.effective_sub_chip": "\u2200 {n : Nat} {D : Fin n \u2192 Int} {w : Fin n},   CubicGonalityGap45.IsEffective D \u2192     Int.instLEInt.le 1 (D w) \u2192       And (CubicGonalityGap45.IsEffective fun v => instHSub.hSub (D v) (CubicGonalityGap45.chip w v))         (Eq (CubicGonalityGap45.divDeg fun v => instHSub.hSub (D v) (CubicGonalityGap45.chip w v))           (instHSub.hSub (CubicGonalityGap45.divDeg D) 1))",
+      "CubicGonalityGap45.effective_deg3_at": "\u2200 {n : Nat} {D : Fin n \u2192 Int} {w : Fin n},   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 3 \u2192       Int.instLEInt.le 1 (D w) \u2192         Exists fun u1 =>           Exists fun u2 =>             \u2200 (v : Fin n),               Eq (D v) (CubicGonalityGap45.listCountInt v (List.cons w (List.cons u1 (List.cons u2 List.nil))))",
+      "CubicGonalityGap45.effective_deg4_at": "\u2200 {n : Nat} {D : Fin n \u2192 Int} {w : Fin n},   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       Int.instLEInt.le 1 (D w) \u2192         Exists fun u1 =>           Exists fun u2 =>             Exists fun u3 =>               \u2200 (v : Fin n),                 Eq (D v)                   (CubicGonalityGap45.listCountInt v                     (List.cons w (List.cons u1 (List.cons u2 (List.cons u3 List.nil)))))",
+      "CubicGonalityGap45.effective_deg4_chips": "\u2200 {n : Nat} {D : Fin n \u2192 Int},   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       Exists fun u1 =>         Exists fun u2 =>           Exists fun u3 =>             Exists fun u4 =>               \u2200 (v : Fin n),                 Eq (D v)                   (CubicGonalityGap45.listCountInt v                     (List.cons u1 (List.cons u2 (List.cons u3 (List.cons u4 List.nil)))))",
+      "CubicGonalityGap45.multFree_deg4_chips": "\u2200 {n : Nat} {D : Fin n \u2192 Int},   CubicGonalityGap45.IsMultFree D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       Exists fun u1 =>         Exists fun u2 =>           Exists fun u3 =>             Exists fun u4 =>               And (Ne u1 u2)                 (And (Ne u1 u3)                   (And (Ne u1 u4)                     (And (Ne u2 u3)                       (And (Ne u2 u4)                         (And (Ne u3 u4)                           (\u2200 (v : Fin n),                             Eq (D v)                               (CubicGonalityGap45.listCountInt v                                 (List.cons u1 (List.cons u2 (List.cons u3 (List.cons u4 List.nil)))))))))))",
+      "CubicGonalityGap45.posRank_deg_le3_to_eq3": "\u2200 {n : Nat},   instLTNat.lt 0 n \u2192     \u2200 (G : CubicGonalityGap45.SimpleGraph n) (D : Fin n \u2192 Int),       CubicGonalityGap45.IsEffective D \u2192         CubicGonalityGap45.HasPosRank G D \u2192           Int.instLEInt.le (CubicGonalityGap45.divDeg D) 3 \u2192             Exists fun E =>               And (CubicGonalityGap45.IsEffective E)                 (And (Eq (CubicGonalityGap45.divDeg E) 3) (CubicGonalityGap45.HasPosRank G E))",
+      "CubicGonalityGap45.int_eq_zero_of_dvd_of_bounds": "\u2200 {N a : Int},   Int.instLTInt.lt 0 N \u2192 Int.instDvd.dvd N a \u2192 Int.instLTInt.lt (Int.instNegInt.neg N) a \u2192 Int.instLTInt.lt a N \u2192 Eq a 0",
+      "CubicGonalityGap45.two_step_window_absurd": "\u2200 {s N lo hi u0 u1 : Int},   Int.instLTInt.lt 0 s \u2192     Int.instLTInt.lt 0 N \u2192       And (Int.instLEInt.le lo u0) (Int.instLEInt.le u0 hi) \u2192         And (Int.instLEInt.le lo u1) (Int.instLEInt.le u1 hi) \u2192           Int.instLTInt.lt (instHSub.hSub hi lo) (instHMul.hMul 8 s) \u2192             Int.instLTInt.lt (instHAdd.hAdd (instHMul.hMul 8 s) (instHSub.hSub hi lo)) N \u2192               Int.instDvd.dvd N (instHSub.hSub (instHAdd.hAdd (instHMul.hMul 8 s) u1) u0) \u2192 False",
+      "CubicGonalityGap45.three_step_window_absurd": "\u2200 {s N lo hi u0 u1 u2 : Int},   Int.instLTInt.lt 0 s \u2192     Int.instLTInt.lt 0 N \u2192       And (Int.instLEInt.le lo u0) (Int.instLEInt.le u0 hi) \u2192         And (Int.instLEInt.le lo u1) (Int.instLEInt.le u1 hi) \u2192           And (Int.instLEInt.le lo u2) (Int.instLEInt.le u2 hi) \u2192             Int.instLTInt.lt (instHSub.hSub hi lo) (instHMul.hMul 16 s) \u2192               Int.instLTInt.lt (instHAdd.hAdd (instHMul.hMul 8 s) (instHSub.hSub hi lo)) N \u2192                 Int.instDvd.dvd N (instHSub.hSub (instHAdd.hAdd (instHMul.hMul 8 s) u1) u0) \u2192                   Int.instDvd.dvd N (instHSub.hSub (instHAdd.hAdd (instHMul.hMul 8 s) u2) u1) \u2192 False",
+      "CubicGonalityGap45.chainC_core": "\u2200 (C : CubicGonalityGap45.ChainCore) {v : Nat}, instLTNat.lt v C.base \u2192 Eq (CubicGonalityGap45.chainC C v) 0",
+      "CubicGonalityGap45.chainC_a": "\u2200 (C : CubicGonalityGap45.ChainCore) (i : Nat),   Eq (CubicGonalityGap45.chainC C (instHAdd.hAdd C.base (instHMul.hMul 4 i))) (instHAdd.hAdd (instHMul.hMul 4 i.cast) 2)",
+      "CubicGonalityGap45.chainC_x": "\u2200 (C : CubicGonalityGap45.ChainCore) (i : Nat),   Eq (CubicGonalityGap45.chainC C (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 i)) 1))     (instHAdd.hAdd (instHMul.hMul 4 i.cast) 3)",
+      "CubicGonalityGap45.chainC_y": "\u2200 (C : CubicGonalityGap45.ChainCore) (i : Nat),   Eq (CubicGonalityGap45.chainC C (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 i)) 2))     (instHAdd.hAdd (instHMul.hMul 4 i.cast) 3)",
+      "CubicGonalityGap45.chainC_b": "\u2200 (C : CubicGonalityGap45.ChainCore) (i : Nat),   Eq (CubicGonalityGap45.chainC C (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 i)) 3))     (instHAdd.hAdd (instHMul.hMul 4 i.cast) 4)",
+      "CubicGonalityGap45.chainC_bounds": "\u2200 (C : CubicGonalityGap45.ChainCore) {k n : Nat},   Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 k)) \u2192     \u2200 (v : Fin n),       And (Int.instLEInt.le 0 (CubicGonalityGap45.chainC C v.val))         (Int.instLEInt.le (CubicGonalityGap45.chainC C v.val) (instHMul.hMul 4 k.cast))",
+      "CubicGonalityGap45.charJ_harmonic": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat),   Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 (j : Nat),       instLTNat.lt j (instHAdd.hAdd k' 1) \u2192         CubicGonalityGap45.IsHarmonicMod (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) 4           (CubicGonalityGap45.charJ C j)",
+      "CubicGonalityGap45.charK_harmonic": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat),   Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 (i : Nat),       instLTNat.lt (instHAdd.hAdd i 1) (instHAdd.hAdd k' 1) \u2192         CubicGonalityGap45.IsHarmonicMod (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) 8           (CubicGonalityGap45.charK C i)",
+      "CubicGonalityGap45.ChainCharSpec.specN_pos": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' : Nat), Int.instLTInt.lt 0 (S.specN k')",
+      "CubicGonalityGap45.ChainCharSpec.specG_mod_coord": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat) (v : Fin n),   Int.instDvd.dvd (S.specN k')     (instHSub.hSub (S.specG k' n v)       (instHAdd.hAdd (instHMul.hMul S.s (CubicGonalityGap45.chainC S.core v.val)) (S.specHvExt v)))",
+      "CubicGonalityGap45.ChainCharSpec.specG_laplacian_chain_zero": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 (v : Fin n),       instLENat.le S.core.base v.val \u2192         Eq (CubicGonalityGap45.laplacian (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) (S.specG k' n) v)           0",
+      "CubicGonalityGap45.ChainCharSpec.specG_harmonic": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     CubicGonalityGap45.IsHarmonicMod (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) (S.specN k')       (S.specG k' n)",
+      "CubicGonalityGap45.ChainCharSpec.specG1_harmonic": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   instLENat.le 1 k' \u2192     Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192       CubicGonalityGap45.IsHarmonicMod (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n)         (instHMul.hMul 8 (S.specN k')) (S.specG1 k' n)",
+      "CubicGonalityGap45.ChainCharSpec.specG_eval_mod_coord": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat) (E : Fin n \u2192 Int),   Int.instDvd.dvd (S.specN k')     (instHSub.hSub (CubicGonalityGap45.evalChar (S.specG k' n) E)       (instHAdd.hAdd (instHMul.hMul S.s (CubicGonalityGap45.divC S.core E)) (S.divHv E)))",
+      "CubicGonalityGap45.ChainCharSpec.coord_bounds_deg_le4": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 {E : Fin n \u2192 Int},       CubicGonalityGap45.IsEffective E \u2192         Int.instLEInt.le (CubicGonalityGap45.divDeg E) 4 \u2192           And             (Int.instLTInt.lt (instHMul.hMul (-4) S.c0)               (instHAdd.hAdd (instHMul.hMul S.s (CubicGonalityGap45.divC S.core E)) (S.divHv E)))             (Int.instLEInt.le (instHAdd.hAdd (instHMul.hMul S.s (CubicGonalityGap45.divC S.core E)) (S.divHv E))               (instHMul.hMul (instHMul.hMul 16 S.s) (instHAdd.hAdd k'.cast 1)))",
+      "CubicGonalityGap45.ChainCharSpec.spec_comparison": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 {E E' : Fin n \u2192 Int},       CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) E E' \u2192         CubicGonalityGap45.IsEffective E \u2192           Int.instLEInt.le (CubicGonalityGap45.divDeg E) 4 \u2192             CubicGonalityGap45.IsEffective E' \u2192               Int.instLEInt.le (CubicGonalityGap45.divDeg E') 4 \u2192                 Exists fun m =>                   And (Int.instLEInt.le (-3) m)                     (And (Int.instLEInt.le m 3)                       (And                         (Eq                           (instHAdd.hAdd                             (instHMul.hMul S.s                               (instHSub.hSub (CubicGonalityGap45.divC S.core E) (CubicGonalityGap45.divC S.core E')))                             (instHSub.hSub (S.divHv E) (S.divHv E')))                           (instHMul.hMul m (S.specN k')))                         (Eq (instHMod.hMod (instHSub.hSub (S.divHv E) (S.divHv E')) S.s)                           (instHMod.hMod (instHMul.hMul S.c0 m) S.s))))",
+      "CubicGonalityGap45.ChainCharSpec.spec_separation": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' : Nat) {d : Nat},   instLTNat.lt 0 d \u2192     instLTNat.lt d (instHAdd.hAdd k' 1) \u2192       Not (Int.instDvd.dvd (S.specN k') (instHMul.hMul (instHMul.hMul 8 S.s) d.cast))",
+      "CubicGonalityGap45.gRepMod_sub_gRep_dvd": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat) (v : Fin n),   Int.instDvd.dvd (S.specN k') (instHSub.hSub (CubicGonalityGap45.gRepMod S k' v) (CubicGonalityGap45.gRep S v))",
+      "CubicGonalityGap45.listSumBy_gRep": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) {n : Nat} (L : List (Fin n)),   Eq     (instHAdd.hAdd       (instHMul.hMul S.s (CubicGonalityGap45.listSumBy (fun v => CubicGonalityGap45.chainC S.core v.val) L))       (CubicGonalityGap45.listSumBy S.specHvExt L))     (CubicGonalityGap45.listSumBy (CubicGonalityGap45.gRep S) L)",
+      "CubicGonalityGap45.gRep_list_dvd": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 {E E' : Fin n \u2192 Int},       CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) E E' \u2192         \u2200 (L L' : List (Fin n)),           (\u2200 (v : Fin n), Eq (E v) (CubicGonalityGap45.listCountInt v L)) \u2192             (\u2200 (v : Fin n), Eq (E' v) (CubicGonalityGap45.listCountInt v L')) \u2192               Int.instDvd.dvd (S.specN k')                 (instHSub.hSub (CubicGonalityGap45.listSumBy (CubicGonalityGap45.gRep S) L)                   (CubicGonalityGap45.listSumBy (CubicGonalityGap45.gRep S) L'))",
+      "CubicGonalityGap45.gRepMod_list_sub_gRep_dvd": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat) (L : List (Fin n)),   Int.instDvd.dvd (S.specN k')     (instHSub.hSub (CubicGonalityGap45.listSumBy (CubicGonalityGap45.gRepMod S k') L)       (CubicGonalityGap45.listSumBy (CubicGonalityGap45.gRep S) L))",
+      "CubicGonalityGap45.gRepMod_list_dvd": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 {E E' : Fin n \u2192 Int},       CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) E E' \u2192         \u2200 (L L' : List (Fin n)),           (\u2200 (v : Fin n), Eq (E v) (CubicGonalityGap45.listCountInt v L)) \u2192             (\u2200 (v : Fin n), Eq (E' v) (CubicGonalityGap45.listCountInt v L')) \u2192               Int.instDvd.dvd (S.specN k')                 (instHSub.hSub (CubicGonalityGap45.listSumBy (CubicGonalityGap45.gRepMod S k') L)                   (CubicGonalityGap45.listSumBy (CubicGonalityGap45.gRepMod S k') L'))",
+      "CubicGonalityGap45.vertex_trichotomy": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat),   Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     \u2200 (v : Fin n),       Or (Exists fun j => And (instLTNat.lt j (instHAdd.hAdd k' 1)) (CubicGonalityGap45.isInteriorOf C j v))         (Or (Exists fun i => And (instLTNat.lt i k') (CubicGonalityGap45.inConnY C i v))           (CubicGonalityGap45.inT0 C k' v))",
+      "CubicGonalityGap45.gRep_interior": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) {n j : Nat} {v : Fin n},   CubicGonalityGap45.isInteriorOf S.core j v \u2192     Eq (CubicGonalityGap45.gRep S v) (instHMul.hMul S.s (instHAdd.hAdd (instHMul.hMul 4 j.cast) 3))",
+      "CubicGonalityGap45.gRepMod_interior": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' : Nat) {n j : Nat} {v : Fin n},   CubicGonalityGap45.isInteriorOf S.core j v \u2192     Eq (CubicGonalityGap45.gRepMod S k' v) (instHMul.hMul S.s (instHAdd.hAdd (instHMul.hMul 4 j.cast) 3))",
+      "CubicGonalityGap45.gRepMod_inConnY": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' : Nat) {n i : Nat},   instLTNat.lt i k' \u2192     \u2200 {v : Fin n},       CubicGonalityGap45.inConnY S.core i v \u2192         And           (Int.instLEInt.le (instHMul.hMul S.s (instHAdd.hAdd (instHMul.hMul 4 i.cast) 4))             (CubicGonalityGap45.gRepMod S k' v))           (Int.instLEInt.le (CubicGonalityGap45.gRepMod S k' v)             (instHMul.hMul S.s (instHAdd.hAdd (instHMul.hMul 4 i.cast) 6)))",
+      "CubicGonalityGap45.gRepMod_inT0": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' : Nat) {n : Nat} {v : Fin n},   CubicGonalityGap45.inT0 S.core k' v \u2192     And (Int.instLEInt.le (Int.instNegInt.neg S.c0) (CubicGonalityGap45.gRepMod S k' v))       (Int.instLEInt.le (CubicGonalityGap45.gRepMod S k' v) (instHMul.hMul 2 S.s))",
+      "CubicGonalityGap45.gRepMod_core": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' : Nat) {n : Nat} {v : Fin n},   instLTNat.lt v.val S.core.base \u2192     And (Int.instLTInt.lt (Int.instNegInt.neg S.c0) (CubicGonalityGap45.gRepMod S k' v))       (Int.instLEInt.le (CubicGonalityGap45.gRepMod S k' v) 0)",
+      "CubicGonalityGap45.charJ_eq_one_iff": "\u2200 (C : CubicGonalityGap45.ChainCore) (j : Nat) {n : Nat} (v : Fin n),   Iff (Eq (CubicGonalityGap45.charJ C j v) 1) (Eq v.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1))",
+      "CubicGonalityGap45.charJ_eq_neg_one_iff": "\u2200 (C : CubicGonalityGap45.ChainCore) (j : Nat) {n : Nat} (v : Fin n),   Iff (Eq (CubicGonalityGap45.charJ C j v) (-1)) (Eq v.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 2))",
+      "CubicGonalityGap45.charK_of_nonInterior": "\u2200 (C : CubicGonalityGap45.ChainCore) (i : Nat) {n : Nat} (v : Fin n),   (\u2200 (j : Nat), Not (CubicGonalityGap45.isInteriorOf C j v)) \u2192     Eq (CubicGonalityGap45.charK C i v) (ite (CubicGonalityGap45.inConnY C i v) 4 0)",
+      "CubicGonalityGap45.charK_pair_zero": "\u2200 (C : CubicGonalityGap45.ChainCore) (i j : Nat) {n : Nat} (u v : Fin n),   Eq u.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1) \u2192     Eq v.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 2) \u2192       Eq (instHAdd.hAdd (CubicGonalityGap45.charK C i u) (CubicGonalityGap45.charK C i v)) 0",
+      "CubicGonalityGap45.gRep_xy_step": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (j : Nat),   Eq     (instHSub.hSub (instHMul.hMul 2 (instHMul.hMul S.s (instHAdd.hAdd (instHMul.hMul 4 (instHAdd.hAdd j 1).cast) 3)))       (instHMul.hMul 2 (instHMul.hMul S.s (instHAdd.hAdd (instHMul.hMul 4 j.cast) 3))))     (instHMul.hMul 8 S.s)",
+      "CubicGonalityGap45.gRep_xy_diff": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) {j1 j2 : Nat},   instLTNat.lt j1 j2 \u2192     Eq       (instHSub.hSub (instHMul.hMul 2 (instHMul.hMul S.s (instHAdd.hAdd (instHMul.hMul 4 j2.cast) 3)))         (instHMul.hMul 2 (instHMul.hMul S.s (instHAdd.hAdd (instHMul.hMul 4 j1.cast) 3))))       (instHMul.hMul (instHMul.hMul 8 S.s) (instHSub.hSub j2 j1).cast)",
+      "CubicGonalityGap45.spec_gon_ge_4": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   instLENat.le 2 k' \u2192     Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192       \u2200 (D : Fin n \u2192 Int),         CubicGonalityGap45.IsEffective D \u2192           CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) D \u2192             Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.deg4_x_split": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (j : Nat)   (hj : instLTNat.lt j (instHAdd.hAdd k' 1)) (E : Fin n \u2192 Int) (u1 u2 u3 : Fin n),   (\u2200 (v : Fin n),       Eq (E v)         (CubicGonalityGap45.listCountInt v           (List.cons (CubicGonalityGap45.chX C k' n hn j hj) (List.cons u1 (List.cons u2 (List.cons u3 List.nil)))))) \u2192     Int.instDvd.dvd 4 (CubicGonalityGap45.evalChar (CubicGonalityGap45.charJ C j) E) \u2192       Or         (\u2200 (v : Fin n),           Eq (E v)             (CubicGonalityGap45.listCountInt v               (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                 (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                   (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                     (List.cons (CubicGonalityGap45.chX C k' n hn j hj) List.nil))))))         (Exists fun z1 =>           Exists fun z2 =>             \u2200 (v : Fin n),               Eq (E v)                 (CubicGonalityGap45.listCountInt v                   (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                     (List.cons (CubicGonalityGap45.chY C k' n hn j hj) (List.cons z1 (List.cons z2 List.nil))))))",
+      "CubicGonalityGap45.deg4_shape_at_x": "\u2200 (C : CubicGonalityGap45.ChainCore) (k' n : Nat)   (hn : Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) (j : Nat)   (hj : instLTNat.lt j (instHAdd.hAdd k' 1)) (E : Fin n \u2192 Int) (u1 u2 u3 : Fin n),   (\u2200 (v : Fin n),       Eq (E v)         (CubicGonalityGap45.listCountInt v           (List.cons (CubicGonalityGap45.chX C k' n hn j hj) (List.cons u1 (List.cons u2 (List.cons u3 List.nil)))))) \u2192     (\u2200 (l : Nat),         instLTNat.lt l (instHAdd.hAdd k' 1) \u2192           Int.instDvd.dvd 4 (CubicGonalityGap45.evalChar (CubicGonalityGap45.charJ C l) E)) \u2192       Or         (\u2200 (v : Fin n),           Eq (E v)             (CubicGonalityGap45.listCountInt v               (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                 (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                   (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                     (List.cons (CubicGonalityGap45.chX C k' n hn j hj) List.nil))))))         (Or           (Exists fun l =>             Exists fun hl =>               \u2200 (v : Fin n),                 Eq (E v)                   (CubicGonalityGap45.listCountInt v                     (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                       (List.cons (CubicGonalityGap45.chY C k' n hn j hj)                         (List.cons (CubicGonalityGap45.chX C k' n hn l hl)                           (List.cons (CubicGonalityGap45.chY C k' n hn l hl) List.nil))))))           (Exists fun z1 =>             Exists fun z2 =>               And (\u2200 (l : Nat), Not (CubicGonalityGap45.isInteriorOf C l z1))                 (And (\u2200 (l : Nat), Not (CubicGonalityGap45.isInteriorOf C l z2))                   (\u2200 (v : Fin n),                     Eq (E v)                       (CubicGonalityGap45.listCountInt v                         (List.cons (CubicGonalityGap45.chX C k' n hn j hj)                           (List.cons (CubicGonalityGap45.chY C k' n hn j hj)                             (List.cons z1 (List.cons z2 List.nil)))))))))",
+      "CubicGonalityGap45.spec_step1_J_zero": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   instLENat.le 3 k' \u2192     Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192       \u2200 {D : Fin n \u2192 Int},         Eq (CubicGonalityGap45.divDeg D) 4 \u2192           CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) D \u2192             \u2200 (j : Nat),               instLTNat.lt j (instHAdd.hAdd k' 1) \u2192                 Int.instDvd.dvd 4 (CubicGonalityGap45.evalChar (CubicGonalityGap45.charJ S.core j) D)",
+      "CubicGonalityGap45.spec_step3_K_zero": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   instLENat.le 3 k' \u2192     Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192       \u2200 {D : Fin n \u2192 Int},         Eq (CubicGonalityGap45.divDeg D) 4 \u2192           CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) D \u2192             \u2200 (i : Nat),               instLTNat.lt i k' \u2192 Int.instDvd.dvd 8 (CubicGonalityGap45.evalChar (CubicGonalityGap45.charK S.core i) D)",
+      "CubicGonalityGap45.spec_step4a_Hfree": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat),   instLENat.le 3 k' \u2192     \u2200 (hn : Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))) {D : Fin n \u2192 Int},       Eq (CubicGonalityGap45.divDeg D) 4 \u2192         CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) D \u2192           Exists fun j =>             Exists fun hj =>               Exists fun M =>                 Exists fun z1 =>                   Exists fun z2 =>                     And (CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) D M)                       (And (CubicGonalityGap45.IsEffective M)                         (And (Eq (CubicGonalityGap45.divDeg M) 4)                           (And (instLENat.le S.core.base z1.val)                             (And (instLENat.le S.core.base z2.val)                               (\u2200 (v : Fin n),                                 Eq (M v)                                   (CubicGonalityGap45.listCountInt v                                     (List.cons (CubicGonalityGap45.chX S.core k' n hn j hj)                                       (List.cons (CubicGonalityGap45.chY S.core k' n hn j hj)                                         (List.cons z1 (List.cons z2 List.nil))))))))))",
+      "CubicGonalityGap45.toT0Tag_spec": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat) {v : Fin n},   CubicGonalityGap45.inT0 S.core k' v \u2192     And (instLTNat.lt (CubicGonalityGap45.toT0Tag S k' v) (instHAdd.hAdd S.core.base 2))       (And (Eq (S.specHvExt v) (CubicGonalityGap45.tagHv S (CubicGonalityGap45.toT0Tag S k' v)))         (Eq (CubicGonalityGap45.chainC S.core v.val)           (instHAdd.hAdd             (instHMul.hMul (CubicGonalityGap45.tagCk S (CubicGonalityGap45.toT0Tag S k' v)) (instHAdd.hAdd k'.cast 1))             (CubicGonalityGap45.tagCc S (CubicGonalityGap45.toT0Tag S k' v)))))",
+      "CubicGonalityGap45.toT0Tag_inj": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat) {u v : Fin n},   CubicGonalityGap45.inT0 S.core k' u \u2192     CubicGonalityGap45.inT0 S.core k' v \u2192       Ne u v \u2192 Ne (CubicGonalityGap45.toT0Tag S k' u) (CubicGonalityGap45.toT0Tag S k' v)",
+      "CubicGonalityGap45.cancel_s_eq": "\u2200 {s k c0 m x h : Int},   Int.instLTInt.lt 0 s \u2192     Eq (instHAdd.hAdd (instHMul.hMul s x) h)         (instHMul.hMul m (instHAdd.hAdd (instHMul.hMul (instHMul.hMul 4 s) k) c0)) \u2192       Eq (instHMod.hMod (instHSub.hSub h (instHMul.hMul c0 m)) s) 0 \u2192         Eq x           (instHSub.hSub (instHMul.hMul (instHMul.hMul 4 m) k) (instHDiv.hDiv (instHSub.hSub h (instHMul.hMul c0 m)) s))",
+      "CubicGonalityGap45.spec_step4_fold_unique": "\u2200 {S : CubicGonalityGap45.ChainCharSpec} (C : CubicGonalityGap45.ChainLowerCert S) (k' n : Nat)   (hk' : instLENat.le 3 k') (hn : Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))))   {D : Fin n \u2192 Int},   Eq (CubicGonalityGap45.divDeg D) 4 \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) D \u2192       CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) D         (CubicGonalityGap45.foldDX S.core k' n hn 1 \u22ef)",
+      "CubicGonalityGap45.blockPair_props": "\u2200 (S : CubicGonalityGap45.ChainCharSpec) (k' n : Nat) {u v : Fin n},   CubicGonalityGap45.isBlockPair S.core k' u v \u2192     And (Eq (S.specHvExt u) 0)       (And (Eq (S.specHvExt v) 0)         (And           (Int.instLEInt.le 6             (instHAdd.hAdd (CubicGonalityGap45.chainC S.core u.val) (CubicGonalityGap45.chainC S.core v.val)))           (And             (Int.instLEInt.le               (instHAdd.hAdd (CubicGonalityGap45.chainC S.core u.val) (CubicGonalityGap45.chainC S.core v.val))               (instHSub.hSub (instHMul.hMul 8 (instHAdd.hAdd k'.cast 1)) 2))             (And               (Eq                 (instHMod.hMod                   (instHAdd.hAdd (CubicGonalityGap45.chainC S.core u.val) (CubicGonalityGap45.chainC S.core v.val)) 4)                 2)               (Int.instDvd.dvd (instHMul.hMul 8 (S.specN k'))                 (instHSub.hSub (instHAdd.hAdd (S.specG1 k' n u) (S.specG1 k' n v))                   (instHMul.hMul (instHMul.hMul 4 S.s)                     (instHAdd.hAdd (CubicGonalityGap45.chainC S.core u.val)                       (CubicGonalityGap45.chainC S.core v.val)))))))))",
+      "CubicGonalityGap45.spec_mfgon_ge_5": "\u2200 {S : CubicGonalityGap45.ChainCharSpec} (C : CubicGonalityGap45.ChainLowerCert S) (k' n : Nat),   instLENat.le 3 k' \u2192     Eq n (instHAdd.hAdd S.core.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192       \u2200 (D : Fin n \u2192 Int),         CubicGonalityGap45.IsMultFree D \u2192           CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph S.core (instHAdd.hAdd k' 1) n) D \u2192             Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.allNatBelow_iff": "\u2200 {bound : Nat} {p : Nat \u2192 Bool},   Iff (Eq (CubicGonalityGap45.allNatBelow bound p) Bool.true) (\u2200 (i : Nat), instLTNat.lt i bound \u2192 Eq (p i) Bool.true)",
+      "CubicGonalityGap45.allM_iff": "\u2200 {p : Int \u2192 Bool},   Iff (Eq (CubicGonalityGap45.allM p) Bool.true)     (\u2200 (m : Int), Int.instLEInt.le (-3) m \u2192 Int.instLEInt.le m 3 \u2192 Eq (p m) Bool.true)",
+      "CubicGonalityGap45.graphW_gon_ge_4_ge2": "\u2200 (t : Nat),   instLENat.le 2 t \u2192     \u2200 (D : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t)) \u2192 Int),       CubicGonalityGap45.IsEffective D \u2192         CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW t) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphW_mfgon_ge_5_ge3": "\u2200 (t : Nat),   instLENat.le 3 t \u2192     \u2200 (D : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t)) \u2192 Int),       CubicGonalityGap45.IsMultFree D \u2192         CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW t) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.haX_harmonic": "\u2200 (k' n : Nat),   Eq n (instHAdd.hAdd CubicGonalityGap45.coreX.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     CubicGonalityGap45.IsHarmonicMod (CubicGonalityGap45.chainGraph CubicGonalityGap45.coreX (instHAdd.hAdd k' 1) n) 3       fun v => CubicGonalityGap45.haX v.val",
+      "CubicGonalityGap45.graphX_gon_ge_4_ge3": "\u2200 (t : Nat),   instLENat.le 3 t \u2192     \u2200 (D : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 t)) \u2192 Int),       CubicGonalityGap45.IsEffective D \u2192         CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX t) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX_mfgon_ge_5_ge4": "\u2200 (t : Nat),   instLENat.le 4 t \u2192     \u2200 (D : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 t)) \u2192 Int),       CubicGonalityGap45.IsMultFree D \u2192         CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX t) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.bitOnP_zero": "\u2200 (i : Nat), Eq (CubicGonalityGap45.bitOnP 0 (instHPow.hPow 2 i)) 0",
+      "CubicGonalityGap45.bitOnP_lt_two": "\u2200 (m p : Nat), Or (Eq (CubicGonalityGap45.bitOnP m p) 0) (Eq (CubicGonalityGap45.bitOnP m p) 1)",
+      "CubicGonalityGap45.bitOnP_two_pow": "\u2200 (q i : Nat), Eq (CubicGonalityGap45.bitOnP (instHPow.hPow 2 q) (instHPow.hPow 2 i)) (ite (Eq i q) 1 0)",
+      "CubicGonalityGap45.bitOnP_add_two_pow": "\u2200 (m v i : Nat),   Eq (CubicGonalityGap45.bitOnP m (instHPow.hPow 2 v)) 0 \u2192     Eq (CubicGonalityGap45.bitOnP (instHAdd.hAdd m (instHPow.hPow 2 v)) (instHPow.hPow 2 i))       (ite (Eq i v) 1 (CubicGonalityGap45.bitOnP m (instHPow.hPow 2 i)))",
+      "CubicGonalityGap45.bitOnP_allMask": "\u2200 (n i : Nat),   instLTNat.lt i n \u2192 Eq (CubicGonalityGap45.bitOnP (instHSub.hSub (instHPow.hPow 2 n) 1) (instHPow.hPow 2 i)) 1",
+      "CubicGonalityGap45.checkEntry_valid": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (k : Nat) (e : CubicGonalityGap45.AdjEntry),   Eq (CubicGonalityGap45.checkEntry G k e) Bool.true \u2192 And (Eq e.fst k) (CubicGonalityGap45.EntryValid G e)",
+      "CubicGonalityGap45.adjListValid_all": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (adjL : List CubicGonalityGap45.AdjEntry),   Eq (CubicGonalityGap45.AdjListValid G adjL) Bool.true \u2192     And (Eq adjL.length n)       (\u2200 (e : CubicGonalityGap45.AdjEntry), List.instMembership.mem adjL e \u2192 CubicGonalityGap45.EntryValid G e)",
+      "CubicGonalityGap45.outDeg_of_three_nbrs": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (S : Fin n \u2192 Bool) (v u1 u2 u3 : Fin n),   Ne u1 u2 \u2192     Ne u1 u3 \u2192       Ne u2 u3 \u2192         (\u2200 (w : Fin n), Iff (Eq (G.adj v w) Bool.true) (Or (Eq w u1) (Or (Eq w u2) (Eq w u3)))) \u2192           Eq (CubicGonalityGap45.outDeg G S v)             (instHAdd.hAdd (instHAdd.hAdd (ite (Eq (S u1) Bool.false) 1 0) (ite (Eq (S u2) Bool.false) 1 0))               (ite (Eq (S u3) Bool.false) 1 0))",
+      "CubicGonalityGap45.burnSweep4_sound": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (c0 c1 c2 c3 : Nat) (S : Fin n \u2192 Bool)   (L : List CubicGonalityGap45.AdjEntry),   (\u2200 (e : CubicGonalityGap45.AdjEntry), List.instMembership.mem L e \u2192 CubicGonalityGap45.EntryValid G e) \u2192     \u2200 (burnt : Nat),       (\u2200 (u : Fin n), Eq (CubicGonalityGap45.bitOnP burnt (instHPow.hPow 2 u.val)) 1 \u2192 Eq (S u) Bool.false) \u2192         Or           (\u2200 (u : Fin n),             Eq (CubicGonalityGap45.bitOnP (CubicGonalityGap45.burnSweep4 L c0 c1 c2 c3 burnt) (instHPow.hPow 2 u.val))                 1 \u2192               Eq (S u) Bool.false)           (Exists fun v =>             And (Eq (S v) Bool.true)               (Int.instLTInt.lt (CubicGonalityGap45.div4 n c0 c1 c2 c3 v) (CubicGonalityGap45.outDeg G S v)))",
+      "CubicGonalityGap45.burnLoop4_sound": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (adjL : List CubicGonalityGap45.AdjEntry),   (\u2200 (e : CubicGonalityGap45.AdjEntry), List.instMembership.mem adjL e \u2192 CubicGonalityGap45.EntryValid G e) \u2192     \u2200 (c0 c1 c2 c3 : Nat) (S : Fin n \u2192 Bool) (steps burnt : Nat),       (\u2200 (u : Fin n), Eq (CubicGonalityGap45.bitOnP burnt (instHPow.hPow 2 u.val)) 1 \u2192 Eq (S u) Bool.false) \u2192         Or           (\u2200 (u : Fin n),             Eq                 (CubicGonalityGap45.bitOnP                   (CubicGonalityGap45.burnLoop4 adjL (instHSub.hSub (instHPow.hPow 2 n) 1) c0 c1 c2 c3 steps burnt)                   (instHPow.hPow 2 u.val))                 1 \u2192               Eq (S u) Bool.false)           (Exists fun v =>             And (Eq (S v) Bool.true)               (Int.instLTInt.lt (CubicGonalityGap45.div4 n c0 c1 c2 c3 v) (CubicGonalityGap45.outDeg G S v)))",
+      "CubicGonalityGap45.listCountNat_emitCopies": "\u2200 (v w k : Nat) (acc : List Nat),   Eq (CubicGonalityGap45.listCountNat w (CubicGonalityGap45.emitCopies v k acc))     (instHAdd.hAdd (ite (Eq (instBEqOfDecidableEq.beq v w) Bool.true) k 0) (CubicGonalityGap45.listCountNat w acc))",
+      "CubicGonalityGap45.fireListAux_count": "\u2200 (c0 c1 c2 c3 burnt : Nat) (L : List CubicGonalityGap45.AdjEntry) (res : List Nat),   Eq (CubicGonalityGap45.fireListAux c0 c1 c2 c3 burnt L) (Option.some res) \u2192     \u2200 (k : Nat),       (\u2200 (e : CubicGonalityGap45.AdjEntry), List.instMembership.mem L e \u2192 instLENat.le k e.fst) \u2192         \u2200 (v : Nat), instLTNat.lt v k \u2192 Eq (CubicGonalityGap45.listCountNat v res) 0",
+      "CubicGonalityGap45.fireListAux_linEquiv": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (adjL : List CubicGonalityGap45.AdjEntry),   Eq (CubicGonalityGap45.AdjListValid G adjL) Bool.true \u2192     \u2200 (c0 c1 c2 c3 burnt : Nat) (res : List Nat),       Eq (CubicGonalityGap45.fireListAux c0 c1 c2 c3 burnt adjL) (Option.some res) \u2192         CubicGonalityGap45.LinEquiv G (CubicGonalityGap45.div4 n c0 c1 c2 c3) fun v =>           (CubicGonalityGap45.listCountNat v.val res).cast",
+      "CubicGonalityGap45.nat_beq_comm": "\u2200 (a b : Nat), Eq (instBEqOfDecidableEq.beq a b) (instBEqOfDecidableEq.beq b a)",
+      "CubicGonalityGap45.dharNoPosRank_sound": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (adjL : List CubicGonalityGap45.AdjEntry),   Eq (CubicGonalityGap45.AdjListValid G adjL) Bool.true \u2192     \u2200 (q : Nat),       instLTNat.lt q n \u2192         \u2200 (fuel c0 c1 c2 c3 : Nat),           Eq               (CubicGonalityGap45.dharNoPosRank adjL n (instHSub.hSub (instHPow.hPow 2 n) 1) q (instHPow.hPow 2 q) fuel                 c0 c1 c2 c3)               Bool.true \u2192             Not (CubicGonalityGap45.HasPosRank G (CubicGonalityGap45.div4 n c0 c1 c2 c3))",
+      "CubicGonalityGap45.dharReachQ_sound": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (adjL : List CubicGonalityGap45.AdjEntry),   Eq (CubicGonalityGap45.AdjListValid G adjL) Bool.true \u2192     \u2200 (q : Nat) (hq : instLTNat.lt q n) (fuel c0 c1 c2 c3 : Nat),       Eq           (CubicGonalityGap45.dharReachQ adjL n (instHSub.hSub (instHPow.hPow 2 n) 1) q (instHPow.hPow 2 q) fuel c0 c1             c2 c3)           Bool.true \u2192         Exists fun D' =>           And (CubicGonalityGap45.LinEquiv G (CubicGonalityGap45.div4 n c0 c1 c2 c3) D')             (And (CubicGonalityGap45.IsEffective D') (Int.instLEInt.le 1 (D' \u27e8q, hq\u27e9)))",
+      "CubicGonalityGap45.killAnyRoot_sound": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (adjL : List CubicGonalityGap45.AdjEntry),   Eq (CubicGonalityGap45.AdjListValid G adjL) Bool.true \u2192     \u2200 (roots : List (Prod Nat Nat)),       (\u2200 (p : Prod Nat Nat),           List.instMembership.mem roots p \u2192 And (instLTNat.lt p.fst n) (Eq p.snd (instHPow.hPow 2 p.fst))) \u2192         \u2200 (fuel c0 c1 c2 c3 : Nat),           Eq (CubicGonalityGap45.killAnyRoot adjL n (instHSub.hSub (instHPow.hPow 2 n) 1) roots fuel c0 c1 c2 c3)               Bool.true \u2192             Not (CubicGonalityGap45.HasPosRank G (CubicGonalityGap45.div4 n c0 c1 c2 c3))",
+      "CubicGonalityGap45.checkSwap_sound": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (a b : Nat) (ha : instLTNat.lt a n) (hb : instLTNat.lt b n),   Eq (CubicGonalityGap45.checkSwap G a b) Bool.true \u2192     \u2200 (u v : Fin n),       Eq (G.adj u v) (G.adj (CubicGonalityGap45.swapFin a b ha hb u) (CubicGonalityGap45.swapFin a b ha hb v))",
+      "CubicGonalityGap45.div4_eq_listCount": "\u2200 {n : Nat} (c0 c1 c2 c3 : Fin n),   Eq (CubicGonalityGap45.div4 n c0.val c1.val c2.val c3.val) fun v =>     CubicGonalityGap45.listCountInt v (List.cons c0 (List.cons c1 (List.cons c2 (List.cons c3 List.nil))))",
+      "CubicGonalityGap45.gon_ge_4_of_unique_deg4": "\u2200 {n : Nat} (hn : instLENat.le 2 n) (G : CubicGonalityGap45.SimpleGraph n) (F : Fin n \u2192 Int),   (\u2200 (D : Fin n \u2192 Int),       CubicGonalityGap45.IsEffective D \u2192         Eq (CubicGonalityGap45.divDeg D) 4 \u2192 CubicGonalityGap45.HasPosRank G D \u2192 CubicGonalityGap45.LinEquiv G D F) \u2192     \u2200 (\u03c7 : Fin n \u2192 Int) (M : Int),       CubicGonalityGap45.IsHarmonicMod G M \u03c7 \u2192         Not (Int.instDvd.dvd M (instHSub.hSub (\u03c7 \u27e80, \u22ef\u27e9) (\u03c7 \u27e81, \u22ef\u27e9))) \u2192           \u2200 (D : Fin n \u2192 Int),             CubicGonalityGap45.IsEffective D \u2192               CubicGonalityGap45.HasPosRank G D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.swap_hasPosRank": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (a b : Nat) (ha : instLTNat.lt a n) (hb : instLTNat.lt b n),   (\u2200 (u v : Fin n),       Eq (G.adj u v) (G.adj (CubicGonalityGap45.swapFin a b ha hb u) (CubicGonalityGap45.swapFin a b ha hb v))) \u2192     \u2200 (c0 c1 c2 c3 : Fin n),       CubicGonalityGap45.HasPosRank G (CubicGonalityGap45.div4 n c0.val c1.val c2.val c3.val) \u2192         CubicGonalityGap45.HasPosRank G           (CubicGonalityGap45.div4 n (CubicGonalityGap45.swapFin a b ha hb c0).val             (CubicGonalityGap45.swapFin a b ha hb c1).val (CubicGonalityGap45.swapFin a b ha hb c2).val             (CubicGonalityGap45.swapFin a b ha hb c3).val)",
+      "CubicGonalityGap45.extract_nondiv_pair": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (w a b : Fin n),   Ne w a \u2192     Ne w b \u2192       (\u2200 (u v : Fin n),           Eq (G.adj u v)             (G.adj (CubicGonalityGap45.swapFin a.val b.val \u22ef \u22ef u) (CubicGonalityGap45.swapFin a.val b.val \u22ef \u22ef v))) \u2192         \u2200 (\u03c7 : Fin n \u2192 Int) (M : Int),           CubicGonalityGap45.IsHarmonicMod G M \u03c7 \u2192             (\u2200 (v : Fin n), Ne v a \u2192 Ne v b \u2192 Eq (\u03c7 v) 0) \u2192               \u2200 {D : Fin n \u2192 Int},                 Eq (CubicGonalityGap45.divDeg D) 4 \u2192                   CubicGonalityGap45.HasPosRank G D \u2192                     Not (Int.instDvd.dvd M (CubicGonalityGap45.evalChar \u03c7 D)) \u2192                       Exists fun u1 =>                         Exists fun u2 =>                           And (instLENat.le u1 u2)                             (And (instLTNat.lt u2 n)                               (CubicGonalityGap45.HasPosRank G (CubicGonalityGap45.div4 n w.val a.val u1 u2)))",
+      "CubicGonalityGap45.extract_two_nondiv": "\u2200 {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (w a1 b1 a2 b2 : Fin n),   And (Ne w a1)       (And (Ne w b1) (And (Ne w a2) (And (Ne w b2) (And (Ne a1 a2) (And (Ne a1 b2) (And (Ne b1 a2) (Ne b1 b2))))))) \u2192     (\u2200 (u v : Fin n),         Eq (G.adj u v)           (G.adj (CubicGonalityGap45.swapFin a1.val b1.val \u22ef \u22ef u) (CubicGonalityGap45.swapFin a1.val b1.val \u22ef \u22ef v))) \u2192       (\u2200 (u v : Fin n),           Eq (G.adj u v)             (G.adj (CubicGonalityGap45.swapFin a2.val b2.val \u22ef \u22ef u) (CubicGonalityGap45.swapFin a2.val b2.val \u22ef \u22ef v))) \u2192         \u2200 (\u03c71 \u03c72 : Fin n \u2192 Int) (M1 M2 : Int),           CubicGonalityGap45.IsHarmonicMod G M1 \u03c71 \u2192             CubicGonalityGap45.IsHarmonicMod G M2 \u03c72 \u2192               (\u2200 (v : Fin n), Ne v a1 \u2192 Ne v b1 \u2192 Eq (\u03c71 v) 0) \u2192                 (\u2200 (v : Fin n), Ne v a2 \u2192 Ne v b2 \u2192 Eq (\u03c72 v) 0) \u2192                   \u2200 {D : Fin n \u2192 Int},                     Eq (CubicGonalityGap45.divDeg D) 4 \u2192                       CubicGonalityGap45.HasPosRank G D \u2192                         Not (Int.instDvd.dvd M1 (CubicGonalityGap45.evalChar \u03c71 D)) \u2192                           Not (Int.instDvd.dvd M2 (CubicGonalityGap45.evalChar \u03c72 D)) \u2192                             Exists fun u =>                               And (instLTNat.lt u n)                                 (CubicGonalityGap45.HasPosRank G (CubicGonalityGap45.div4 n w.val a1.val a2.val u))",
+      "CubicGonalityGap45.extract_diamond_div": "\u2200 {n : Nat} (C : CubicGonalityGap45.ChainCore) (k' j : Nat),   Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     instLTNat.lt j (instHAdd.hAdd k' 1) \u2192       \u2200 {D : Fin n \u2192 Int},         Eq (CubicGonalityGap45.divDeg D) 4 \u2192           CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) D \u2192             Int.instDvd.dvd 4 (CubicGonalityGap45.evalChar (CubicGonalityGap45.charJ C j) D) \u2192               have x := instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1;               have y := instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 2;               Or                 (CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)                   (CubicGonalityGap45.div4 n x x x x))                 (Exists fun u1 =>                   Exists fun u2 =>                     And (instLENat.le u1 u2)                       (And (instLTNat.lt u2 n)                         (And                           (CubicGonalityGap45.LinEquiv (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) D                             (CubicGonalityGap45.div4 n x y u1 u2))                           (CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)                             (CubicGonalityGap45.div4 n x y u1 u2)))))",
+      "CubicGonalityGap45.extract_diamond_nondiv": "\u2200 {n : Nat} (C : CubicGonalityGap45.ChainCore) (k' j : Nat),   Eq n (instHAdd.hAdd C.base (instHMul.hMul 4 (instHAdd.hAdd k' 1))) \u2192     instLTNat.lt j (instHAdd.hAdd k' 1) \u2192       \u2200 (a' b' : Fin n),         And (Ne a'.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1))             (And (Ne a'.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 2))               (And (Ne b'.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1))                 (Ne b'.val (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 2)))) \u2192           (\u2200 (u v : Fin n),               Eq ((CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n).adj u v)                 ((CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n).adj                   (CubicGonalityGap45.swapFin a'.val b'.val \u22ef \u22ef u) (CubicGonalityGap45.swapFin a'.val b'.val \u22ef \u22ef v))) \u2192             \u2200 (\u03c7' : Fin n \u2192 Int) (M' : Int),               CubicGonalityGap45.IsHarmonicMod (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) M' \u03c7' \u2192                 (\u2200 (v : Fin n), Ne v a' \u2192 Ne v b' \u2192 Eq (\u03c7' v) 0) \u2192                   \u2200 {D : Fin n \u2192 Int},                     Eq (CubicGonalityGap45.divDeg D) 4 \u2192                       CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n) D \u2192                         Int.instDvd.dvd 4 (CubicGonalityGap45.evalChar (CubicGonalityGap45.charJ C j) D) \u2192                           Not (Int.instDvd.dvd M' (CubicGonalityGap45.evalChar \u03c7' D)) \u2192                             Not                                 (CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)                                   (CubicGonalityGap45.div4 n                                     (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1)                                     (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1)                                     (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1)                                     (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1))) \u2192                               Exists fun u =>                                 And (instLTNat.lt u n)                                   (CubicGonalityGap45.HasPosRank                                     (CubicGonalityGap45.chainGraph C (instHAdd.hAdd k' 1) n)                                     (CubicGonalityGap45.div4 n                                       (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 1)                                       (instHAdd.hAdd (instHAdd.hAdd C.base (instHMul.hMul 4 j)) 2) a'.val u))",
+      "CubicGonalityGap45.extract_twin3_div": "\u2200 {n : Nat},   instLENat.le 5 n \u2192     \u2200 (G : CubicGonalityGap45.SimpleGraph n),       (CubicGonalityGap45.IsHarmonicMod G 3 fun v => CubicGonalityGap45.haX v.val) \u2192         \u2200 {D : Fin n \u2192 Int},           Eq (CubicGonalityGap45.divDeg D) 4 \u2192             CubicGonalityGap45.HasPosRank G D \u2192               Int.instDvd.dvd 3 (CubicGonalityGap45.evalChar (fun v => CubicGonalityGap45.haX v.val) D) \u2192                 Or                   (Exists fun u =>                     And (instLTNat.lt u n)                       (And (CubicGonalityGap45.LinEquiv G D (CubicGonalityGap45.div4 n 3 3 3 u))                         (CubicGonalityGap45.HasPosRank G (CubicGonalityGap45.div4 n 3 3 3 u))))                   (Exists fun u1 =>                     Exists fun u2 =>                       And (instLENat.le u1 u2)                         (And (instLTNat.lt u2 n)                           (And (CubicGonalityGap45.LinEquiv G D (CubicGonalityGap45.div4 n 3 4 u1 u2))                             (CubicGonalityGap45.HasPosRank G (CubicGonalityGap45.div4 n 3 4 u1 u2)))))",
+      "CubicGonalityGap45.mfgon_ge_5_from_unique": "\u2200 {n : Nat},   instLENat.le 2 n \u2192     \u2200 (G : CubicGonalityGap45.SimpleGraph n) (F : Fin n \u2192 Int),       (\u2200 (D : Fin n \u2192 Int),           CubicGonalityGap45.IsEffective D \u2192             Eq (CubicGonalityGap45.divDeg D) 4 \u2192               CubicGonalityGap45.HasPosRank G D \u2192 CubicGonalityGap45.LinEquiv G D F) \u2192         (\u2200 (D : Fin n \u2192 Int),             CubicGonalityGap45.IsEffective D \u2192               CubicGonalityGap45.HasPosRank G D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)) \u2192           (\u2200 (u1 u2 u3 u4 : Fin n),               instLTNat.lt u1.val u2.val \u2192                 instLTNat.lt u2.val u3.val \u2192                   instLTNat.lt u3.val u4.val \u2192                     CubicGonalityGap45.LinEquiv G (CubicGonalityGap45.div4 n u1.val u2.val u3.val u4.val) F \u2192                       CubicGonalityGap45.HasPosRank G (CubicGonalityGap45.div4 n u1.val u2.val u3.val u4.val) \u2192 False) \u2192             \u2200 (D : Fin n \u2192 Int),               CubicGonalityGap45.IsMultFree D \u2192                 CubicGonalityGap45.HasPosRank G D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.emod_eq_of_dvd_sub": "\u2200 {a b M : Int},   Int.instLTInt.lt 0 M \u2192 Int.instDvd.dvd M (instHSub.hSub a b) \u2192 Eq (instHMod.hMod a M) (instHMod.hMod b M)",
+      "CubicGonalityGap45.div4_char_emod_eq": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} (f : Nat \u2192 Int) (M : Int),   Int.instLTInt.lt 0 M \u2192     (CubicGonalityGap45.IsHarmonicMod G M fun v => f v.val) \u2192       \u2200 {a1 a2 a3 a4 b1 b2 b3 b4 : Nat},         instLTNat.lt a1 n \u2192           instLTNat.lt a2 n \u2192             instLTNat.lt a3 n \u2192               instLTNat.lt a4 n \u2192                 instLTNat.lt b1 n \u2192                   instLTNat.lt b2 n \u2192                     instLTNat.lt b3 n \u2192                       instLTNat.lt b4 n \u2192                         CubicGonalityGap45.LinEquiv G (CubicGonalityGap45.div4 n a1 a2 a3 a4)                             (CubicGonalityGap45.div4 n b1 b2 b3 b4) \u2192                           Eq                             (instHMod.hMod (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (f a1) (f a2)) (f a3)) (f a4))                               M)                             (instHMod.hMod (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (f b1) (f b2)) (f b3)) (f b4))                               M)",
+      "CubicGonalityGap45.div4_char_emod_zero": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} (f : Nat \u2192 Int) (M : Int),   Int.instLTInt.lt 0 M \u2192     (CubicGonalityGap45.IsHarmonicMod G M fun v => f v.val) \u2192       \u2200 {a1 a2 a3 a4 b1 b2 b3 b4 : Nat},         instLTNat.lt a1 n \u2192           instLTNat.lt a2 n \u2192             instLTNat.lt a3 n \u2192               instLTNat.lt a4 n \u2192                 instLTNat.lt b1 n \u2192                   instLTNat.lt b2 n \u2192                     instLTNat.lt b3 n \u2192                       instLTNat.lt b4 n \u2192                         CubicGonalityGap45.LinEquiv G (CubicGonalityGap45.div4 n a1 a2 a3 a4)                             (CubicGonalityGap45.div4 n b1 b2 b3 b4) \u2192                           Eq                               (instHMod.hMod (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (f b1) (f b2)) (f b3)) (f b4))                                 M)                               0 \u2192                             Eq                               (instHMod.hMod (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (f a1) (f a2)) (f a3)) (f a4))                                 M)                               0",
+      "CubicGonalityGap45.div4_pair_emod_zero": "\u2200 {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} (f : Nat \u2192 Int) (M : Int),   (CubicGonalityGap45.IsHarmonicMod G M fun v => f v.val) \u2192     \u2200 {D : Fin n \u2192 Int},       Int.instDvd.dvd M (CubicGonalityGap45.evalChar (fun v => f v.val) D) \u2192         \u2200 {c1 c2 u1 u2 : Nat},           instLTNat.lt c1 n \u2192             instLTNat.lt c2 n \u2192               instLTNat.lt u1 n \u2192                 instLTNat.lt u2 n \u2192                   CubicGonalityGap45.LinEquiv G D (CubicGonalityGap45.div4 n c1 c2 u1 u2) \u2192                     Int.instDvd.dvd M (instHAdd.hAdd (f c1) (f c2)) \u2192                       Eq (instHMod.hMod (instHAdd.hAdd (f u1) (f u2)) M) 0",
+      "CubicGonalityGap45.graphW0_unique_deg4": "\u2200 (D : Fin 12 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW 0) D \u2192         CubicGonalityGap45.LinEquiv (CubicGonalityGap45.graphW 0) D (CubicGonalityGap45.div4 12 9 10 11 11)",
+      "CubicGonalityGap45.graphW0_gon_ge_4": "\u2200 (D : Fin 12 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW 0) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphW0_mfgon_ge_5": "\u2200 (D : Fin 12 \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW 0) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphW1_unique_deg4": "\u2200 (D : Fin 16 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW 1) D \u2192         CubicGonalityGap45.LinEquiv (CubicGonalityGap45.graphW 1) D (CubicGonalityGap45.div4 16 9 10 15 15)",
+      "CubicGonalityGap45.graphW1_gon_ge_4": "\u2200 (D : Fin 16 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW 1) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphW1_mfgon_ge_5": "\u2200 (D : Fin 16 \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW 1) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphW2_unique_deg4": "\u2200 (D : Fin 20 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW 2) D \u2192         CubicGonalityGap45.LinEquiv (CubicGonalityGap45.graphW 2) D (CubicGonalityGap45.div4 20 9 10 19 19)",
+      "CubicGonalityGap45.graphW2_mfgon_ge_5": "\u2200 (D : Fin 20 \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW 2) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX0_unique_deg4": "\u2200 (D : Fin 14 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 0) D \u2192         CubicGonalityGap45.LinEquiv (CubicGonalityGap45.graphX 0) D (CubicGonalityGap45.div4 14 3 3 3 10)",
+      "CubicGonalityGap45.graphX0_gon_ge_4": "\u2200 (D : Fin 14 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 0) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX0_mfgon_ge_5": "\u2200 (D : Fin 14 \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 0) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.extract_twin3_nondivJ0": "\u2200 (k' n : Nat) (hn : Eq n (instHAdd.hAdd CubicGonalityGap45.coreX.base (instHMul.hMul 4 (instHAdd.hAdd k' 1)))),   (\u2200 (u v : Fin n),       Eq ((CubicGonalityGap45.chainGraph CubicGonalityGap45.coreX (instHAdd.hAdd k' 1) n).adj u v)         ((CubicGonalityGap45.chainGraph CubicGonalityGap45.coreX (instHAdd.hAdd k' 1) n).adj           (CubicGonalityGap45.swapFin 15 16 \u22ef \u22ef u) (CubicGonalityGap45.swapFin 15 16 \u22ef \u22ef v))) \u2192     \u2200 {D : Fin n \u2192 Int},       Eq (CubicGonalityGap45.divDeg D) 4 \u2192         CubicGonalityGap45.HasPosRank (CubicGonalityGap45.chainGraph CubicGonalityGap45.coreX (instHAdd.hAdd k' 1) n)             D \u2192           Int.instDvd.dvd 3 (CubicGonalityGap45.evalChar (fun v => CubicGonalityGap45.haX v.val) D) \u2192             Not                 (Int.instDvd.dvd 4                   (CubicGonalityGap45.evalChar (CubicGonalityGap45.charJ CubicGonalityGap45.coreX 0) D)) \u2192               Or                 (CubicGonalityGap45.HasPosRank                   (CubicGonalityGap45.chainGraph CubicGonalityGap45.coreX (instHAdd.hAdd k' 1) n)                   (CubicGonalityGap45.div4 n 3 3 3 15))                 (Exists fun u =>                   And (instLTNat.lt u n)                     (CubicGonalityGap45.HasPosRank                       (CubicGonalityGap45.chainGraph CubicGonalityGap45.coreX (instHAdd.hAdd k' 1) n)                       (CubicGonalityGap45.div4 n 3 4 15 u)))",
+      "CubicGonalityGap45.graphX1_unique_deg4": "\u2200 (D : Fin 18 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 1) D \u2192         CubicGonalityGap45.LinEquiv (CubicGonalityGap45.graphX 1) D (CubicGonalityGap45.div4 18 15 16 17 17)",
+      "CubicGonalityGap45.graphX1_gon_ge_4": "\u2200 (D : Fin 18 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 1) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX1_mfgon_ge_5": "\u2200 (D : Fin 18 \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 1) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX2_unique_deg4": "\u2200 (D : Fin 22 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 2) D \u2192         CubicGonalityGap45.LinEquiv (CubicGonalityGap45.graphX 2) D (CubicGonalityGap45.div4 22 15 16 21 21)",
+      "CubicGonalityGap45.graphX2_gon_ge_4": "\u2200 (D : Fin 22 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 2) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX2_mfgon_ge_5": "\u2200 (D : Fin 22 \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 2) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX3_unique_deg4": "\u2200 (D : Fin 26 \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     Eq (CubicGonalityGap45.divDeg D) 4 \u2192       CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 3) D \u2192         CubicGonalityGap45.LinEquiv (CubicGonalityGap45.graphX 3) D (CubicGonalityGap45.div4 26 15 16 25 25)",
+      "CubicGonalityGap45.graphX3_mfgon_ge_5": "\u2200 (D : Fin 26 \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX 3) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphW_gon_ge_4": "\u2200 (t : Nat) (D : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t)) \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW t) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphW_mfgon_ge_5": "\u2200 (t : Nat) (D : Fin (instHAdd.hAdd 12 (instHMul.hMul 4 t)) \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphW t) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX_gon_ge_4": "\u2200 (t : Nat) (D : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 t)) \u2192 Int),   CubicGonalityGap45.IsEffective D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX t) D \u2192 Int.instLEInt.le 4 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.graphX_mfgon_ge_5": "\u2200 (t : Nat) (D : Fin (instHAdd.hAdd 14 (instHMul.hMul 4 t)) \u2192 Int),   CubicGonalityGap45.IsMultFree D \u2192     CubicGonalityGap45.HasPosRank (CubicGonalityGap45.graphX t) D \u2192 Int.instLEInt.le 5 (CubicGonalityGap45.divDeg D)",
+      "CubicGonalityGap45.checkAdjEntriesAux_sound": "\u2200 {n : Nat} (adjL : List CubicGonalityGap45.AdjEntry) (hS : Eq (CubicGonalityGap45.checkSimpleAdj n adjL) Bool.true)   (k : Nat) (L : List CubicGonalityGap45.AdjEntry),   Eq (CubicGonalityGap45.checkAdjEntriesAux n adjL k L) Bool.true \u2192     Eq (CubicGonalityGap45.checkAdjListAux (CubicGonalityGap45.graphOfAdj n adjL hS) k L) Bool.true",
+      "CubicGonalityGap45.checkCanon_sound": "\u2200 {n : Nat},   instLTNat.lt 0 n \u2192     \u2200 (c : CubicGonalityGap45.CanonSpec),       Eq (CubicGonalityGap45.checkCanon n c) Bool.true \u2192         Exists fun hS =>           And (Eq (CubicGonalityGap45.AdjListValid (CubicGonalityGap45.graphOfAdj n c.adjL hS) c.adjL) Bool.true)             (And (instLENat.le c.g 4)               (And (CubicGonalityGap45.HasGon (CubicGonalityGap45.graphOfAdj n c.adjL hS) c.g)                 (CubicGonalityGap45.HasMfGon (CubicGonalityGap45.graphOfAdj n c.adjL hS) c.g)))",
+      "CubicGonalityGap45.findIdxVal_lt": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {x : \u03b1} {L : List \u03b1},   List.instMembership.mem L x \u2192 instLTNat.lt (CubicGonalityGap45.findIdxVal x L) L.length",
+      "CubicGonalityGap45.getElem_findIdxVal": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {x : \u03b1} {L : List \u03b1} (h : List.instMembership.mem L x),   Eq (List.instGetElemNatLtLength.getElem L (CubicGonalityGap45.findIdxVal x L) \u22ef) x",
+      "CubicGonalityGap45.findIdxVal_getElem": "\u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] {L : List \u03b1},   L.Nodup \u2192     \u2200 (i : Nat) (hi : instLTNat.lt i L.length),       Eq (CubicGonalityGap45.findIdxVal (List.instGetElemNatLtLength.getElem L i hi) L) i",
+      "CubicGonalityGap45.checkAllLeaves_sound": "\u2200 {n : Nat},   instLTNat.lt 0 n \u2192     \u2200 (canons : List CubicGonalityGap45.CanonSpec) (mapL : List (Prod Nat (List Nat))),       Eq (canons.all (CubicGonalityGap45.checkCanon n)) Bool.true \u2192         Eq (CubicGonalityGap45.checkTree n canons (CubicGonalityGap45.enumCubic n) mapL) (Option.some List.nil) \u2192           \u2200 {es : List (Prod Nat Nat)},             CubicGonalityGap45.memTree es (CubicGonalityGap45.enumCubic n) \u2192               \u2200 {H : CubicGonalityGap45.SimpleGraph n},                 CubicGonalityGap45.IsCubic H \u2192                   (\u2200 (u w : Fin n),                       instLTNat.lt u.val w.val \u2192                         Eq (H.adj u w) Bool.true \u2192 List.instMembership.mem es { fst := u.val, snd := w.val }) \u2192                     Exists fun g =>                       And (instLENat.le g 4) (And (CubicGonalityGap45.HasGon H g) (CubicGonalityGap45.HasMfGon H g))",
+      "CubicGonalityGap45.small_cubic_no_gap": "\u2200 (n : Nat),   instLTNat.lt n 12 \u2192     \u2200 (G : CubicGonalityGap45.SimpleGraph n),       CubicGonalityGap45.IsConnected G \u2192         CubicGonalityGap45.IsCubic G \u2192           Exists fun g => And (instLENat.le g 4) (And (CubicGonalityGap45.HasGon G g) (CubicGonalityGap45.HasMfGon G g))",
+      "CubicGonalityGap45.claim2_family_W": "\u2200 (t : Nat),   And (CubicGonalityGap45.IsConnected (CubicGonalityGap45.graphW t))     (And (CubicGonalityGap45.IsCubic (CubicGonalityGap45.graphW t))       (And (CubicGonalityGap45.HasGon (CubicGonalityGap45.graphW t) 4)         (CubicGonalityGap45.HasMfGon (CubicGonalityGap45.graphW t) 5)))",
+      "CubicGonalityGap45.claim1_witness_W": "And (CubicGonalityGap45.IsConnected (CubicGonalityGap45.graphW 0))   (And (CubicGonalityGap45.IsCubic (CubicGonalityGap45.graphW 0))     (And (CubicGonalityGap45.HasGon (CubicGonalityGap45.graphW 0) 4)       (CubicGonalityGap45.HasMfGon (CubicGonalityGap45.graphW 0) 5)))",
+      "CubicGonalityGap45.claim3_family_X": "\u2200 (t : Nat),   And (CubicGonalityGap45.IsConnected (CubicGonalityGap45.graphX t))     (And (CubicGonalityGap45.IsCubic (CubicGonalityGap45.graphX t))       (And (CubicGonalityGap45.HasGon (CubicGonalityGap45.graphX t) 4)         (CubicGonalityGap45.HasMfGon (CubicGonalityGap45.graphX t) 5)))",
+      "CubicGonalityGap45.claim4_no_gap_below_12": "\u2200 (n : Nat),   instLTNat.lt n 12 \u2192     \u2200 (G : CubicGonalityGap45.SimpleGraph n),       CubicGonalityGap45.IsConnected G \u2192         CubicGonalityGap45.IsCubic G \u2192           Exists fun g => And (instLENat.le g 4) (And (CubicGonalityGap45.HasGon G g) (CubicGonalityGap45.HasMfGon G g))",
+      "CubicGonalityGap45.claim5_order_char_4_5": "\u2200 (n : Nat),   Iff     (Exists fun G =>       And (CubicGonalityGap45.IsConnected G)         (And (CubicGonalityGap45.IsCubic G) (And (CubicGonalityGap45.HasGon G 4) (CubicGonalityGap45.HasMfGon G 5))))     (Exists fun m => And (Eq n (instHMul.hMul 2 m)) (instLENat.le 12 n))",
+      "CubicGonalityGap45.claim6_order_char_any_gap": "\u2200 (n : Nat),   Iff     (Exists fun G =>       And (CubicGonalityGap45.IsConnected G)         (And (CubicGonalityGap45.IsCubic G)           (Exists fun g =>             Exists fun m =>               And (CubicGonalityGap45.HasGon G g) (And (CubicGonalityGap45.HasMfGon G m) (instLTNat.lt g m)))))     (Exists fun m => And (Eq n (instHMul.hMul 2 m)) (instLENat.le 12 n))"
+    },
+    "trusted_definition_surface": [
+      "CubicGonalityGap45.AdjEntry (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.AdjListValid (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.CanonSpec (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.CanonSpec.adjL (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.CanonSpec.g (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.CanonSpec.roots (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.CanonSpec.w0 (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.CanonSpec.w1 (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.CanonSpec.w2 (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.CanonSpec.w3 (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.ChainCharSpec (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.Hv (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.c0 (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.core (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.divHv (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.s (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.specG (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.specG1 (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.specGVal (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.specHvExt (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.specHvVal (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCharSpec.specN (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.ChainCore (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.ChainCore.base (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.ChainCore.coreRaw (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.ChainCore.mk (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.ChainCore.p (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.ChainCore.q (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.ChainLowerCert (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.EntryValid (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.HasGon (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.HasMfGon (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.HasPosRank (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.IsConnected (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.IsCubic (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.IsEffective (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.IsHarmonicMod (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.IsMultFree (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.LeafTree (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.below (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.below_1 (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.brecOn (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.brecOn.go (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.casesOn (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.empty (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.leaf (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.node (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.rec (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LeafTree.rec_1 (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.LinEquiv (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.Reachable (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.SimpleGraph (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.SimpleGraph.adj (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.SimpleGraph.mk (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.adjHasEdge (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.allM (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.allNatBelow (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.allNatBelow._f (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.allNatBelow.match_1 (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.anyBelow (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.anyBelow._f (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.anyBelow.match_1 (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.bitOnP (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.burnLoop4 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.burnLoop4._f (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.burnLoop4.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.burnSweep4 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.burnSweep4._f (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.burnSweep4.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.chA (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chA._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chA._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chB (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chB._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chB._proof_6 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chB.match_1 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chX (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chX._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chY (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chY._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chainC (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.chainGraph (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chainGraph_laplacian_chain_const._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chainGraph_laplacian_chain_const._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chainGraph_laplacian_core_const._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chainGraph_laplacian_core_const._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chainGraph_reach_chain._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.chain_move_S3._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.charJ (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.charJVal (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.charK (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.charKVal (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.checkAdjEntriesAux (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.checkAdjEntriesAux._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.checkAdjListAux (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.checkAdjListAux._f (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.checkAdjListAux.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.checkCanon (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.checkEntry (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.checkEntry.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.checkLeafIso (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.checkSimpleAdj (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.checkSwap (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.checkTree (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.checkTree._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.checkTreeList._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.chip (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.cnt4 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.combs (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.combs._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.coreW (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreW._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreW._proof_20 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreW._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreW._proof_6 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreWRaw (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.coreX (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreX._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreX._proof_28 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreX._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreX._proof_6 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.coreXRaw (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.deg (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.degIn (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.dharBurnIter (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.dharBurnIter._f (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.dharBurnIter.match_1 (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.dharBurnStep (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.dharCheckAux (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.dharCheckAux._f (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.dharCheckAux.match_1 (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.dharNoPosRank (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.dharNoPosRank._f (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.dharNoPosRank._sparseCasesOn_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.dharNoPosRank._sparseCasesOn_2 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.dharNoPosRank._sparseCasesOn_3 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.dharNoPosRank.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.dharNoPosRank.match_6 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.dharReachQ (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.dharReachQ._f (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.diamondChainRaw (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.diamondChainRaw.match_1 (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.div4 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.divC (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.divDeg (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.emitCopies (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.emitCopies._f (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.emitCopies.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.enumCubic (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.enumDfs (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.enumDfs._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.evalChar (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.extract_twin3_nondivJ0._proof_2 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.extract_twin3_nondivJ0._proof_4 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.findIdxVal (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.findIdxVal._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.fireListAux (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.fireListAux._f (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.fireListAux.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.foldBaseW (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldBaseW._proof_1 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldBaseX (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldBaseX._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldBaseX._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldBaseX._proof_6 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldDX (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldDX._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldDY (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.foldDY._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.forceNat (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.forceNat.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.gRep (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.gRepMod (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.gon_ge_4_of_unique_deg4._proof_2 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.gon_ge_4_of_unique_deg4._proof_4 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.graphOfAdj (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.graphW (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.graphW_laplacian_chain_const._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_chain_const._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_10 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_12 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_14 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_16 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_18 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_20 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_6 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphW_laplacian_core._proof_8 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.graphX_succ_laplacian_chain_const._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_chain_const._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_10 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_12 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_14 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_16 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_18 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_2 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_20 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_22 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_24 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_26 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_28 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_30 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_32 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_4 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_6 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.graphX_succ_laplacian_core._proof_8 (CubicGonalityGap45.ChainUpper)",
+      "CubicGonalityGap45.haX (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.inConnY (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.inT0 (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.instDecidableInConnY (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.instDecidableInConnY._proof_1 (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.isBlockPair (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.isInteriorOf (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.killAnyRoot (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.killAnyRoot.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.laplacian (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.listCountInt (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.listCountInt._f (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.listCountInt.match_1 (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.listCountNat (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.listCountNat._f (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.listCountNat.match_1 (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.listSumBy (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.listSumBy._f (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.listSumBy.match_1 (CubicGonalityGap45.ChainLowerCore)",
+      "CubicGonalityGap45.maxFinAux (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.maxFinAux._f (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.maxFinAux.match_1 (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.memTree (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.memTree._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.memTreeList._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.mkSimpleGraph (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.mkSimpleGraph._proof_1 (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.mkSimpleGraph._proof_2 (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.outDeg (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.rangeNat (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.rangeNat._f (CubicGonalityGap45.SmallCubic)",
+      "CubicGonalityGap45.spec_step4_fold_unique._proof_2 (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.subsetIndicator (CubicGonalityGap45.CoreTheory)",
+      "CubicGonalityGap45.sumFin (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.sumFin._f (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.sumFin.match_1 (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.sumFinInt (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.sumFinInt._f (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.sumFinInt.match_1 (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.swapFin (CubicGonalityGap45.SmallChains)",
+      "CubicGonalityGap45.symIrrefl (CubicGonalityGap45.Defs)",
+      "CubicGonalityGap45.tagCc (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.tagCk (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.tagHv (CubicGonalityGap45.ChainLower)",
+      "CubicGonalityGap45.toT0Tag (CubicGonalityGap45.ChainLower)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.adjHasEdge.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkAdjEntriesAux.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkCanon.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkLeafIso._sparseCasesOn_3 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkLeafIso.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkLeafIso.match_3 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkLeafIso.match_6 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkLeafIso.match_8 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkTree.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkTreeList.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.checkTreeList.match_3 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.combs.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.enumDfs.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.findIdxVal.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.graphOfAdj._proof_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.graphOfAdj._proof_2 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.memTree.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.memTreeList.match_1 (CubicGonalityGap45.SmallCubic)",
+      "_private.CubicGonalityGap45.SmallCubic.0.CubicGonalityGap45.rangeNat.match_1 (CubicGonalityGap45.SmallCubic)"
+    ],
+    "custom_definition_count": 272,
+    "spec_comparator_checked": 42,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "CubicGonalityGap45.Spec",
+    "statements": {
+      "CubicGonalityGap45.claim1_witness_W": "CubicGonalityGap45.IsConnected (CubicGonalityGap45.graphW 0) \u2227 CubicGonalityGap45.IsCubic (CubicGonalityGap45.graphW 0) \u2227 CubicGonalityGap45.HasGon (CubicGonalityGap45.graphW 0) 4 \u2227 CubicGonalityGap45.HasMfGon (CubicGonalityGap45.graphW 0) 5",
+      "CubicGonalityGap45.claim2_family_W": "\u2200 (t : Nat), CubicGonalityGap45.IsConnected (CubicGonalityGap45.graphW t) \u2227 CubicGonalityGap45.IsCubic (CubicGonalityGap45.graphW t) \u2227 CubicGonalityGap45.HasGon (CubicGonalityGap45.graphW t) 4 \u2227 CubicGonalityGap45.HasMfGon (CubicGonalityGap45.graphW t) 5",
+      "CubicGonalityGap45.claim3_family_X": "\u2200 (t : Nat), CubicGonalityGap45.IsConnected (CubicGonalityGap45.graphX t) \u2227 CubicGonalityGap45.IsCubic (CubicGonalityGap45.graphX t) \u2227 CubicGonalityGap45.HasGon (CubicGonalityGap45.graphX t) 4 \u2227 CubicGonalityGap45.HasMfGon (CubicGonalityGap45.graphX t) 5",
+      "CubicGonalityGap45.claim4_no_gap_below_12": "\u2200 (n : Nat), n < 12 \u2192 \u2200 (G : CubicGonalityGap45.SimpleGraph n), CubicGonalityGap45.IsConnected G \u2192 CubicGonalityGap45.IsCubic G \u2192 \u2203 (g : Nat), g \u2264 4 \u2227 CubicGonalityGap45.HasGon G g \u2227 CubicGonalityGap45.HasMfGon G g",
+      "CubicGonalityGap45.claim5_order_char_4_5": "\u2200 (n : Nat), (\u2203 (G : CubicGonalityGap45.SimpleGraph n), CubicGonalityGap45.IsConnected G \u2227 CubicGonalityGap45.IsCubic G \u2227 CubicGonalityGap45.HasGon G 4 \u2227 CubicGonalityGap45.HasMfGon G 5) \u2194 \u2203 (m : Nat), n = 2 * m \u2227 12 \u2264 n",
+      "CubicGonalityGap45.claim6_order_char_any_gap": "\u2200 (n : Nat), (\u2203 (G : CubicGonalityGap45.SimpleGraph n), CubicGonalityGap45.IsConnected G \u2227 CubicGonalityGap45.IsCubic G \u2227 \u2203 (g : Nat), \u2203 (m : Nat), CubicGonalityGap45.HasGon G g \u2227 CubicGonalityGap45.HasMfGon G m \u2227 g < m) \u2194 \u2203 (m : Nat), n = 2 * m \u2227 12 \u2264 n"
+    },
+    "statement_sha256": {
+      "CubicGonalityGap45.claim1_witness_W": "fe77b1ba41b7bccdd2d6fe65533365d7f99bc3b8a90c0c76921ae2de603a6ce4",
+      "CubicGonalityGap45.claim2_family_W": "6d795ab2e29273b2e7e550652f5834c168f4769dbd45b7a4029bd2ea24a88572",
+      "CubicGonalityGap45.claim3_family_X": "7c956a5df77de8d0527f77c49433653478b81c09a3c09367cac350610f8307fa",
+      "CubicGonalityGap45.claim4_no_gap_below_12": "c47608837a805793d4ad2f77cd90f4a05aed8316dfea02b178f6c22ddae5bc45",
+      "CubicGonalityGap45.claim5_order_char_4_5": "049b21ada95fb442ae4c3bc006ed8a5626a6fb96f4a3b9313d52a0dcc8c9cfbd",
+      "CubicGonalityGap45.claim6_order_char_any_gap": "b09da93d638ac2a791d15aaaaf8729f58608b9f6cb53627428e34128ed93d594"
+    },
+    "binders": {
+      "CubicGonalityGap45.claim1_witness_W": 0,
+      "CubicGonalityGap45.claim2_family_W": 1,
+      "CubicGonalityGap45.claim3_family_X": 1,
+      "CubicGonalityGap45.claim4_no_gap_below_12": 5,
+      "CubicGonalityGap45.claim5_order_char_4_5": 1,
+      "CubicGonalityGap45.claim6_order_char_any_gap": 1
+    },
+    "nonvacuity": {
+      "CubicGonalityGap45.claim1_witness_W": "True",
+      "CubicGonalityGap45.claim2_family_W": "\u2203 (t : Nat), True",
+      "CubicGonalityGap45.claim3_family_X": "\u2203 (t : Nat), True",
+      "CubicGonalityGap45.claim4_no_gap_below_12": "\u2203 (n : Nat), \u2203 (hn : n < 12), \u2203 (G : CubicGonalityGap45.SimpleGraph n), \u2203 (hConn : CubicGonalityGap45.IsConnected G), \u2203 (hCubic : CubicGonalityGap45.IsCubic G), True",
+      "CubicGonalityGap45.claim5_order_char_4_5": "\u2203 (n : Nat), True",
+      "CubicGonalityGap45.claim6_order_char_any_gap": "\u2203 (n : Nat), True"
+    },
+    "witnesses": {
+      "CubicGonalityGap45.claim1_witness_W": [],
+      "CubicGonalityGap45.claim2_family_W": [
+        "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous"
+      ],
+      "CubicGonalityGap45.claim3_family_X": [
+        "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous"
+      ],
+      "CubicGonalityGap45.claim4_no_gap_below_12": [
+        "CubicGonalityGap45.Sanity.claim4_no_gap_below_12_nonvacuous"
+      ],
+      "CubicGonalityGap45.claim5_order_char_4_5": [
+        "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous"
+      ],
+      "CubicGonalityGap45.claim6_order_char_any_gap": [
+        "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
+        "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous"
+      ]
+    },
+    "surface": [
+      "CubicGonalityGap45.HasMfGon",
+      "CubicGonalityGap45.HasPosRank",
+      "CubicGonalityGap45.IsEffective",
+      "CubicGonalityGap45.LinEquiv",
+      "CubicGonalityGap45.laplacian",
+      "CubicGonalityGap45.SimpleGraph",
+      "CubicGonalityGap45.SimpleGraph.mk",
+      "CubicGonalityGap45.sumFinInt",
+      "CubicGonalityGap45.divDeg",
+      "CubicGonalityGap45.IsMultFree",
+      "CubicGonalityGap45.HasGon",
+      "CubicGonalityGap45.IsCubic",
+      "CubicGonalityGap45.deg",
+      "CubicGonalityGap45.sumFin",
+      "CubicGonalityGap45.graphW",
+      "CubicGonalityGap45.diamondChainRaw",
+      "CubicGonalityGap45.anyBelow",
+      "CubicGonalityGap45.coreWRaw",
+      "CubicGonalityGap45.mkSimpleGraph",
+      "CubicGonalityGap45.symIrrefl",
+      "CubicGonalityGap45.IsConnected",
+      "CubicGonalityGap45.Reachable",
+      "CubicGonalityGap45.Reachable.step",
+      "CubicGonalityGap45.Reachable.refl",
+      "CubicGonalityGap45.graphX",
+      "CubicGonalityGap45.coreXRaw"
+    ],
+    "footguns": [],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.IsMultFree"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_IsMultFree_neg",
+        "statement": "\u00acCubicGonalityGap45.IsMultFree fun (x : Fin 2) => 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.sumFin"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_sumFin_aff",
+        "statement": "(CubicGonalityGap45.sumFin 3 fun (i : Fin 3) => \u2191i + 1) = 6"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.coreWRaw"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_coreWRaw_aff",
+        "statement": "CubicGonalityGap45.coreWRaw 0 3 = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.coreXRaw"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_coreXRaw_aff",
+        "statement": "CubicGonalityGap45.coreXRaw 0 6 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph.adj",
+          "CubicGonalityGap45.graphW",
+          "CubicGonalityGap45.Sanity.test_graphW_aff._proof_2",
+          "CubicGonalityGap45.Sanity.test_graphW_neg._proof_2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_graphW_neg",
+        "statement": "(CubicGonalityGap45.graphW 0).adj \u27e80, CubicGonalityGap45.Sanity.test_graphW_aff._proof_2\u27e9 \u27e81, CubicGonalityGap45.Sanity.test_graphW_neg._proof_2\u27e9 \u2260 true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.LinEquiv",
+          "CubicGonalityGap45.Sanity.k2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_LinEquiv_neg",
+        "statement": "\u00acCubicGonalityGap45.LinEquiv CubicGonalityGap45.Sanity.k2 (fun (x : Fin 2) => 0) fun (x : Fin 2) => 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.LinEquiv",
+          "CubicGonalityGap45.Sanity.k2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_LinEquiv_aff",
+        "statement": "CubicGonalityGap45.LinEquiv CubicGonalityGap45.Sanity.k2 (fun (v : Fin 2) => if \u2191v = 0 then 1 else 0) fun (v : Fin 2) => if \u2191v = 1 then 1 else 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.IsMultFree"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_IsMultFree_aff",
+        "statement": "CubicGonalityGap45.IsMultFree fun (v : Fin 2) => if \u2191v = 0 then 1 else 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph.adj",
+          "CubicGonalityGap45.graphW",
+          "CubicGonalityGap45.Sanity.test_graphW_aff._proof_2",
+          "CubicGonalityGap45.Sanity.test_graphW_aff._proof_4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_graphW_aff",
+        "statement": "(CubicGonalityGap45.graphW 0).adj \u27e80, CubicGonalityGap45.Sanity.test_graphW_aff._proof_2\u27e9 \u27e811, CubicGonalityGap45.Sanity.test_graphW_aff._proof_4\u27e9 = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.symIrrefl"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_symIrrefl_neg",
+        "statement": "CubicGonalityGap45.symIrrefl (fun (x x_1 : Nat) => true) 0 0 \u2260 true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph.adj",
+          "CubicGonalityGap45.mkSimpleGraph",
+          "CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_mkSimpleGraph_neg",
+        "statement": "(CubicGonalityGap45.mkSimpleGraph 2 fun (x x_1 : Nat) => true).adj \u27e80, CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2\u27e9 \u27e80, CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2\u27e9 \u2260 true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous",
+        "statement": "\u2203 (_n : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.Reachable",
+          "CubicGonalityGap45.Sanity.k2",
+          "CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2",
+          "CubicGonalityGap45.Sanity.test_Reachable_aff._proof_4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_Reachable_aff",
+        "statement": "CubicGonalityGap45.Reachable CubicGonalityGap45.Sanity.k2 \u27e80, CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2\u27e9 \u27e81, CubicGonalityGap45.Sanity.test_Reachable_aff._proof_4\u27e9"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.divDeg"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_divDeg_neg",
+        "statement": "(CubicGonalityGap45.divDeg fun (x : Fin 4) => 1) \u2260 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.HasGon",
+          "CubicGonalityGap45.Sanity.k2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_HasGon_neg",
+        "statement": "\u00acCubicGonalityGap45.HasGon CubicGonalityGap45.Sanity.k2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph.adj",
+          "CubicGonalityGap45.Sanity.k4",
+          "CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2",
+          "CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_SimpleGraph_aff",
+        "statement": "CubicGonalityGap45.Sanity.k4.adj \u27e80, CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2\u27e9 \u27e81, CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_4\u27e9 = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
+        "statement": "\u2203 (_t : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.laplacian",
+          "CubicGonalityGap45.Sanity.k2",
+          "CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_laplacian_aff",
+        "statement": "CubicGonalityGap45.laplacian CubicGonalityGap45.Sanity.k2 (fun (v : Fin 2) => if \u2191v = 0 then 1 else 0) \u27e80, CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2\u27e9 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.sumFinInt"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_sumFinInt_aff",
+        "statement": "(CubicGonalityGap45.sumFinInt 3 fun (i : Fin 3) => \u2191\u2191i - 1) = 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.sumFinInt"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_sumFinInt_neg",
+        "statement": "(CubicGonalityGap45.sumFinInt 3 fun (i : Fin 3) => \u2191\u2191i - 1) \u2260 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
+        "statement": "\u2203 (_n : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.HasGon",
+          "CubicGonalityGap45.Sanity.k2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_HasGon_aff",
+        "statement": "CubicGonalityGap45.HasGon CubicGonalityGap45.Sanity.k2 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.symIrrefl"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_symIrrefl_aff",
+        "statement": "CubicGonalityGap45.symIrrefl (fun (u v : Nat) => u == 0 && v == 1) 1 0 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph",
+          "CubicGonalityGap45.IsConnected",
+          "CubicGonalityGap45.IsCubic"
+        ],
+        "name": "CubicGonalityGap45.Sanity.claim4_no_gap_below_12_nonvacuous",
+        "statement": "\u2203 (n : Nat), \u2203 (_hn : n < 12), \u2203 (G : CubicGonalityGap45.SimpleGraph n), \u2203 (_hConn : CubicGonalityGap45.IsConnected G), \u2203 (_hCubic : CubicGonalityGap45.IsCubic G), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.HasMfGon",
+          "CubicGonalityGap45.Sanity.k2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_HasMfGon_aff",
+        "statement": "CubicGonalityGap45.HasMfGon CubicGonalityGap45.Sanity.k2 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.HasMfGon",
+          "CubicGonalityGap45.Sanity.k2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_HasMfGon_neg",
+        "statement": "\u00acCubicGonalityGap45.HasMfGon CubicGonalityGap45.Sanity.k2 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.IsEffective"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_IsEffective_aff",
+        "statement": "CubicGonalityGap45.IsEffective fun (x : Fin 2) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph.adj",
+          "CubicGonalityGap45.graphX",
+          "CubicGonalityGap45.Sanity.test_graphX_aff._proof_2",
+          "CubicGonalityGap45.Sanity.test_graphX_aff._proof_4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_graphX_aff",
+        "statement": "(CubicGonalityGap45.graphX 0).adj \u27e82, CubicGonalityGap45.Sanity.test_graphX_aff._proof_2\u27e9 \u27e813, CubicGonalityGap45.Sanity.test_graphX_aff._proof_4\u27e9 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.deg",
+          "CubicGonalityGap45.Sanity.k4",
+          "CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_deg_aff",
+        "statement": "CubicGonalityGap45.deg CubicGonalityGap45.Sanity.k4 \u27e80, CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2\u27e9 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.IsConnected",
+          "CubicGonalityGap45.Sanity.k4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_IsConnected_aff",
+        "statement": "CubicGonalityGap45.IsConnected CubicGonalityGap45.Sanity.k4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.sumFin"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_sumFin_neg",
+        "statement": "(CubicGonalityGap45.sumFin 3 fun (i : Fin 3) => \u2191i + 1) \u2260 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.HasPosRank",
+          "CubicGonalityGap45.Sanity.k2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_HasPosRank_aff",
+        "statement": "CubicGonalityGap45.HasPosRank CubicGonalityGap45.Sanity.k2 fun (v : Fin 2) => if \u2191v = 0 then 1 else 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.anyBelow"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_anyBelow_neg",
+        "statement": "(CubicGonalityGap45.anyBelow 4 fun (i : Nat) => i == 5) \u2260 true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.coreWRaw"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_coreWRaw_neg",
+        "statement": "CubicGonalityGap45.coreWRaw 0 1 \u2260 true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.laplacian",
+          "CubicGonalityGap45.Sanity.k2",
+          "CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_laplacian_neg",
+        "statement": "CubicGonalityGap45.laplacian CubicGonalityGap45.Sanity.k2 (fun (v : Fin 2) => if \u2191v = 0 then 1 else 0) \u27e80, CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2\u27e9 \u2260 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.Reachable",
+          "CubicGonalityGap45.Sanity.empty4",
+          "CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2",
+          "CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_Reachable_neg",
+        "statement": "\u00acCubicGonalityGap45.Reachable CubicGonalityGap45.Sanity.empty4 \u27e80, CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2\u27e9 \u27e81, CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_4\u27e9"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph.adj",
+          "CubicGonalityGap45.graphX",
+          "CubicGonalityGap45.Sanity.test_graphX_neg._proof_2",
+          "CubicGonalityGap45.Sanity.test_graphX_neg._proof_4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_graphX_neg",
+        "statement": "(CubicGonalityGap45.graphX 0).adj \u27e80, CubicGonalityGap45.Sanity.test_graphX_neg._proof_2\u27e9 \u27e81, CubicGonalityGap45.Sanity.test_graphX_neg._proof_4\u27e9 \u2260 true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.diamondChainRaw"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_diamondChainRaw_aff",
+        "statement": "CubicGonalityGap45.diamondChainRaw 8 2 0 1 8 9 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.deg",
+          "CubicGonalityGap45.Sanity.empty4",
+          "CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_deg_neg",
+        "statement": "CubicGonalityGap45.deg CubicGonalityGap45.Sanity.empty4 \u27e80, CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2\u27e9 \u2260 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
+        "statement": "\u2203 (_t : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.IsConnected",
+          "CubicGonalityGap45.Sanity.empty4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_IsConnected_neg",
+        "statement": "\u00acCubicGonalityGap45.IsConnected CubicGonalityGap45.Sanity.empty4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.divDeg"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_divDeg_aff",
+        "statement": "(CubicGonalityGap45.divDeg fun (x : Fin 4) => 1) = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.HasPosRank",
+          "CubicGonalityGap45.Sanity.k2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_HasPosRank_neg",
+        "statement": "\u00acCubicGonalityGap45.HasPosRank CubicGonalityGap45.Sanity.k2 fun (x : Fin 2) => 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.diamondChainRaw"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_diamondChainRaw_neg",
+        "statement": "CubicGonalityGap45.diamondChainRaw 8 2 0 1 8 11 \u2260 true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.anyBelow"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_anyBelow_aff",
+        "statement": "(CubicGonalityGap45.anyBelow 4 fun (i : Nat) => i == 2) = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.IsEffective"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_IsEffective_neg",
+        "statement": "\u00acCubicGonalityGap45.IsEffective fun (x : Fin 2) => -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.IsCubic",
+          "CubicGonalityGap45.Sanity.empty4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_IsCubic_neg",
+        "statement": "\u00acCubicGonalityGap45.IsCubic CubicGonalityGap45.Sanity.empty4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph.adj",
+          "CubicGonalityGap45.mkSimpleGraph",
+          "CubicGonalityGap45.Sanity.test_Reachable_aff._proof_4",
+          "CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_mkSimpleGraph_aff",
+        "statement": "(CubicGonalityGap45.mkSimpleGraph 2 fun (u v : Nat) => u == 0 && v == 1).adj \u27e81, CubicGonalityGap45.Sanity.test_Reachable_aff._proof_4\u27e9 \u27e80, CubicGonalityGap45.Sanity.test_Reachable_aff._proof_2\u27e9 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubicGonalityGap45.IsCubic",
+          "CubicGonalityGap45.Sanity.k4"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_IsCubic_aff",
+        "statement": "CubicGonalityGap45.IsCubic CubicGonalityGap45.Sanity.k4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.coreXRaw"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_coreXRaw_neg",
+        "statement": "CubicGonalityGap45.coreXRaw 0 1 \u2260 true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubicGonalityGap45.SimpleGraph.adj",
+          "CubicGonalityGap45.Sanity.k4",
+          "CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2"
+        ],
+        "name": "CubicGonalityGap45.Sanity.test_SimpleGraph_neg",
+        "statement": "CubicGonalityGap45.Sanity.k4.adj \u27e80, CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2\u27e9 \u27e80, CubicGonalityGap45.Sanity.test_SimpleGraph_aff._proof_2\u27e9 \u2260 true"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "d2fdf7d467c94a91ad5d8ad58114ba6c00f07b8e8735f05026cc515c2f63b485"
+  },
+  "target": "CubicGonalityGap45",
+  "spec_file": "CubicGonalityGap45/Spec.lean",
+  "blind_spec_file": null,
+  "sanity_file": "CubicGonalityGap45/Sanity.lean",
+  "source_doc": "/Users/tyler/repos/mathdisc/.runs/fleet-top10/lab/pods/cubic-gonality-gap-4-5/theoretician/report.md",
+  "source_files": 12,
+  "sources_sha256": "f47948233dd7b69e347f254e01d451b6e0836218e51ef4339f9a1136eea2976f",
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Spec.lean",
+    "theorems": [
+      "CubicGonalityGap45.Sanity.k4_isCubic",
+      "CubicGonalityGap45.Sanity.k4_isConnected",
+      "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
+      "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
+      "CubicGonalityGap45.Sanity.claim4_no_gap_below_12_nonvacuous",
+      "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
+      "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous",
+      "CubicGonalityGap45.Sanity.test_sumFin_aff",
+      "CubicGonalityGap45.Sanity.test_sumFin_neg",
+      "CubicGonalityGap45.Sanity.test_sumFinInt_aff",
+      "CubicGonalityGap45.Sanity.test_sumFinInt_neg",
+      "CubicGonalityGap45.Sanity.test_SimpleGraph_aff",
+      "CubicGonalityGap45.Sanity.test_SimpleGraph_neg",
+      "CubicGonalityGap45.Sanity.test_deg_aff",
+      "CubicGonalityGap45.Sanity.test_deg_neg",
+      "CubicGonalityGap45.Sanity.test_IsCubic_aff",
+      "CubicGonalityGap45.Sanity.test_IsCubic_neg",
+      "CubicGonalityGap45.Sanity.test_Reachable_aff",
+      "CubicGonalityGap45.Sanity.test_Reachable_neg",
+      "CubicGonalityGap45.Sanity.test_IsConnected_aff",
+      "CubicGonalityGap45.Sanity.test_IsConnected_neg",
+      "CubicGonalityGap45.Sanity.test_divDeg_aff",
+      "CubicGonalityGap45.Sanity.test_divDeg_neg",
+      "CubicGonalityGap45.Sanity.test_IsEffective_aff",
+      "CubicGonalityGap45.Sanity.test_IsEffective_neg",
+      "CubicGonalityGap45.Sanity.test_IsMultFree_aff",
+      "CubicGonalityGap45.Sanity.test_IsMultFree_neg",
+      "CubicGonalityGap45.Sanity.test_laplacian_aff",
+      "CubicGonalityGap45.Sanity.test_laplacian_neg",
+      "CubicGonalityGap45.Sanity.test_LinEquiv_aff",
+      "CubicGonalityGap45.Sanity.test_LinEquiv_neg",
+      "CubicGonalityGap45.Sanity.test_HasPosRank_aff",
+      "CubicGonalityGap45.Sanity.test_HasPosRank_neg",
+      "CubicGonalityGap45.Sanity.k2_gon_1",
+      "CubicGonalityGap45.Sanity.test_HasGon_aff",
+      "CubicGonalityGap45.Sanity.test_HasGon_neg",
+      "CubicGonalityGap45.Sanity.k2_mfgon_1",
+      "CubicGonalityGap45.Sanity.test_HasMfGon_aff",
+      "CubicGonalityGap45.Sanity.test_HasMfGon_neg",
+      "CubicGonalityGap45.Sanity.test_anyBelow_aff",
+      "CubicGonalityGap45.Sanity.test_anyBelow_neg",
+      "CubicGonalityGap45.Sanity.test_symIrrefl_aff",
+      "CubicGonalityGap45.Sanity.test_symIrrefl_neg",
+      "CubicGonalityGap45.Sanity.test_diamondChainRaw_aff",
+      "CubicGonalityGap45.Sanity.test_diamondChainRaw_neg",
+      "CubicGonalityGap45.Sanity.test_coreWRaw_aff",
+      "CubicGonalityGap45.Sanity.test_coreWRaw_neg",
+      "CubicGonalityGap45.Sanity.test_coreXRaw_aff",
+      "CubicGonalityGap45.Sanity.test_coreXRaw_neg",
+      "CubicGonalityGap45.Sanity.test_mkSimpleGraph_aff",
+      "CubicGonalityGap45.Sanity.test_mkSimpleGraph_neg",
+      "CubicGonalityGap45.Sanity.test_graphW_aff",
+      "CubicGonalityGap45.Sanity.test_graphW_neg",
+      "CubicGonalityGap45.Sanity.test_graphX_aff",
+      "CubicGonalityGap45.Sanity.test_graphX_neg"
+    ],
+    "nonvacuous_witnesses": 5,
+    "positive_tests": 27,
+    "negative_tests": 23,
+    "errors": []
+  },
+  "blind_spec": null,
+  "inputs_sha256": {
+    "CubicGonalityGap45/Verify.lean": "6515d6c7544af17451cf6f142846cea167274c4f169d9a7d2767c922d77c6980",
+    "CubicGonalityGap45.lean": "bfc01979afb7291d25134a9b630a5cb0aaa07917669e1d2df3d75d8240b27254",
+    "CubicGonalityGap45/ChainLower.lean": "f06cea0b059a1e9b011cc8e85c6f15e964860d9a36c0f4d54eda5f19ab631bc9",
+    "CubicGonalityGap45/ChainLowerCore.lean": "b8099218fb3b428ce8c44c7a29048dda61bddc000e5fdb911e7db3d3d6814669",
+    "CubicGonalityGap45/ChainUpper.lean": "6549106b5ac40aea7cc0b70a7c8e90c59f7213957c70c2e6beb9252513eaa9c7",
+    "CubicGonalityGap45/CoreTheory.lean": "c92cd373af0f15b438bed722bc3ca75abe41d3346ce5ddd8b535c59c86fb3f9b",
+    "CubicGonalityGap45/Defs.lean": "2269f447f8ce3b25b833cb9ae164eb9be2e81cdac8be7eb481cc822720101592",
+    "CubicGonalityGap45/Main.lean": "8240ebc90cc7e0bcfa65167f48616f0fd00e68052ef920e012bcfc8060a357b9",
+    "CubicGonalityGap45/SmallChains.lean": "39c7b971a10802c6bf8a97f537e46385403f4b4bbdced29eefa538a47ed31197",
+    "CubicGonalityGap45/SmallCubic.lean": "541f78112b63c9dd39355352cdee8d515778b9c2d0d7c979e8053e6e9a2e186f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "c1ed662729cdf4298497068385204df85f28d2103fc5f057d3699cd3657fc4ca"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Simple Cubic Graphs with Divisorial Gonality 4 and Multiplicity-Free Gonality 5: Complete Order Characterization (Lean 4 Formalization)",
+  "description": "Pure core Lean 4 (zero Mathlib imports) formalization settling Question 5.9 of Dean, Everett, and Morrison (EJGTA 2023) with a complete order characterization for finite simple connected 3-regular graphs: there exists a simple connected cubic graph G on n vertices with gon(G) = 4 and mfgon(G) = 5 (and likewise with gon(G) < mfgon(G)) if and only if n is even and n >= 12. Main results: 6 of 6 in Lean (100%); abstract claims: 6 of 6 in Lean (100%). No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/cubic-gonality-gap-4-5",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "graph theory",
+    "chip-firing",
+    "divisorial gonality",
+    "multiplicity-free gonality",
+    "cubic graphs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/cubic-gonality-gap-4-5",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.5614/ejgta.2023.11.2.2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. The credited author built and directed the AI research agents that generated and checked this formalization. No human mathematician has yet refereed the proof."
+}

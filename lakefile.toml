@@ -1,0 +1,18 @@
+name = "CubicGonalityGap45"
+version = "0.1.0"
+defaultTargets = ["CubicGonalityGap45", "CubicGonalityGap45.Sanity", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "CubicGonalityGap45"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

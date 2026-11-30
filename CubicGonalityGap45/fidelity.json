@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "target": "CubicGonalityGap45",
+  "sources_sha256": "f47948233dd7b69e347f254e01d451b6e0836218e51ef4339f9a1136eea2976f",
+  "spec_author": {
+    "model": "gemini-4-neon-xhigh",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "summary": "6 of 6 main claims exact in Lean (100%). All 23 Spec definitions reviewed (Defs.lean byte-identical to Spec definitions; comparator 42 checked, 0 mismatches). Laplacian and LinEquiv subtraction is Int (kernel types Fin n → Int). Back-translation by gpt-6.2-astra agrees with report Section 2 on every quantifier, range and hypothesis. Independent auditor recomputation: graphW 0 ≅ W and graphX 0 ≅ H_X+(2,13) from graph6; cubic/connected for t = 0..7; gon/mfgon = (4,5) on W0, W1, X0, X1. axioms.out: 250 declarations, only propext/Classical.choice/Quot.sound, sha matches receipt; no sorry/axiom/native_decide/unsafe/implemented_by/extern/set_option in implementation files; autoImplicit = false. Non-blocking: brief's definition names differ from the Spec's actual names (same 23 definitions); 12,576 Lean lines total exceeds the 10,000-line Palomar limit (packaging, not fidelity)."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CubicGonalityGap45.laplacian",
+      "justification": "Spec.lean:73 `f v - f u` with f : Fin n → Int; packet kernel type `{n : Nat} → SimpleGraph n → (Fin n → Int) → Fin n → Int`, so the subtraction is Int.sub (HSub Int Int Int). No Nat subtraction exists in the body; the summand `else 0` is an Int literal and the sum is sumFinInt. Calibrated by Sanity.test_laplacian_aff/neg on K2. Safe: zero Nat truncation."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CubicGonalityGap45.LinEquiv",
+      "justification": "Spec.lean:77 `D v - laplacian G f v` with D : Fin n → Int and laplacian returning Int (packet kernel type `SimpleGraph n → (Fin n → Int) → (Fin n → Int) → Prop`, value `∃ f, ∀ v, D' v = D v - laplacian G f v`). Subtraction is Int.sub; it can go negative, as required for D' = D − Lf. Calibrated by Sanity.test_LinEquiv_aff/neg on K2. Safe: zero Nat truncation."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "The 12-vertex graph graphW 0 is connected and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5.",
+      "lean_theorem": "CubicGonalityGap45.claim1_witness_W",
+      "lean_statement_sha256": "fe77b1ba41b7bccdd2d6fe65533365d7f99bc3b8a90c0c76921ae2de603a6ce4",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "notes": "0 binders. Kernel type IsConnected (graphW 0) ∧ IsCubic (graphW 0) ∧ HasGon (graphW 0) 4 ∧ HasMfGon (graphW 0) 5 matches the report and the blind back-translation conjunct by conjunct. Auditor independently rebuilt graphW 0 from the Spec definitions, confirmed it is isomorphic to graph6 K?`@CrGX?kEO, and brute-forced gon = 4, mfgon = 5 by Dhar reduction (reducer calibrated on K4, K3,3, Petersen, C5)."
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every natural number t, the graph graphW t on 12 + 4 * t vertices is connected and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5.",
+      "lean_theorem": "CubicGonalityGap45.claim2_family_W",
+      "lean_statement_sha256": "6d795ab2e29273b2e7e550652f5834c168f4769dbd45b7a4029bd2ea24a88572",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "notes": "Binder t : Nat, no hypotheses (Sanity witness is ∃ t, True, adequate for an unhypothesised Nat binder). Vertex type Fin (12 + 4 * t), k = t + 1 diamonds with base 8, ports 2 → 0, matching report §1.2. Auditor recomputed cubic + connected for t = 0..7 and gon/mfgon = (4, 5) for t = 0, 1."
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every natural number t, the graph graphX t on 14 + 4 * t vertices is connected and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5.",
+      "lean_theorem": "CubicGonalityGap45.claim3_family_X",
+      "lean_statement_sha256": "7c956a5df77de8d0527f77c49433653478b81c09a3c09367cac350610f8307fa",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "notes": "Binder t : Nat, no hypotheses. Vertex type Fin (14 + 4 * t), k = t diamonds, base 14, ports 2 → 13; diamondChainRaw at k = 0 adds edge 2–13, so graphX 0 is the 14-vertex witness (auditor confirmed isomorphic to graph6 M??CB?[FAoWGH_g_?). Cubic + connected recomputed for t = 0..7; gon/mfgon = (4, 5) recomputed for t = 0, 1."
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For every natural number n with n < 12 and every simple graph G on Fin n, if G is connected and 3-regular, then there exists a natural number g with g <= 4 such that G has divisorial gonality g and multiplicity-free gonality g.",
+      "lean_theorem": "CubicGonalityGap45.claim4_no_gap_below_12",
+      "lean_statement_sha256": "c47608837a805793d4ad2f77cd90f4a05aed8316dfea02b178f6c22ddae5bc45",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim4_no_gap_below_12_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "notes": "Binders n, hn : n < 12, G, hConn, hCubic; all hypotheses jointly witnessed by K4 in Sanity (claim4_no_gap_below_12_nonvacuous). Conclusion ∃ g ≤ 4, HasGon G g ∧ HasMfGon G g. Quantifies over every SimpleGraph n structure (all labelled graphs), not just canonical ones. Scope: simple graphs only, as the report states."
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every natural number n, there exists a simple graph G on Fin n that is connected and 3-regular and has divisorial gonality 4 and multiplicity-free gonality 5 if and only if there exists a natural number m such that n = 2 * m and 12 <= n.",
+      "lean_theorem": "CubicGonalityGap45.claim5_order_char_4_5",
+      "lean_statement_sha256": "049b21ada95fb442ae4c3bc006ed8a5626a6fb96f4a3b9313d52a0dcc8c9cfbd",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "notes": "Biconditional over every n : Nat; RHS ∃ m, n = 2 * m ∧ 12 ≤ n is exactly 'n even and n ≥ 12'. LHS quantifies over all simple graphs on Fin n. No hidden side conditions. Scope: simple connected cubic graphs (multigraphs out of scope, as stated in the report and charter)."
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For every natural number n, there exists a simple graph G on Fin n that is connected and 3-regular and has natural numbers g and m with divisorial gonality g, multiplicity-free gonality m, and g < m if and only if there exists a natural number m such that n = 2 * m and 12 <= n.",
+      "lean_theorem": "CubicGonalityGap45.claim6_order_char_any_gap",
+      "lean_statement_sha256": "b09da93d638ac2a791d15aaaaf8729f58608b9f6cb53627428e34128ed93d594",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "notes": "Biconditional over every n : Nat; LHS ∃ G connected cubic with ∃ g m, HasGon G g ∧ HasMfGon G m ∧ g < m. Because HasGon/HasMfGon pin the exact minimum (attained + lower bound), g and m are gon(G) and mfgon(G), so this is exactly gon(G) < mfgon(G). The inner m shadows nothing in Lean (separate binders); the report sentence mirrors the same reuse of the letter m."
+    }
+  ]
+}
