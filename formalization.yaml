@@ -18,12 +18,12 @@ sources:
   - title: "Companion Preprint: cubic-gonality-gap-4-5"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/cubic-gonality-gap-4-5"
+    id: "https://doi.org/10.5281/zenodo.24688937"
     type: paper
-    location: "https://mathdiscoveries.org/results/cubic-gonality-gap-4-5"
+    location: "https://doi.org/10.5281/zenodo.24688937"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint 'Simple Cubic Graphs with Divisorial Gonality 4 and Multiplicity-Free Gonality 5: Complete Order Characterization' stating and proving all 6 compared theorems in writing (Theorems 1-5 and Corollary 6); this package formalizes all 6 of 6 main results (100%) and 6 of 6 abstract claims (100%) in pure core Lean 4 (zero Mathlib imports, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+    note: "Companion preprint 'Simple Cubic Graphs with Divisorial Gonality 4 and Multiplicity-Free Gonality 5: Complete Order Characterization' stating and proving all 6 compared theorems in writing (Theorems 1-5 and Corollary 6); this package formalizes all 6 of 6 main results (100%) and 6 of 6 abstract claims (100%) in pure core Lean 4 (zero Mathlib imports, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cubic-gonality-gap-4-5."
   - title: "Multiplicity-free gonality on graphs"
     authors:
       - "Frances Dean"
