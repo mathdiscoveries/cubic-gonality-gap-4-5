@@ -33,6 +33,10 @@ lake env lean CubicGonalityGap45/Verify.lean
 lake env lean CubicGonalityGap45/Sanity.lean
 ```
 
+## Prior Work and Antecedents
+
+- **Frances Dean, Max Everett, and Ralph Morrison**, *"Multiplicity-free gonality on graphs"* (`doi:10.5614/ejgta.2023.11.2.2`) — Electronic Journal of Graph Theory and Applications 11(2) (2023), 357-380 (arXiv:2107.12955). Defines divisorial gonality gon(G) and multiplicity-free gonality mfgon(G) (Sections 1-2) and poses Question 5.9 (Section 5.4; p. 15 of arXiv:2107.12955v1) asking...
+
 ## Provenance and Review Status
 
 Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
