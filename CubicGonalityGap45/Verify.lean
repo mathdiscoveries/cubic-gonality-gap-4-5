@@ -263,3 +263,9 @@ Prints the kernel axioms of every public `theorem` across all implementation mod
 #print axioms CubicGonalityGap45.claim4_no_gap_below_12_impl
 #print axioms CubicGonalityGap45.claim5_order_char_4_5_impl
 #print axioms CubicGonalityGap45.claim6_order_char_any_gap_impl
+#print axioms CubicGonalityGap45.claim1_witness_W
+#print axioms CubicGonalityGap45.claim2_family_W
+#print axioms CubicGonalityGap45.claim3_family_X
+#print axioms CubicGonalityGap45.claim4_no_gap_below_12
+#print axioms CubicGonalityGap45.claim5_order_char_4_5
+#print axioms CubicGonalityGap45.claim6_order_char_any_gap

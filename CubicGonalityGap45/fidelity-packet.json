@@ -1,60 +1,102 @@
 {
   "definitions": [
     {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
       "kind": "def",
       "name": "CubicGonalityGap45.HasGon",
       "type": "{n : Nat} → CubicGonalityGap45.SimpleGraph n → Nat → Prop",
-      "value": "fun {n} G g =>\n  (∃ D, CubicGonalityGap45.IsEffective D ∧ CubicGonalityGap45.divDeg D = ↑g ∧ CubicGonalityGap45.HasPosRank G D) ∧\n    ∀ (D : Fin n → Int),\n      CubicGonalityGap45.IsEffective D → CubicGonalityGap45.HasPosRank G D → ↑g ≤ CubicGonalityGap45.divDeg D"
+      "value": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (g : Nat) =>\n  (∃ (D : Fin n → Int),\n      CubicGonalityGap45.IsEffective D ∧ CubicGonalityGap45.divDeg D = ↑g ∧ CubicGonalityGap45.HasPosRank G D) ∧\n    ∀ (D : Fin n → Int),\n      CubicGonalityGap45.IsEffective D → CubicGonalityGap45.HasPosRank G D → ↑g ≤ CubicGonalityGap45.divDeg D",
+      "value_typed": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (g : Nat) =>\n  (∃ (D : Fin n → Int),\n      CubicGonalityGap45.IsEffective D ∧ CubicGonalityGap45.divDeg D = (↑g : Int) ∧ CubicGonalityGap45.HasPosRank G D) ∧\n    ∀ (D : Fin n → Int),\n      CubicGonalityGap45.IsEffective D → CubicGonalityGap45.HasPosRank G D → (↑g : Int) ≤ CubicGonalityGap45.divDeg D"
     },
     {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
       "kind": "def",
       "name": "CubicGonalityGap45.HasMfGon",
       "type": "{n : Nat} → CubicGonalityGap45.SimpleGraph n → Nat → Prop",
-      "value": "fun {n} G m =>\n  (∃ D, CubicGonalityGap45.IsMultFree D ∧ CubicGonalityGap45.divDeg D = ↑m ∧ CubicGonalityGap45.HasPosRank G D) ∧\n    ∀ (D : Fin n → Int),\n      CubicGonalityGap45.IsMultFree D → CubicGonalityGap45.HasPosRank G D → ↑m ≤ CubicGonalityGap45.divDeg D"
+      "value": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (m : Nat) =>\n  (∃ (D : Fin n → Int),\n      CubicGonalityGap45.IsMultFree D ∧ CubicGonalityGap45.divDeg D = ↑m ∧ CubicGonalityGap45.HasPosRank G D) ∧\n    ∀ (D : Fin n → Int),\n      CubicGonalityGap45.IsMultFree D → CubicGonalityGap45.HasPosRank G D → ↑m ≤ CubicGonalityGap45.divDeg D",
+      "value_typed": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (m : Nat) =>\n  (∃ (D : Fin n → Int),\n      CubicGonalityGap45.IsMultFree D ∧ CubicGonalityGap45.divDeg D = (↑m : Int) ∧ CubicGonalityGap45.HasPosRank G D) ∧\n    ∀ (D : Fin n → Int),\n      CubicGonalityGap45.IsMultFree D → CubicGonalityGap45.HasPosRank G D → (↑m : Int) ≤ CubicGonalityGap45.divDeg D"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.HasPosRank",
       "type": "{n : Nat} → CubicGonalityGap45.SimpleGraph n → (Fin n → Int) → Prop",
-      "value": "fun {n} G D => ∀ (v : Fin n), ∃ D', CubicGonalityGap45.LinEquiv G D D' ∧ CubicGonalityGap45.IsEffective D' ∧ 1 ≤ D' v"
+      "value": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (D : Fin n → Int) =>\n  ∀ (v : Fin n), ∃ (D' : Fin n → Int), CubicGonalityGap45.LinEquiv G D D' ∧ CubicGonalityGap45.IsEffective D' ∧ 1 ≤ D' v"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.IsConnected",
       "type": "{n : Nat} → CubicGonalityGap45.SimpleGraph n → Prop",
-      "value": "fun {n} G => 0 < n ∧ ∀ (u v : Fin n), CubicGonalityGap45.Reachable G u v"
+      "value": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) => 0 < n ∧ ∀ (u v : Fin n), CubicGonalityGap45.Reachable G u v"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.IsCubic",
       "type": "{n : Nat} → CubicGonalityGap45.SimpleGraph n → Prop",
-      "value": "fun {n} G => ∀ (v : Fin n), CubicGonalityGap45.deg G v = 3"
+      "value": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) => ∀ (v : Fin n), CubicGonalityGap45.deg G v = 3"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.IsEffective",
       "type": "{n : Nat} → (Fin n → Int) → Prop",
-      "value": "fun {n} D => ∀ (v : Fin n), 0 ≤ D v"
+      "value": "fun {n : Nat} (D : Fin n → Int) => ∀ (v : Fin n), 0 ≤ D v"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.IsMultFree",
       "type": "{n : Nat} → (Fin n → Int) → Prop",
-      "value": "fun {n} D => ∀ (v : Fin n), D v = 0 ∨ D v = 1"
+      "value": "fun {n : Nat} (D : Fin n → Int) => ∀ (v : Fin n), D v = 0 ∨ D v = 1"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.LinEquiv",
       "type": "{n : Nat} → CubicGonalityGap45.SimpleGraph n → (Fin n → Int) → (Fin n → Int) → Prop",
-      "value": "fun {n} G D D' => ∃ f, ∀ (v : Fin n), D' v = D v - CubicGonalityGap45.laplacian G f v"
+      "value": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (D D' : Fin n → Int) =>\n  ∃ (f : Fin n → Int), ∀ (v : Fin n), D' v = D v - CubicGonalityGap45.laplacian G f v"
     },
     {
       "constructors": [
         {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "Fin n"
+            }
+          ],
           "name": "CubicGonalityGap45.Reachable.refl",
           "type": "∀ {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} (v : Fin n), CubicGonalityGap45.Reachable G v v"
         },
         {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "u",
+              "type": "Fin n"
+            },
+            {
+              "binder": "implicit",
+              "name": "w",
+              "type": "Fin n"
+            },
+            {
+              "binder": "implicit",
+              "name": "v",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "G.adj u w = true"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "CubicGonalityGap45.Reachable G w v"
+            }
+          ],
           "name": "CubicGonalityGap45.Reachable.step",
           "type": "∀ {n : Nat} {G : CubicGonalityGap45.SimpleGraph n} {u w v : Fin n},\n  G.adj u w = true → CubicGonalityGap45.Reachable G w v → CubicGonalityGap45.Reachable G u v"
         }
@@ -66,8 +108,45 @@
     {
       "constructors": [
         {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "adj",
+              "type": "Fin n → Fin n → Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "symm",
+              "type": "∀ (u v : Fin n), adj u v = adj v u"
+            },
+            {
+              "binder": "explicit",
+              "name": "loopless",
+              "type": "∀ (v : Fin n), adj v v = false"
+            }
+          ],
           "name": "CubicGonalityGap45.SimpleGraph.mk",
           "type": "{n : Nat} →\n  (adj : Fin n → Fin n → Bool) →\n    (∀ (u v : Fin n), adj u v = adj v u) → (∀ (v : Fin n), adj v v = false) → CubicGonalityGap45.SimpleGraph n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "adj",
+          "projection": "CubicGonalityGap45.SimpleGraph.adj",
+          "type": "Fin n → Fin n → Bool"
+        },
+        {
+          "binder": "explicit",
+          "name": "symm",
+          "projection": "CubicGonalityGap45.SimpleGraph.symm",
+          "type": "∀ (u v : Fin n), adj u v = adj v u"
+        },
+        {
+          "binder": "explicit",
+          "name": "loopless",
+          "projection": "CubicGonalityGap45.SimpleGraph.loopless",
+          "type": "∀ (v : Fin n), adj v v = false"
         }
       ],
       "kind": "structure",
@@ -75,88 +154,125 @@
       "type": "Nat → Type"
     },
     {
+      "equations": [
+        {
+          "name": "CubicGonalityGap45.anyBelow.eq_1",
+          "statement": "∀ (x : Nat → Bool), CubicGonalityGap45.anyBelow 0 x = false"
+        },
+        {
+          "name": "CubicGonalityGap45.anyBelow.eq_2",
+          "statement": "∀ (x : Nat → Bool) (k : Nat), CubicGonalityGap45.anyBelow k.succ x = (x k || CubicGonalityGap45.anyBelow k x)"
+        }
+      ],
       "kind": "def",
       "name": "CubicGonalityGap45.anyBelow",
       "type": "Nat → (Nat → Bool) → Bool",
-      "value": "fun x x_1 => Nat.brecOn (motive := fun x => (Nat → Bool) → Bool) x CubicGonalityGap45.anyBelow._f x_1"
+      "value": "fun (x : Nat) (x_1 : Nat → Bool) =>\n  Nat.brecOn (motive := fun (x : Nat) => (Nat → Bool) → Bool) x CubicGonalityGap45.anyBelow._f x_1"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.coreWRaw",
       "type": "Nat → Nat → Bool",
-      "value": "fun u v =>\n  u == 0 && v == 3 || u == 0 && v == 5 || u == 3 && v == 5 || u == 1 && v == 4 || u == 1 && v == 7 ||\n              u == 4 && v == 7 ||\n            u == 1 && v == 5 ||\n          u == 2 && v == 6 ||\n        u == 2 && v == 7 ||\n      u == 3 && v == 6 ||\n    u == 4 && v == 6"
+      "value": "fun (u v : Nat) =>\n  u == 0 && v == 3 || u == 0 && v == 5 || u == 3 && v == 5 || u == 1 && v == 4 || u == 1 && v == 7 ||\n              u == 4 && v == 7 ||\n            u == 1 && v == 5 ||\n          u == 2 && v == 6 ||\n        u == 2 && v == 7 ||\n      u == 3 && v == 6 ||\n    u == 4 && v == 6"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.coreXRaw",
       "type": "Nat → Nat → Bool",
-      "value": "fun u v =>\n  u == 0 && v == 6 || u == 1 && v == 7 || u == 2 && v == 7 || u == 3 && v == 8 || u == 4 && v == 8 ||\n                                u == 5 && v == 8 ||\n                              u == 3 && v == 9 ||\n                            u == 4 && v == 9 ||\n                          u == 5 && v == 9 ||\n                        u == 1 && v == 10 ||\n                      u == 3 && v == 10 ||\n                    u == 4 && v == 10 ||\n                  u == 0 && v == 11 ||\n                u == 1 && v == 11 ||\n              u == 7 && v == 11 ||\n            u == 2 && v == 12 ||\n          u == 5 && v == 12 ||\n        u == 6 && v == 12 ||\n      u == 0 && v == 13 ||\n    u == 6 && v == 13"
+      "value": "fun (u v : Nat) =>\n  u == 0 && v == 6 || u == 1 && v == 7 || u == 2 && v == 7 || u == 3 && v == 8 || u == 4 && v == 8 ||\n                                u == 5 && v == 8 ||\n                              u == 3 && v == 9 ||\n                            u == 4 && v == 9 ||\n                          u == 5 && v == 9 ||\n                        u == 1 && v == 10 ||\n                      u == 3 && v == 10 ||\n                    u == 4 && v == 10 ||\n                  u == 0 && v == 11 ||\n                u == 1 && v == 11 ||\n              u == 7 && v == 11 ||\n            u == 2 && v == 12 ||\n          u == 5 && v == 12 ||\n        u == 6 && v == 12 ||\n      u == 0 && v == 13 ||\n    u == 6 && v == 13"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.deg",
       "type": "{n : Nat} → CubicGonalityGap45.SimpleGraph n → Fin n → Nat",
-      "value": "fun {n} G v => CubicGonalityGap45.sumFin n fun u => if G.adj v u = true then 1 else 0"
+      "value": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (v : Fin n) =>\n  CubicGonalityGap45.sumFin n fun (u : Fin n) => if G.adj v u = true then 1 else 0"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.diamondChainRaw",
       "type": "Nat → Nat → Nat → Nat → Nat → Nat → Bool",
-      "value": "fun base p q x x_1 x_2 =>\n  match x, x_1, x_2 with\n  | 0, u, v => u == p && v == q\n  | k.succ, u, v =>\n    (u == p && v == base || u == base + 4 * k + 3 && v == q ||\n        CubicGonalityGap45.anyBelow (k + 1) fun i =>\n          have a := base + 4 * i;\n          u == a && v == a + 1 || u == a && v == a + 2 || u == a + 1 && v == a + 2 || u == a + 1 && v == a + 3 ||\n            u == a + 2 && v == a + 3) ||\n      CubicGonalityGap45.anyBelow k fun i => u == base + 4 * i + 3 && v == base + 4 * (i + 1)"
+      "value": "fun (base p q x x_1 x_2 : Nat) =>\n  match x, x_1, x_2 with\n  | 0, u, v => u == p && v == q\n  | k.succ, u, v =>\n    (u == p && v == base || u == base + 4 * k + 3 && v == q ||\n        CubicGonalityGap45.anyBelow (k + 1) fun (i : Nat) =>\n          have a := base + 4 * i;\n          u == a && v == a + 1 || u == a && v == a + 2 || u == a + 1 && v == a + 2 || u == a + 1 && v == a + 3 ||\n            u == a + 2 && v == a + 3) ||\n      CubicGonalityGap45.anyBelow k fun (i : Nat) => u == base + 4 * i + 3 && v == base + 4 * (i + 1)"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.divDeg",
       "type": "{n : Nat} → (Fin n → Int) → Int",
-      "value": "fun {n} D => CubicGonalityGap45.sumFinInt n D"
+      "value": "fun {n : Nat} (D : Fin n → Int) => CubicGonalityGap45.sumFinInt n D"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.graphW",
       "type": "(t : Nat) → CubicGonalityGap45.SimpleGraph (12 + 4 * t)",
-      "value": "fun t =>\n  CubicGonalityGap45.mkSimpleGraph (12 + 4 * t) fun a b =>\n    CubicGonalityGap45.coreWRaw a b || CubicGonalityGap45.diamondChainRaw 8 2 0 (t + 1) a b"
+      "value": "fun (t : Nat) =>\n  CubicGonalityGap45.mkSimpleGraph (12 + 4 * t) fun (a b : Nat) =>\n    CubicGonalityGap45.coreWRaw a b || CubicGonalityGap45.diamondChainRaw 8 2 0 (t + 1) a b"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.graphX",
       "type": "(t : Nat) → CubicGonalityGap45.SimpleGraph (14 + 4 * t)",
-      "value": "fun t =>\n  CubicGonalityGap45.mkSimpleGraph (14 + 4 * t) fun a b =>\n    CubicGonalityGap45.coreXRaw a b || CubicGonalityGap45.diamondChainRaw 14 2 13 t a b"
+      "value": "fun (t : Nat) =>\n  CubicGonalityGap45.mkSimpleGraph (14 + 4 * t) fun (a b : Nat) =>\n    CubicGonalityGap45.coreXRaw a b || CubicGonalityGap45.diamondChainRaw 14 2 13 t a b"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.laplacian",
       "type": "{n : Nat} → CubicGonalityGap45.SimpleGraph n → (Fin n → Int) → Fin n → Int",
-      "value": "fun {n} G f v => CubicGonalityGap45.sumFinInt n fun u => if G.adj v u = true then f v - f u else 0"
+      "value": "fun {n : Nat} (G : CubicGonalityGap45.SimpleGraph n) (f : Fin n → Int) (v : Fin n) =>\n  CubicGonalityGap45.sumFinInt n fun (u : Fin n) => if G.adj v u = true then f v - f u else 0"
     },
     {
+      "equations": [
+        {
+          "name": "CubicGonalityGap45.mkSimpleGraph.eq_1",
+          "statement": "∀ (n : Nat) (raw : Nat → Nat → Bool), CubicGonalityGap45.mkSimpleGraph n raw = { adj := fun (u v : Fin n) => CubicGonalityGap45.symIrrefl raw (↑u : Nat) (↑v : Nat), symm := ⋯, loopless := ⋯ }"
+        }
+      ],
       "kind": "def",
       "name": "CubicGonalityGap45.mkSimpleGraph",
       "type": "(n : Nat) → (Nat → Nat → Bool) → CubicGonalityGap45.SimpleGraph n",
-      "value": "fun n raw => { adj := fun u v => CubicGonalityGap45.symIrrefl raw ↑u ↑v, symm := ⋯, loopless := ⋯ }"
+      "value": "fun (n : Nat) (raw : Nat → Nat → Bool) =>\n  { adj := fun (u v : Fin n) => CubicGonalityGap45.symIrrefl raw ↑u ↑v, symm := ⋯, loopless := ⋯ }",
+      "value_typed": "fun (n : Nat) (raw : Nat → Nat → Bool) =>\n  { adj := fun (u v : Fin n) => CubicGonalityGap45.symIrrefl raw (↑u : Nat) (↑v : Nat), symm := ⋯, loopless := ⋯ }"
     },
     {
+      "equations": [
+        {
+          "name": "CubicGonalityGap45.sumFin.eq_1",
+          "statement": "∀ (x_2 : Fin 0 → Nat), CubicGonalityGap45.sumFin 0 x_2 = 0"
+        },
+        {
+          "name": "CubicGonalityGap45.sumFin.eq_2",
+          "statement": "∀ (k : Nat) (f : Fin (k + 1) → Nat), CubicGonalityGap45.sumFin k.succ f = f ⟨k, ⋯⟩ + CubicGonalityGap45.sumFin k fun (i : Fin k) => f ⟨(↑i : Nat), ⋯⟩"
+        }
+      ],
       "kind": "def",
       "name": "CubicGonalityGap45.sumFin",
       "type": "(k : Nat) → (Fin k → Nat) → Nat",
-      "value": "fun x x_1 => Nat.brecOn (motive := fun x => (Fin x → Nat) → Nat) x CubicGonalityGap45.sumFin._f x_1"
+      "value": "fun (x : Nat) (x_1 : Fin x → Nat) =>\n  Nat.brecOn (motive := fun (x : Nat) => (Fin x → Nat) → Nat) x CubicGonalityGap45.sumFin._f x_1"
     },
     {
+      "equations": [
+        {
+          "name": "CubicGonalityGap45.sumFinInt.eq_1",
+          "statement": "∀ (x_2 : Fin 0 → Int), CubicGonalityGap45.sumFinInt 0 x_2 = 0"
+        },
+        {
+          "name": "CubicGonalityGap45.sumFinInt.eq_2",
+          "statement": "∀ (k : Nat) (f : Fin (k + 1) → Int), CubicGonalityGap45.sumFinInt k.succ f = f ⟨k, ⋯⟩ + CubicGonalityGap45.sumFinInt k fun (i : Fin k) => f ⟨(↑i : Nat), ⋯⟩"
+        }
+      ],
       "kind": "def",
       "name": "CubicGonalityGap45.sumFinInt",
       "type": "(k : Nat) → (Fin k → Int) → Int",
-      "value": "fun x x_1 => Nat.brecOn (motive := fun x => (Fin x → Int) → Int) x CubicGonalityGap45.sumFinInt._f x_1"
+      "value": "fun (x : Nat) (x_1 : Fin x → Int) =>\n  Nat.brecOn (motive := fun (x : Nat) => (Fin x → Int) → Int) x CubicGonalityGap45.sumFinInt._f x_1"
     },
     {
       "kind": "def",
       "name": "CubicGonalityGap45.symIrrefl",
       "type": "(Nat → Nat → Bool) → Nat → Nat → Bool",
-      "value": "fun raw u v => if u = v then false else raw u v || raw v u"
+      "value": "fun (raw : Nat → Nat → Bool) (u v : Nat) => if u = v then false else raw u v || raw v u"
     }
   ],
   "footguns": [],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
-  "spec_module": "CubicGonalityGap45.Spec",
+  "spec_module": "Challenge",
   "theorems": [
     {
       "name": "CubicGonalityGap45.claim1_witness_W",

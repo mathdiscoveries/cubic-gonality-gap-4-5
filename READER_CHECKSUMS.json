@@ -1,0 +1,30 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "CubicGonalityGap45/fidelity.json",
+      "source_sha256": "d596df5ae6105cd36d49e786f997b9f4e1e50f3239f65fa24136cf2ebd217899",
+      "source_lines": 109,
+      "reader_sha256": "2e0fbfd2a7b14d24fbac272e45692136e8b11b398c1cd639095b98b48a8b12fa",
+      "reader_lines": 82,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CubicGonalityGap45/receipt.json",
+      "source_sha256": "86e9f192a2cad64cdd3f89d565e98cf5e06027af524110fc40a8cca99e2e5f84",
+      "source_lines": 3008,
+      "reader_sha256": "c388ace2590d061cb3a049227c12dcf695582427c7f7ca78549fb2ec172a1953",
+      "reader_lines": 2988,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "ea016873ded33749f8db0da1053e733a797e2f72579f425d01bb81b025f866b5",
+      "source_lines": 42,
+      "reader_sha256": "3a39672330a64611298e6ced49cc7a8a6fd58dbaeb2a8a35cd429915dedf20ec",
+      "reader_lines": 44,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

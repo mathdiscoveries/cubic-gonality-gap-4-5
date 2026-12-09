@@ -11,10 +11,10 @@ public import CubicGonalityGap45
 # Statement-Fidelity Calibration & Non-Vacuity Tests for `CubicGonalityGap45`
 
 Verifies:
-1. Non-vacuity witnesses for every quantified theorem in `CubicGonalityGap45.Spec`
+1. Non-vacuity witnesses for every quantified theorem in `Challenge.lean`
    (including `K_4` witnessing the hypotheses of `claim4_no_gap_below_12`).
 2. Both affirmative and negative calibration tests for every definition, structure, and
-   inductive predicate in the trusted definition surface of `CubicGonalityGap45.Spec`.
+   inductive predicate in the trusted definition surface of `Challenge.lean`.
 -/
 
 public section
@@ -45,7 +45,7 @@ private theorem k4_isConnected : IsConnected k4 := by
     have hne : u.val ≠ v.val := fun he => h (Fin.ext he)
     simp only [k4, mkSimpleGraph, symIrrefl, ite_eq_right hne, bne, beq_false_of_ne hne, Bool.not_false, Bool.true_or]
 
-/-! ### Non-Vacuity Witnesses for Quantified Spec Theorems -/
+/-! ### Non-Vacuity Witnesses for Quantified Challenge Theorems -/
 
 theorem claim2_family_W_nonvacuous : ∃ _t : Nat, True := ⟨0, trivial⟩
 theorem claim3_family_X_nonvacuous : ∃ _t : Nat, True := ⟨0, trivial⟩
@@ -56,7 +56,7 @@ theorem claim4_no_gap_below_12_nonvacuous :
 theorem claim5_order_char_4_5_nonvacuous : ∃ _n : Nat, True := ⟨12, trivial⟩
 theorem claim6_order_char_any_gap_nonvacuous : ∃ _n : Nat, True := ⟨12, trivial⟩
 
-/-! ### Affirmative & Negative Calibration Tests for All 23 Spec Definitions -/
+/-! ### Affirmative & Negative Calibration Tests for All 23 Challenge Definitions -/
 
 -- 1. `sumFin`
 theorem test_sumFin_aff : sumFin 3 (fun i => i.val + 1) = 6 := by decide

@@ -3,14 +3,14 @@
 Pure core Lean 4 (zero Mathlib imports, `leanprover/lean4:v4.35.0`) formalization settling Question 5.9 of Frances Dean, Max Everett, and Ralph Morrison (*Electronic Journal of Graph Theory and Applications* 11(2), 2023, 357–380; `doi:10.5614/ejgta.2023.11.2.2`, `arXiv:2107.12955`) with a complete order characterization for finite simple connected 3-regular (cubic) graphs.
 
 - **Author / Maintainer:** Tyler B. Hughes
-- **Main Result Coverage (G11):** Main results: 6 of 6 in Lean (100%); abstract claims: 6 of 6 in Lean (100%) · 0 by certificate · 0 by written proof only (`250` public theorems verified in `CubicGonalityGap45/Verify.lean`, zero `sorry`, zero `native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only).
+- **Main Result Coverage (G11):** Main results: 6 of 6 in Lean (100%); abstract claims: 6 of 6 in Lean (100%) · 0 by certificate · 0 by written proof only (`256` explicitly listed public theorems audited in `CubicGonalityGap45/Verify.lean`, zero `sorry` in `Solution.lean` and the proved library while `Challenge.lean` intentionally holds `6` `sorry` specification stubs, zero `native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only).
 - **Companion page:** https://mathdiscoveries.org/results/cubic-gonality-gap-4-5
 - **Repository:** https://github.com/mathdiscoveries/cubic-gonality-gap-4-5
 - **License:** Apache-2.0
 
 ## Main Formalized Theorems (`Challenge.lean` <-> `Solution.lean`)
 
-`Challenge.lean` is the frozen specification (`Spec.lean` in the companion paper), and `CubicGonalityGap45/Sanity.lean` holds the 23 positive and 23 negative definition calibration tests together with the `K_4` non-vacuity witness for `claim4_no_gap_below_12`. All six compared theorems live in `namespace CubicGonalityGap45` and match `Challenge.lean` via kernel-Expr Comparator:
+`Challenge.lean` is the frozen specification (`Spec.lean` in the companion paper), `Solution.lean` re-exports `CubicGonalityGap45` directly, and `CubicGonalityGap45/Sanity.lean` holds the 23 affirmative and 23 negative definition calibration tests together with the `K_4` non-vacuity witness for `claim4_no_gap_below_12`. All six compared theorems live in `namespace CubicGonalityGap45` and are paired between `Challenge.lean` and `Solution.lean` via `comparator.json`:
 
 1. `CubicGonalityGap45.claim1_witness_W`: The 12-vertex simple graph `graphW 0` is connected and 3-regular, with `gon(W_0) = 4` and `mfgon(W_0) = 5`.
 2. `CubicGonalityGap45.claim2_family_W`: For every natural number `t`, the diamond-chain graph `graphW t` on `12 + 4t` vertices is connected and 3-regular, with `gon(W_t) = 4` and `mfgon(W_t) = 5`.
@@ -35,8 +35,10 @@ lake env lean CubicGonalityGap45/Sanity.lean
 
 ## Prior Work and Antecedents
 
-- **Frances Dean, Max Everett, and Ralph Morrison**, *"Multiplicity-free gonality on graphs"* (`doi:10.5614/ejgta.2023.11.2.2`) — Electronic Journal of Graph Theory and Applications 11(2) (2023), 357-380 (arXiv:2107.12955). Defines divisorial gonality gon(G) and multiplicity-free gonality mfgon(G) (Sections 1-2) and poses Question 5.9 (Section 5.4; p. 15 of arXiv:2107.12955v1) asking...
+- **Frances Dean, Max Everett, and Ralph Morrison**, *"Multiplicity-free gonality on graphs"* (`doi:10.5614/ejgta.2023.11.2.2`) — Electronic Journal of Graph Theory and Applications 11(2) (2023), 357-380 (arXiv:2107.12955). Defines divisorial gonality gon(G) and multiplicity-free gonality mfgon(G) (Sections 1-2) and poses Question 5.9 (Section 5.4; p. 15 of arXiv:2107.12955v1) asking whether there exists a 3-regular graph with `gon(G) < mfgon(G)`.
 
 ## Provenance and Review Status
 
-Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
+Generated and checked by AI systems. No human mathematician has yet refereed the proof. Mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline (v1 registered as `PALOMAR-2026-12-03-000116`).
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `source_sha256` records reader-copy edits, and `dossier_sha256` records Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts are reissued on each recertification, so their digests can differ from the printed ones.

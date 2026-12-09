@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 title: "Simple Cubic Graphs with Divisorial Gonality 4 and Multiplicity-Free Gonality 5: Complete Order Characterization (Lean 4 Formalization)"
 authors:
   - family-names: "Hughes"
@@ -11,4 +11,4 @@ date-released: "2026-11-27"
 license: "Apache-2.0"
 repository-code: "https://github.com/mathdiscoveries/cubic-gonality-gap-4-5"
 url: "https://mathdiscoveries.org/results/cubic-gonality-gap-4-5"
-abstract: "Pure core Lean 4 (zero Mathlib imports) formalization settling Question 5.9 of Dean, Everett, and Morrison (EJGTA 2023): there exists a finite simple connected 3-regular graph G on n vertices with gon(G) = 4 and mfgon(G) = 5 (and likewise with gon(G) < mfgon(G)) if and only if n is even and n >= 12. Main results: 6 of 6 in Lean (100%); abstract claims: 6 of 6 in Lean (100%). The credited author built and directed the AI research agents that generated and checked this formalization. No human mathematician has yet refereed the proof."
+abstract: "Pure core Lean 4 (zero Mathlib imports) formalization settling Question 5.9 of Dean, Everett, and Morrison (EJGTA 2023): there exists a finite simple connected 3-regular graph G on n vertices with gon(G) = 4 and mfgon(G) = 5 (and likewise with gon(G) < mfgon(G)) if and only if n is even and n >= 12. Main results: 6 of 6 in Lean (100%); abstract claims: 6 of 6 in Lean (100%). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
