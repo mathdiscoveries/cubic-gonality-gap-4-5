@@ -1,7 +1,15 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "a6827b8979236fd15bef68d9801173435dd274f25234b04374a11a7bd7caa74d",
+      "source_lines": 41,
+      "reader_sha256": "9ed553b8199cf17760ed80d94a961dc6efbc698fb5996c90e0abb0b5e4f7712b",
+      "reader_lines": 56,
+      "summary": "standalone reader metadata export"
+    },
     {
       "path": "CubicGonalityGap45/fidelity.json",
       "source_sha256": "cc2791a2c2e9b80a4c452341d746759b8685ed54670e4973a4fc735adfbc2ec4",
@@ -20,11 +28,19 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "ea016873ded33749f8db0da1053e733a797e2f72579f425d01bb81b025f866b5",
-      "source_lines": 42,
-      "reader_sha256": "3a39672330a64611298e6ced49cc7a8a6fd58dbaeb2a8a35cd429915dedf20ec",
-      "reader_lines": 44,
+      "source_sha256": "a2c66706b2b3837de6e09e280267d0d7355ace5286e82e92ec46c61584c95558",
+      "source_lines": 46,
+      "reader_sha256": "cb428a94984e8551512452e52ea92b43bd8b37edb4d5bfacedd2e154e897ca8e",
+      "reader_lines": 48,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "6a1e066b87e0b1ec2641ddb1a07e0dbf8614e706862d983e654cb4f646e82c6c",
+      "source_lines": 143,
+      "reader_sha256": "3d5c1f06874c78e77177e62ffef44c1679b89e5e2921c18953f63433cbf940e1",
+      "reader_lines": 141,
+      "summary": "standalone reader metadata export"
     }
   ]
 }
