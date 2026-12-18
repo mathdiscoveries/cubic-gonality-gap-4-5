@@ -48,7 +48,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CubicGonalityGap45/Sanity.lean",
   "source_files": 11,
-  "sources_sha256": "ed58eacdd6d5430c6062a8e873cd6aeb951c3bb7fe84646b753a005662dc5c85",
+  "sources_sha256": "3db800336d2e39e8992a0baa3abfd58c48861f6a1e594c9ecafa327de0c3c41f",
   "per_file_sha256": {
     "CubicGonalityGap45.lean": "bfc01979afb7291d25134a9b630a5cb0aaa07917669e1d2df3d75d8240b27254",
     "CubicGonalityGap45/ChainLower.lean": "f06cea0b059a1e9b011cc8e85c6f15e964860d9a36c0f4d54eda5f19ab631bc9",
@@ -57,7 +57,7 @@
     "CubicGonalityGap45/CoreTheory.lean": "c92cd373af0f15b438bed722bc3ca75abe41d3346ce5ddd8b535c59c86fb3f9b",
     "CubicGonalityGap45/Defs.lean": "2269f447f8ce3b25b833cb9ae164eb9be2e81cdac8be7eb481cc822720101592",
     "CubicGonalityGap45/Main.lean": "a225f0f3f047e452b207081cbcd8acda39b92a04aef645a2cb71539ed91740e8",
-    "CubicGonalityGap45/Sanity.lean": "69bc5b86e9371ffaa440a6b51ea30bb1d6aaad527541437285fdb36b33954c92",
+    "CubicGonalityGap45/Sanity.lean": "96346619df854bfb41fd619bbf3c30ea9bcf429654824cb8cdd8443d449ad701",
     "CubicGonalityGap45/SmallChains.lean": "39c7b971a10802c6bf8a97f537e46385403f4b4bbdced29eefa538a47ed31197",
     "CubicGonalityGap45/SmallCubic.lean": "541f78112b63c9dd39355352cdee8d515778b9c2d0d7c979e8053e6e9a2e186f",
     "CubicGonalityGap45/Verify.lean": "e0251cb177784b01d92e4b762d36555d1dd0991e03f1b9030b8a6d283812a0f0"
@@ -1640,8 +1640,6 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "CubicGonalityGap45.Sanity.k4_isCubic",
-      "CubicGonalityGap45.Sanity.k4_isConnected",
       "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
       "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
       "CubicGonalityGap45.Sanity.claim4_no_gap_below_12_nonvacuous",
@@ -1673,10 +1671,8 @@
       "CubicGonalityGap45.Sanity.test_LinEquiv_neg",
       "CubicGonalityGap45.Sanity.test_HasPosRank_aff",
       "CubicGonalityGap45.Sanity.test_HasPosRank_neg",
-      "CubicGonalityGap45.Sanity.k2_gon_1",
       "CubicGonalityGap45.Sanity.test_HasGon_aff",
       "CubicGonalityGap45.Sanity.test_HasGon_neg",
-      "CubicGonalityGap45.Sanity.k2_mfgon_1",
       "CubicGonalityGap45.Sanity.test_HasMfGon_aff",
       "CubicGonalityGap45.Sanity.test_HasMfGon_neg",
       "CubicGonalityGap45.Sanity.test_anyBelow_aff",
@@ -1697,7 +1693,7 @@
       "CubicGonalityGap45.Sanity.test_graphX_neg"
     ],
     "nonvacuous_witnesses": 5,
-    "positive_tests": 27,
+    "positive_tests": 23,
     "negative_tests": 23,
     "errors": []
   },

@@ -11,19 +11,61 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CubicGonalityGap45/Sanity.lean",
+      "source_sha256": "96346619df854bfb41fd619bbf3c30ea9bcf429654824cb8cdd8443d449ad701",
+      "source_lines": 206,
+      "reader_sha256": "96346619df854bfb41fd619bbf3c30ea9bcf429654824cb8cdd8443d449ad701",
+      "reader_lines": 206,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "69bc5b86e9371ffaa440a6b51ea30bb1d6aaad527541437285fdb36b33954c92",
+      "dossier_code_sha256": "241e4b7d60dc0925323008fb090f8c6f428127ad2a39aa81ba50847502fbbd43",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "CubicGonalityGap45/fidelity.json",
-      "source_sha256": "cc2791a2c2e9b80a4c452341d746759b8685ed54670e4973a4fc735adfbc2ec4",
-      "source_lines": 109,
-      "reader_sha256": "e14e22c04b95d23dfd5c414e1576a0913d03c8dcbfbf0910e31ecfb880ad43ef",
-      "reader_lines": 82,
+      "source_sha256": "407dd83594b47c2b953a99c59d77904109b3080b35b1c5ef8f6bffda2753f1e7",
+      "source_lines": 111,
+      "reader_sha256": "fec9159056eb6f08ce7620253d72df6fa0a7eac83a006fa7026906a9e9bdc5ef",
+      "reader_lines": 96,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "CubicGonalityGap45/receipt.json",
-      "source_sha256": "8c87092ff73c5a5e88df3587cea4b04f9770640a0ad23ddef73e8c1c13cbae56",
-      "source_lines": 3008,
-      "reader_sha256": "c388ace2590d061cb3a049227c12dcf695582427c7f7ca78549fb2ec172a1953",
-      "reader_lines": 2988,
+      "source_sha256": "62627aefff7d72a2e1d61c6fd736b8b39b567aa5fa928f72ffe0541f95f91ff1",
+      "source_lines": 3211,
+      "reader_sha256": "87fe4f67c00f9b94bd245795148b56c92f759e0ccd9f7ffa903edcb7a10a790c",
+      "reader_lines": 2984,
       "summary": "standalone reader metadata export"
     },
     {
@@ -36,8 +78,8 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "6a1e066b87e0b1ec2641ddb1a07e0dbf8614e706862d983e654cb4f646e82c6c",
-      "source_lines": 143,
+      "source_sha256": "c06f345199ce25b2f7d6f8467eac2e5605c8924143abd68bc0f6c3bc8774554a",
+      "source_lines": 144,
       "reader_sha256": "3d5c1f06874c78e77177e62ffef44c1679b89e5e2921c18953f63433cbf940e1",
       "reader_lines": 141,
       "summary": "standalone reader metadata export"

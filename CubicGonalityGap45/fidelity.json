@@ -2,81 +2,95 @@
   "schema_version": 2,
   "target": "CubicGonalityGap45",
   "spec_module": "Challenge",
-  "sources_sha256": "ed58eacdd6d5430c6062a8e873cd6aeb951c3bb7fe84646b753a005662dc5c85",
-  "scope": "Compared the six main theorem statements with the companion source and checked all 23 definitions in Challenge.lean against the fidelity packet, including both core edge lists, the chain endpoints, and the attained divisor minima. Sanity.lean supplies five binder witnesses and 23 affirmative and 23 negative calibrations. Verify.lean requests axiom reports for 256 distinct declarations, including all six compared theorems. Both flagged subtractions use Int.sub.",
+  "sources_sha256": "3db800336d2e39e8992a0baa3abfd58c48861f6a1e594c9ecafa327de0c3c41f",
+  "spec_sha256": "77fa7ceb3c86f09804b36bb90ca0f5dd7dc326eb9d41a5ea0b031e45ebaa8edf",
+  "scope": {
+    "axiom_reports": 256,
+    "specification_definitions": 23,
+    "compared_theorems": 6,
+    "supporting": 250,
+    "note": "The 256 axiom_reports count only standalone #print axioms queries explicitly listed in CubicGonalityGap45/Verify.lean. They comprise 6 compared theorems and 250 supporting entries. This count excludes Sanity.lean, definitions and compiler-generated auxiliaries such as *.eq_1. It does not measure all public library declarations."
+  },
   "external_hypotheses": [],
-  "footgun_signoffs": [
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CubicGonalityGap45.laplacian",
-      "justification": "The firing function has type Fin n → Int. Both operands of f v - f u are integers, so Int.sub preserves negative contributions to sumFinInt."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CubicGonalityGap45.LinEquiv",
-      "justification": "D v and laplacian G f v both have type Int. The pointwise equation uses Int.sub on their signed values for one integer firing function f shared by all vertices."
-    }
-  ],
+  "discipline": "pure-math",
   "claims": [
     {
-      "claim_id": "C1",
-      "is_main": true,
+      "claim_id": "claim1",
       "informal_statement": "The 12-vertex graph graphW 0 is connected and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "lean_theorem": "CubicGonalityGap45.claim1_witness_W",
       "lean_statement_sha256": "fe77b1ba41b7bccdd2d6fe65533365d7f99bc3b8a90c0c76921ae2de603a6ce4",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
     },
     {
-      "claim_id": "C2",
-      "is_main": true,
+      "claim_id": "claim2",
       "informal_statement": "For every natural number t, the graph graphW t on 12 + 4 * t vertices is connected and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "lean_theorem": "CubicGonalityGap45.claim2_family_W",
       "lean_statement_sha256": "6d795ab2e29273b2e7e550652f5834c168f4769dbd45b7a4029bd2ea24a88572",
-      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous"
     },
     {
-      "claim_id": "C3",
-      "is_main": true,
+      "claim_id": "claim3",
       "informal_statement": "For every natural number t, the graph graphX t on 14 + 4 * t vertices is connected and 3-regular, has divisorial gonality 4, and has multiplicity-free gonality 5.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "lean_theorem": "CubicGonalityGap45.claim3_family_X",
       "lean_statement_sha256": "7c956a5df77de8d0527f77c49433653478b81c09a3c09367cac350610f8307fa",
-      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous"
     },
     {
-      "claim_id": "C4",
-      "is_main": true,
+      "claim_id": "claim4",
       "informal_statement": "For every natural number n with n < 12 and every simple graph G on Fin n, if G is connected and 3-regular, then there exists a natural number g with g <= 4 such that G has divisorial gonality g and multiplicity-free gonality g.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "lean_theorem": "CubicGonalityGap45.claim4_no_gap_below_12",
       "lean_statement_sha256": "c47608837a805793d4ad2f77cd90f4a05aed8316dfea02b178f6c22ddae5bc45",
-      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim4_no_gap_below_12_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim4_no_gap_below_12_nonvacuous"
     },
     {
-      "claim_id": "C5",
-      "is_main": true,
+      "claim_id": "claim5",
       "informal_statement": "For every natural number n, there exists a simple graph G on Fin n that is connected and 3-regular and has divisorial gonality 4 and multiplicity-free gonality 5 if and only if there exists a natural number m such that n = 2 * m and 12 <= n.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "lean_theorem": "CubicGonalityGap45.claim5_order_char_4_5",
       "lean_statement_sha256": "049b21ada95fb442ae4c3bc006ed8a5626a6fb96f4a3b9313d52a0dcc8c9cfbd",
-      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous"
     },
     {
-      "claim_id": "C6",
-      "is_main": true,
+      "claim_id": "claim6",
       "informal_statement": "For every natural number n, there exists a simple graph G on Fin n that is connected and 3-regular and has natural numbers g and m with divisorial gonality g, multiplicity-free gonality m, and g < m if and only if there exists a natural number m such that n = 2 * m and 12 <= n.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "lean_theorem": "CubicGonalityGap45.claim6_order_char_any_gap",
       "lean_statement_sha256": "b09da93d638ac2a791d15aaaaf8729f58608b9f6cb53627428e34128ed93d594",
-      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "CubicGonalityGap45.LinEquiv",
+      "kind": "nat_truncating_sub",
+      "justification": "At Challenge.lean line 82, D, D′ and the single existential firing script f all have type Fin n → Int. For every v, both D v and laplacian G f v have type Int and the difference equals D′ v in Int. Thus D v - laplacian G f v retains negative results when the Laplacian exceeds the starting coefficient. No effectivity premise or conversion to Nat intervenes. Nat.sub truncation cannot apply."
+    },
+    {
+      "declaration": "CubicGonalityGap45.laplacian",
+      "kind": "nat_truncating_sub",
+      "justification": "At Challenge.lean line 78, f has type Fin n → Int. In the adjacent branch f v - f u subtracts two Int values, and sumFinInt requires an Int summand in both branches. A larger f u gives a negative contribution, while the nonadjacent branch supplies integer zero. The natural bound n controls indexing only. There is no Nat.sub or cast of the difference to Nat."
     }
   ]
 }
