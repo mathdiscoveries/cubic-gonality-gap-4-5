@@ -53,14 +53,14 @@ sources:
     note: "Physica A 263 (1999), no. 1-4, 4-25 (arXiv:cond-mat/9808047). Dhar's burning algorithm used to certify q-reducedness and positive-rank failure; read in full."
   - title: "Bounds on higher graph gonality"
     authors:
-      - "Lilly Cenek"
+      - "Lisa Cenek"
       - "Lizzie Ferguson"
       - "Eyobel Gebre"
       - "Cassandra Marcussen"
       - "Jason Meintjes"
       - "Ralph Morrison"
       - "Liz Ostermeyer"
-      - "Surya Ramakrishna"
+      - "Shefali Ramakrishna"
     id: "arXiv:2206.06907"
     type: paper
     location: "https://arxiv.org/abs/2206.06907"
@@ -68,14 +68,14 @@ sources:
     note: "Preprint (2022). Higher multiplicity-free gonality NP-hardness and 0/1 witness bounds; read in full."
   - title: "The gonality of circulant graphs"
     authors:
-      - "Lilly Cenek"
+      - "Lisa Cenek"
       - "Lizzie Ferguson"
       - "Eyobel Gebre"
       - "Cassandra Marcussen"
       - "Jason Meintjes"
       - "Ralph Morrison"
       - "Liz Ostermeyer"
-      - "Surya Ramakrishna"
+      - "Shefali Ramakrishna"
     id: "arXiv:2508.05761"
     type: paper
     location: "https://arxiv.org/abs/2508.05761"
@@ -84,7 +84,7 @@ sources:
   - title: "Fibonacci sumsets and the gonality of strip graphs"
     authors:
       - "David Jensen"
-      - "Diego Rivera Laboy"
+      - "Doel Rivera Laboy"
     id: "doi:10.1137/24M1691612"
     type: paper
     location: "https://doi.org/10.1137/24M1691612"
