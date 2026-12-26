@@ -90,6 +90,43 @@ sources:
     location: "https://doi.org/10.1137/24M1691612"
     relationship: background
     note: "SIAM Journal on Discrete Mathematics 40 (2026), no. 3, 1206-1228 (arXiv:2408.09247). Strip-graph gonality, maximal outerplanar Jacobian cyclic order (Corollary 3.2), and unbounded mfgon - gon on triangulated simple planar graphs (Lemma 3.4); read in full."
+  - title: "Gonality of Expander Graphs"
+    authors:
+      - "Neelav Dutta"
+      - "David Jensen"
+    id: "arXiv:1608.08957"
+    type: paper
+    location: "arXiv:1608.08957 (2016)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Lower bounds on the gonality of 3-regular graphs: a random 3-regular graph on n vertices has gonality at least 0.072n asymptotically almost surely (Theorem 1.2). It bears on the open question about gap graphs of larger gonality; multiplicity-free gonality is not treated. Introduction and Sections 4-5 read."
+  - title: "Chip-firing on the Platonic solids: a primer for studying graph gonality"
+    authors:
+      - "Marchelle Beougher"
+      - "Kexin Ding"
+      - "Max Everett"
+      - "Robin Huang"
+      - "Chan Lee"
+      - "Ralph Morrison"
+      - "Ben Weber"
+    id: "doi:10.2140/involve.2026.19.843"
+    type: paper
+    location: "Involve 19 (2026), 843; arXiv:2407.05158"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Gives the gonality of two 3-regular graphs, 4 for the cube and 6 for the dodecahedron. The cube is one of the graphs in the companion computation on at most 10 vertices. Multiplicity-free gonality is not treated. Searched in full for 3-regular graphs and multiplicity-free divisors."
+  - title: "ReuF2F: Benchmarking Coding Agents on Formalized Undergraduate Research Problems"
+    authors:
+      - "Zeyu Zheng"
+      - "Yiyang Liu"
+      - "Yuyang Zhao"
+      - "et al."
+    id: "arXiv:2610.27046"
+    type: paper
+    location: "arXiv:2610.27046 (2026); https://github.com/cmu-l3/reuF2F"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Benchmark that states Question 5.9 of Dean, Everett and Morrison in Lean 4 as the task dean2023multiplicity, without a proof (sorry). The paper names no solved task. Results and limitations sections read."
 
 related_formalizations:
   - id: "https://github.com/cmu-l3/reuF2F/blob/main/lean/reuF2F/dean2023multiplicity.lean"
