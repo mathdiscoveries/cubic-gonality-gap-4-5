@@ -1,0 +1,682 @@
+{
+  "schema_version": 2,
+  "paper_title": "Simple Cubic Graphs with Divisorial Gonality 4 and Multiplicity-Free Gonality 5: Complete Order Characterization",
+  "human_referee_status": "unrefereed",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "CubicGonalityGap45",
+    "root_module": "CubicGonalityGap45",
+    "verify_file": "CubicGonalityGap45/Verify.lean",
+    "axioms_out": "CubicGonalityGap45/axioms.out",
+    "receipt_json": "CubicGonalityGap45/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": true,
+    "closure_hashes": {
+      "CubicGonalityGap45.lean": "bfc01979afb7291d25134a9b630a5cb0aaa07917669e1d2df3d75d8240b27254",
+      "CubicGonalityGap45/ChainLower.lean": "f06cea0b059a1e9b011cc8e85c6f15e964860d9a36c0f4d54eda5f19ab631bc9",
+      "CubicGonalityGap45/ChainLowerCore.lean": "b8099218fb3b428ce8c44c7a29048dda61bddc000e5fdb911e7db3d3d6814669",
+      "CubicGonalityGap45/ChainUpper.lean": "6549106b5ac40aea7cc0b70a7c8e90c59f7213957c70c2e6beb9252513eaa9c7",
+      "CubicGonalityGap45/CoreTheory.lean": "c92cd373af0f15b438bed722bc3ca75abe41d3346ce5ddd8b535c59c86fb3f9b",
+      "CubicGonalityGap45/Defs.lean": "2269f447f8ce3b25b833cb9ae164eb9be2e81cdac8be7eb481cc822720101592",
+      "CubicGonalityGap45/Main.lean": "a225f0f3f047e452b207081cbcd8acda39b92a04aef645a2cb71539ed91740e8",
+      "CubicGonalityGap45/SmallChains.lean": "39c7b971a10802c6bf8a97f537e46385403f4b4bbdced29eefa538a47ed31197",
+      "CubicGonalityGap45/SmallCubic.lean": "541f78112b63c9dd39355352cdee8d515778b9c2d0d7c979e8053e6e9a2e186f"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "c1ed662729cdf4298497068385204df85f28d2103fc5f057d3699cd3657fc4ca",
+      "lakefile_stanzas": "88b0eae7c0319b36400b543796329e27df7b6dca7b896d0731213bdca75e3883"
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "CubicGonalityGap45.SimpleGraph",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 7 (simple graph on Fin n)",
+      "note": "Symmetric, irreflexive Boolean adjacency matrix on Fin n"
+    },
+    {
+      "name": "CubicGonalityGap45.deg",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 7 (vertex degree)",
+      "note": "Count of adjacent neighbors via sumFin"
+    },
+    {
+      "name": "CubicGonalityGap45.IsCubic",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 7 (3-regularity)",
+      "note": "Every vertex has degree 3"
+    },
+    {
+      "name": "CubicGonalityGap45.Reachable",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 7 (path reachability)",
+      "note": "Inductive reflexive-transitive closure of adjacency"
+    },
+    {
+      "name": "CubicGonalityGap45.IsConnected",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 7 (connectivity)",
+      "note": "Nonempty vertex set (n > 0) with all pairs reachable"
+    },
+    {
+      "name": "CubicGonalityGap45.divDeg",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 8 (divisor degree)",
+      "note": "Integer sum of divisor values over Fin n"
+    },
+    {
+      "name": "CubicGonalityGap45.IsEffective",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 8 (effective divisor)",
+      "note": "Non-negative chip count at every vertex"
+    },
+    {
+      "name": "CubicGonalityGap45.IsMultFree",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 8 (multiplicity-free divisor)",
+      "note": "Chip count in {0, 1} at every vertex"
+    },
+    {
+      "name": "CubicGonalityGap45.laplacian",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 8 (graph Laplacian Lf)",
+      "note": "Integer sum of (f v - f u) over neighbors u of v"
+    },
+    {
+      "name": "CubicGonalityGap45.LinEquiv",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 8 (linear equivalence)",
+      "note": "Existence of integer firing script f with D' = D - Lf"
+    },
+    {
+      "name": "CubicGonalityGap45.HasPosRank",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 8 (positive Baker-Norine rank)",
+      "note": "Every vertex receives a chip in some effective equivalent divisor"
+    },
+    {
+      "name": "CubicGonalityGap45.HasGon",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 8 (divisorial gonality)",
+      "note": "Exact minimum degree among effective positive-rank divisors"
+    },
+    {
+      "name": "CubicGonalityGap45.HasMfGon",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 8 (multiplicity-free gonality)",
+      "note": "Exact minimum degree among 0/1 positive-rank divisors"
+    },
+    {
+      "name": "CubicGonalityGap45.graphW",
+      "role": "core",
+      "prose_ref": "Section 2, Family W_t paragraph (on 12 + 4t vertices)",
+      "note": "Core H_W attached to t + 1 diamonds between ports 2 and 0"
+    },
+    {
+      "name": "CubicGonalityGap45.graphX",
+      "role": "core",
+      "prose_ref": "Section 2, Family X_t paragraph (on 14 + 4t vertices)",
+      "note": "Core H_X attached to t diamonds between ports 2 and 13"
+    },
+    {
+      "name": "CubicGonalityGap45.sumFin",
+      "role": "helper",
+      "prose_ref": "Section 2 (finite Nat summation helper)",
+      "note": "Structural recursion summing Fin k -> Nat"
+    },
+    {
+      "name": "CubicGonalityGap45.sumFinInt",
+      "role": "helper",
+      "prose_ref": "Section 2 (finite Int summation helper)",
+      "note": "Structural recursion summing Fin k -> Int"
+    },
+    {
+      "name": "CubicGonalityGap45.anyBelow",
+      "role": "helper",
+      "prose_ref": "Section 2 (bounded existential helper)",
+      "note": "Decidable bounded check over 0 <= i < k"
+    },
+    {
+      "name": "CubicGonalityGap45.symIrrefl",
+      "role": "helper",
+      "prose_ref": "Section 2 (symmetrized irreflexive adjacency helper)",
+      "note": "Enforces u != v and symmetry on raw edge predicates"
+    },
+    {
+      "name": "CubicGonalityGap45.diamondChainRaw",
+      "role": "helper",
+      "prose_ref": "Section 2, Definition 9 (diamond-chain edges)",
+      "note": "Raw edge relation for k series diamonds between ports p and q"
+    },
+    {
+      "name": "CubicGonalityGap45.coreWRaw",
+      "role": "helper",
+      "prose_ref": "Section 2, Family W_t paragraph (11 edges of core H_W)",
+      "note": "Explicit edge predicate for the 8-vertex core H_W"
+    },
+    {
+      "name": "CubicGonalityGap45.coreXRaw",
+      "role": "helper",
+      "prose_ref": "Section 2, Family X_t paragraph (20 edges of core H_X)",
+      "note": "Explicit edge predicate for the 14-vertex core H_X"
+    },
+    {
+      "name": "CubicGonalityGap45.mkSimpleGraph",
+      "role": "helper",
+      "prose_ref": "Section 2 (SimpleGraph constructor from raw relation)",
+      "note": "Packages symIrrefl raw into a SimpleGraph n with symmetry and loopless proofs"
+    },
+    {
+      "name": "CubicGonalityGap45.ChainCore",
+      "role": "core",
+      "prose_ref": "Section 3.1, Lemma 11 (core graph on b vertices with distinct ports p, q)",
+      "note": "Base size, two distinct ports below it, and a bounded core edge relation"
+    },
+    {
+      "name": "CubicGonalityGap45.chainGraph",
+      "role": "core",
+      "prose_ref": "Section 2, Definition 9 (k-diamond chain graph on a core)",
+      "note": "Core edges plus diamondChainRaw, symmetrized by mkSimpleGraph"
+    },
+    {
+      "name": "CubicGonalityGap45.foldDX",
+      "role": "core",
+      "prose_ref": "Section 3.1 (fold divisor D_X(i) = X_i + 2(b_{k-1-i}))",
+      "note": "Two interior chips of diamond i plus two chips at b_{k-1-i}"
+    },
+    {
+      "name": "CubicGonalityGap45.foldDY",
+      "role": "core",
+      "prose_ref": "Section 3.1 (fold divisor D_Y(j) = (b_{j-1}) + (a_j) + 2(a_{k-j}))",
+      "note": "Uses b_{-1} = p and a_k = q"
+    },
+    {
+      "name": "CubicGonalityGap45.outDeg",
+      "role": "core",
+      "prose_ref": "Section 2, Lemma 10 (out_S(v), neighbors of v outside S)",
+      "note": "Count of neighbors u of v with S u = false"
+    },
+    {
+      "name": "CubicGonalityGap45.evalChar",
+      "role": "core",
+      "prose_ref": "Section 3.2 (character pairing h(D) = sum of D(v) h(v))",
+      "note": "Integer sum over Fin n"
+    },
+    {
+      "name": "CubicGonalityGap45.chainC",
+      "role": "core",
+      "prose_ref": "Section 3.2 (chain coordinate C(v))",
+      "note": "0 on the core, 4i + 2 on a_i, 4i + 3 on x_i and y_i, 4i + 4 on b_i"
+    },
+    {
+      "name": "CubicGonalityGap45.ChainCharSpec",
+      "role": "core",
+      "prose_ref": "Section 3.2, Definition 13 (chain character data)",
+      "note": "Anchor, s, c0, core potential Hv and the five axiom groups of Definition 13"
+    },
+    {
+      "name": "CubicGonalityGap45.chA",
+      "role": "helper",
+      "prose_ref": "Section 3.1 (chain vertex a_i, with a_k = q)",
+      "note": "Fin n index of a_i"
+    },
+    {
+      "name": "CubicGonalityGap45.chB",
+      "role": "helper",
+      "prose_ref": "Section 3.1 (chain vertex b_{j-1}, with b_{-1} = p)",
+      "note": "Fin n index of b_{j-1}"
+    },
+    {
+      "name": "CubicGonalityGap45.chX",
+      "role": "helper",
+      "prose_ref": "Section 3.1 (diamond vertex x_i)",
+      "note": "Fin n index of x_i"
+    },
+    {
+      "name": "CubicGonalityGap45.chY",
+      "role": "helper",
+      "prose_ref": "Section 3.1 (diamond vertex y_i)",
+      "note": "Fin n index of y_i"
+    },
+    {
+      "name": "CubicGonalityGap45.chip",
+      "role": "helper",
+      "prose_ref": "Section 2, Definition 8 (single-chip divisor (v))",
+      "note": "Indicator divisor of one vertex"
+    }
+  ],
+  "theorem_signatures": [
+    {
+      "claim_id": "C1",
+      "decl": "CubicGonalityGap45.claim1_witness_W_impl",
+      "applicability": "unconditional",
+      "assumptions_plain": "None beyond Section 2 definitions in CubicGonalityGap45.Defs (0 binders).",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C2",
+      "decl": "CubicGonalityGap45.claim2_family_W_impl",
+      "applicability": "instantiable",
+      "assumptions_plain": "Universal over t : Nat with no side hypotheses (witnessed at t = 0 in Sanity.lean).",
+      "witness_status": "pending_replay",
+      "witness_decl": "CubicGonalityGap45.Sanity.claim2_family_W_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C3",
+      "decl": "CubicGonalityGap45.claim3_family_X_impl",
+      "applicability": "instantiable",
+      "assumptions_plain": "Universal over t : Nat with no side hypotheses (witnessed at t = 0 in Sanity.lean).",
+      "witness_status": "pending_replay",
+      "witness_decl": "CubicGonalityGap45.Sanity.claim3_family_X_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C4",
+      "decl": "CubicGonalityGap45.claim4_no_gap_below_12_impl",
+      "applicability": "instantiable",
+      "assumptions_plain": "Simple graph G on Fin n with n < 12, IsConnected G, and IsCubic G (jointly witnessed by K_4 at n = 4 in Sanity.lean).",
+      "witness_status": "pending_replay",
+      "witness_decl": "CubicGonalityGap45.Sanity.claim4_no_gap_below_12_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C5",
+      "decl": "CubicGonalityGap45.claim5_order_char_4_5_impl",
+      "applicability": "instantiable",
+      "assumptions_plain": "Universal over n : Nat with no side hypotheses (witnessed at n = 12 in Sanity.lean); scoped to simple graphs.",
+      "witness_status": "pending_replay",
+      "witness_decl": "CubicGonalityGap45.Sanity.claim5_order_char_4_5_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C6",
+      "decl": "CubicGonalityGap45.claim6_order_char_any_gap_impl",
+      "applicability": "instantiable",
+      "assumptions_plain": "Universal over n : Nat with no side hypotheses (witnessed at n = 12 in Sanity.lean); scoped to simple graphs.",
+      "witness_status": "pending_replay",
+      "witness_decl": "CubicGonalityGap45.Sanity.claim6_order_char_any_gap_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "L1",
+      "decl": "CubicGonalityGap45.not_posRank_of_qReduced",
+      "applicability": "instantiable",
+      "assumptions_plain": "G is any SimpleGraph n, q : Fin n, and D : Fin n -> Int with D q = 0 such that every nonempty Boolean subset S with S q = false contains v with D v < outDeg G S v (the number of neighbours of v outside S).",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "L2",
+      "decl": "CubicGonalityGap45.chain_fold_all_equiv",
+      "applicability": "instantiable",
+      "assumptions_plain": "C is any ChainCore (base b, distinct ports p, q < b, arbitrary core edge relation) and n = b + 4(k'+1); the graph is chainGraph C (k'+1) n with k = k'+1 >= 1 diamonds.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "L3",
+      "decl": "CubicGonalityGap45.harmonic_char_invariant",
+      "applicability": "instantiable",
+      "assumptions_plain": "G is any SimpleGraph n, M : Int, h : Fin n -> Int with M dividing (laplacian G h) v for every v, and D, D' are linearly equivalent integer divisors.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "L4",
+      "decl": "CubicGonalityGap45.spec_gon_ge_4",
+      "applicability": "instantiable",
+      "assumptions_plain": "S : ChainCharSpec (core data, anchor, s, c0, core potential Hv and the axioms of Definition 13), k' >= 2 so k = k'+1 >= 3, and n = S.core.base + 4(k'+1); D is effective with positive rank on chainGraph S.core (k'+1) n.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "CubicGonalityGap45.laplacian",
+      "trap": "nat_sub",
+      "operand_key": "- f",
+      "category": "intended_convention",
+      "disposition": "Static false positive: f has type Fin n -> Int, so f v - f u is signed Int.sub inside sumFinInt with zero Nat truncation (verified in audit.md and calibrated on K_2 in Sanity.lean)."
+    },
+    {
+      "decl": "CubicGonalityGap45.LinEquiv",
+      "trap": "nat_sub",
+      "operand_key": "- laplacian",
+      "category": "intended_convention",
+      "disposition": "Static false positive: D and laplacian G f both have type Fin n -> Int, so D v - laplacian G f v is signed Int.sub allowing negative intermediate entries with zero Nat truncation (verified in audit.md)."
+    },
+    {
+      "decl": "CubicGonalityGap45.harmonic_char_invariant",
+      "trap": "nat_sub",
+      "operand_key": "- evalChar",
+      "category": "intended_convention",
+      "disposition": "Static false positive: evalChar h D has type Int (an integer sum of D v * h v over Fin n), so evalChar h D - evalChar h D' is signed Int.sub with zero Nat truncation."
+    },
+    {
+      "decl": "CubicGonalityGap45.ChainCharSpec",
+      "trap": "nat_sub",
+      "operand_key": "- c0",
+      "category": "intended_convention",
+      "disposition": "Static false positive: s and c0 have type Int, so 2 * s - c0 (hHv_q) is signed Int.sub with zero Nat truncation; Definition 13(2) states H_v(q) = 2s - c0 over the integers."
+    },
+    {
+      "decl": "CubicGonalityGap45.ChainCharSpec",
+      "trap": "nat_mod",
+      "operand_key": "% s",
+      "category": "intended_convention",
+      "disposition": "Static false positive: c0 * m and s have type Int with s > 0 (hs), so (c0 * m) % s is Int.emod with values in [0, s); Definition 13(3) compares these residues for -3 <= m <= 3."
+    },
+    {
+      "decl": "CubicGonalityGap45.ChainCharSpec",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operand is the Int literal -2 in (Lg)(p) = -2 * N inside hCoreLap, where N : Int; no Nat subtraction occurs."
+    },
+    {
+      "decl": "CubicGonalityGap45.chainC",
+      "trap": "nat_sub",
+      "operand_key": "- C.base",
+      "category": "intended_convention",
+      "disposition": "v - C.base is Nat subtraction evaluated only in the else branch of v < C.base, so v >= C.base and no truncation occurs."
+    },
+    {
+      "decl": "CubicGonalityGap45.chainC",
+      "trap": "nat_div",
+      "operand_key": "/ 4",
+      "category": "intended_convention",
+      "disposition": "(v - C.base) / 4 is the intended diamond index i of chain vertex v (vertices b + 4i, ..., b + 4i + 3 form diamond i, Definition 9)."
+    },
+    {
+      "decl": "CubicGonalityGap45.chainC",
+      "trap": "nat_mod",
+      "operand_key": "% 4",
+      "category": "intended_convention",
+      "disposition": "(v - C.base) % 4 is the intended position of v inside its diamond (0 = a_i, 1 = x_i, 2 = y_i, 3 = b_i, Definition 9)."
+    },
+    {
+      "decl": "CubicGonalityGap45.foldDX",
+      "trap": "nat_sub",
+      "operand_key": "- i",
+      "category": "intended_convention",
+      "disposition": "k' + 1 - i is a guarded Nat subtraction, evaluated under the hypothesis hi : i < k' + 1, so no Nat truncation occurs; it indexes b_{k-1-i} through chB with b_{-1} = p."
+    },
+    {
+      "decl": "CubicGonalityGap45.foldDY",
+      "trap": "nat_sub",
+      "operand_key": "- j",
+      "category": "intended_convention",
+      "disposition": "k' + 1 - j is a guarded Nat subtraction, evaluated under the hypothesis hj : j <= k' + 1, so no Nat truncation occurs; it indexes a_{k-j} through chA with a_k = q."
+    },
+    {
+      "decl": "CubicGonalityGap45.bitOnP_allMask",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "2^n >= 1 for every n : Nat (and hi : i < n implies n >= 1), so 2^n - 1 is the exact n-bit all-ones mask with zero underflow.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "2^n >= 1 for every n : Nat (and hi : i < n implies n >= 1), so 2^n - 1 is the exact n-bit all-ones mask with zero underflow."
+    },
+    {
+      "decl": "CubicGonalityGap45.burnLoop4_sound",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "2^n >= 1 for every n : Nat, so 2^n - 1 is the exact n-bit all-ones vertex mask with zero underflow.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "2^n >= 1 for every n : Nat, so 2^n - 1 is the exact n-bit all-ones vertex mask with zero underflow."
+    },
+    {
+      "decl": "CubicGonalityGap45.cancel_s_eq",
+      "trap": "real_div",
+      "operand_key": "s",
+      "guarded_obligation": "Integer division (h - c0 * m) / s on Int guarded by hs : 0 < s and exact divisibility hmod : (h - c0 * m) % s = 0.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Integer division (h - c0 * m) / s on Int guarded by hs : 0 < s and exact divisibility hmod : (h - c0 * m) % s = 0."
+    },
+    {
+      "decl": "CubicGonalityGap45.chB_val",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "The branch C.base + 4 * (j - 1) + 3 executes only when j != 0 (i.e., j >= 1), so j - 1 never underflows.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The branch C.base + 4 * (j - 1) + 3 executes only when j != 0 (i.e., j >= 1), so j - 1 never underflows."
+    },
+    {
+      "decl": "CubicGonalityGap45.chain_move_S1",
+      "trap": "nat_sub",
+      "operand_key": "- i",
+      "guarded_obligation": "Guarded by hi : i < k' + 1, so k' + 1 - i >= 1 with zero Nat underflow.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Guarded by hi : i < k' + 1, so k' + 1 - i >= 1 with zero Nat underflow."
+    },
+    {
+      "decl": "CubicGonalityGap45.chain_move_S2",
+      "trap": "nat_sub",
+      "operand_key": "- i",
+      "guarded_obligation": "Guarded by hi : i < k' + 1, so k' + 1 - i >= 1 (and k' - i >= 0) with zero Nat underflow.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Guarded by hi : i < k' + 1, so k' + 1 - i >= 1 (and k' - i >= 0) with zero Nat underflow."
+    },
+    {
+      "decl": "CubicGonalityGap45.chain_move_S3",
+      "trap": "nat_sub",
+      "operand_key": "- i",
+      "guarded_obligation": "Guarded by hi : i < k' + 1 (and hij : i < k' - i), so k' - i >= 0 with zero Nat underflow.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Guarded by hi : i < k' + 1 (and hij : i < k' - i), so k' - i >= 0 with zero Nat underflow."
+    },
+    {
+      "decl": "CubicGonalityGap45.chain_move_S3_any",
+      "trap": "nat_sub",
+      "operand_key": "- i",
+      "guarded_obligation": "Guarded by hi : i < k' + 1 (i <= k'), so k' - i >= 0 with zero Nat underflow.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Guarded by hi : i < k' + 1 (i <= k'), so k' - i >= 0 with zero Nat underflow."
+    },
+    {
+      "decl": "CubicGonalityGap45.dharNoPosRank_sound",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "2^n >= 1 for every n : Nat (and hq : q < n implies n >= 1), so 2^n - 1 is the exact n-bit all-ones mask.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "2^n >= 1 for every n : Nat (and hq : q < n implies n >= 1), so 2^n - 1 is the exact n-bit all-ones mask."
+    },
+    {
+      "decl": "CubicGonalityGap45.dharReachQ_sound",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "2^n >= 1 for every n : Nat (and hq : q < n implies n >= 1), so 2^n - 1 is the exact n-bit all-ones mask.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "2^n >= 1 for every n : Nat (and hq : q < n implies n >= 1), so 2^n - 1 is the exact n-bit all-ones mask."
+    },
+    {
+      "decl": "CubicGonalityGap45.gRep_xy_diff",
+      "trap": "nat_sub",
+      "operand_key": "- j1",
+      "guarded_obligation": "Guarded by hlt : j1 < j2, so j2 - j1 >= 1 on Nat with zero underflow.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Guarded by hlt : j1 < j2, so j2 - j1 >= 1 on Nat with zero underflow."
+    },
+    {
+      "decl": "CubicGonalityGap45.killAnyRoot_sound",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "2^n >= 1 for every n : Nat, so 2^n - 1 is the exact n-bit all-ones vertex mask with zero underflow.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "2^n >= 1 for every n : Nat, so 2^n - 1 is the exact n-bit all-ones vertex mask with zero underflow."
+    },
+    {
+      "decl": "CubicGonalityGap45.laplacian_chain_vertex",
+      "trap": "nat_sub",
+      "operand_key": "- C.base",
+      "guarded_obligation": "Guarded explicitly by hv : C.base <= v.val, so v.val - C.base never underflows on Nat.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Guarded explicitly by hv : C.base <= v.val, so v.val - C.base never underflows on Nat."
+    },
+    {
+      "decl": "CubicGonalityGap45.laplacian_chain_vertex",
+      "trap": "nat_mod",
+      "operand_key": "% 4",
+      "guarded_obligation": "Residue class (v.val - C.base) % 4 modulo the positive literal 4 (identifying the four vertices of each diamond).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Residue class (v.val - C.base) % 4 modulo the positive literal 4 (identifying the four vertices of each diamond)."
+    }
+  ],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "C1",
+      "tex_label": "thm:witness-W",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 1: W_0 on 12 vertices is simple, connected, 3-regular with gon(W_0) = 4 and mfgon(W_0) = 5",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.claim1_witness_W_impl",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions in CubicGonalityGap45.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C2",
+      "tex_label": "thm:family-W",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 2: For all t >= 0, W_t on 12 + 4t vertices is simple, connected, 3-regular with gon = 4, mfgon = 5",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.claim2_family_W_impl",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions in CubicGonalityGap45.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C3",
+      "tex_label": "thm:family-X",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 3: For all t >= 0, X_t on 14 + 4t vertices is simple, connected, 3-regular with gon = 4, mfgon = 5",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.claim3_family_X_impl",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions in CubicGonalityGap45.Defs only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C4",
+      "tex_label": "thm:no-gap-below-12",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 4: Every simple connected 3-regular graph on n < 12 vertices has gon(G) = mfgon(G) <= 4",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.claim4_no_gap_below_12_impl",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions; scoped to simple graphs on n < 12 vertices.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C5",
+      "tex_label": "thm:order-char-4-5",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 5: Simple connected 3-regular graph on n vertices with (gon, mfgon) = (4, 5) exists if and only if n is even and n >= 12",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.claim5_order_char_4_5_impl",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions; scoped to simple graphs.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C6",
+      "tex_label": "cor:order-char-any-gap",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 6: Simple connected 3-regular graph on n vertices with gon(G) < mfgon(G) exists if and only if n is even and n >= 12",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.claim6_order_char_any_gap_impl",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions; scoped to simple graphs.",
+      "artifact_ids": []
+    },
+    {
+      "id": "L1",
+      "tex_label": "lem:dhar",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 10: if D(q) = 0 and every nonempty S in V \\ {q} has v in S with D(v) < out_S(v), then D does not have positive rank",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.not_posRank_of_qReduced",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions; any finite simple graph G, vertex q, and integer divisor D (not assumed effective) with D(q) = 0 such that every nonempty S in V \\ {q} contains v with D(v) < out_S(v). The readings q-reduced and rank(D) = 0 are guaranteed only when D is effective off q, as in every finite search of the paper; otherwise rank(D) can be -1 (on the edge qv, D(q) = 0 and D(v) = -1).",
+      "artifact_ids": []
+    },
+    {
+      "id": "L2",
+      "tex_label": "lem:fold",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 11: on any core with distinct ports p, q and k >= 1 diamonds, D_Y(0) ~ D_X(i) for all i < k and D_Y(0) ~ D_Y(j) for all j <= k",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.chain_fold_all_equiv",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions; any core graph on b vertices with distinct ports p, q and k >= 1 attached diamonds.",
+      "artifact_ids": []
+    },
+    {
+      "id": "L3",
+      "tex_label": "lem:char",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 12: if h is harmonic modulo M and D ~ D', then M divides h(D) - h(D')",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.harmonic_char_invariant",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions; any finite simple graph, integer M, and integer function h harmonic modulo M.",
+      "artifact_ids": []
+    },
+    {
+      "id": "L4",
+      "tex_label": "prop:gon-lower",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Prop. 14: on a core with chain character data and k >= 3 diamonds, every effective positive-rank divisor has degree >= 4",
+      "tier": "lean_kernel",
+      "lean_decl": "CubicGonalityGap45.spec_gon_ge_4",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-core Lean 4 kernel + Box 1 definitions; chain character data (Definition 13, ChainCharSpec) on the core and k >= 3 diamonds.",
+      "artifact_ids": []
+    }
+  ],
+  "definitions_section_ref": "Section 2"
+}

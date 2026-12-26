@@ -1,0 +1,2055 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "W0_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W0_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W0_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W0_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_simple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_cubic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_handshake",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w_family_order",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "x_family_order",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "twins_x",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_witness_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W0_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W0_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W0_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_gon_ge_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_mfgon_ge_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_unique_class4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rank_inputs_distinct_count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W0_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W6_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W7_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W8_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X6_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X7_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X8_fold_size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W0_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W1_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W2_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W3_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W4_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "W5_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X0_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X1_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X2_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X3_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X4_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "X5_fold_dhar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w0_mf_support",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "x_mf_support",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "specW_axioms",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "specX_axioms",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "core_potential_scale_W",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "core_potential_scale_X",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gcd_W",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gcd_X",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "three_step_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "characters_harmonic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "parity_lift_families",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "char_replay_common_range",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "x0_seed_hv_harmonic_mod_c0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "x0_seed_twin_harmonic_mod_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "paired_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "step4b_valid_form",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "step4b_w_shape",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nb1_W",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nb1_X",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nb0_X_sets",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nb0_X_twin",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_no_gap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "named_K33",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "named_K4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "named_cube",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "named_petersen",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "named_prism",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "multi_simple_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "multi_no_gap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "l5_facts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "moebius_values",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "jacobian_closed_forms",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "census_rows": "4 & 1 & 1 & 1 & 0 & 0 \\\\\n6 & 2 & 2 & 2 & 0 & 0 \\\\\n8 & 33 & 5 & 1 & 4 & 0 \\\\\n10 & 483 & 19 & 2 & 17 & 0 \\\\",
+    "census_total": "Total & 519 & 27 & 6 & 21 & 0 \\\\",
+    "chain_rows": "$W_{0}$ & 12 & 18 & 6 & 4{,}720 \\\\\n$W_{1}$ & 16 & 24 & 8 & 54{,}016 \\\\\n$W_{2}$ & 20 & 30 & 10 & 562{,}176 \\\\\n$W_{3}$ & 24 & 36 & 12 & 5{,}537{,}792 \\\\\n\\midrule\n$X_{0}$ & 14 & 21 & 8 & 22{,}383 \\\\\n$X_{1}$ & 18 & 27 & 10 & 314{,}424 \\\\\n$X_{2}$ & 22 & 33 & 12 & 3{,}598{,}272 \\\\\n$X_{3}$ & 26 & 39 & 14 & 37{,}449{,}216 \\\\"
+  },
+  "values": {
+    "NW4": {
+      "auxiliary": false,
+      "key": "NW4",
+      "note": "N_W(4)",
+      "ratio": null,
+      "raw": "2704",
+      "tex": "2704",
+      "word": "two thousand seven hundred four"
+    },
+    "NX4": {
+      "auxiliary": false,
+      "key": "NX4",
+      "note": "N_X(4)",
+      "ratio": null,
+      "raw": "10007",
+      "tex": "10{,}007",
+      "word": "ten thousand seven"
+    },
+    "bound3W": {
+      "auxiliary": false,
+      "key": "bound3W",
+      "note": "8s + (2c_0 + 2s), W",
+      "ratio": null,
+      "raw": "2614",
+      "tex": "2614",
+      "word": "two thousand six hundred fourteen"
+    },
+    "bound3X": {
+      "auxiliary": false,
+      "key": "bound3X",
+      "note": "8s + (2c_0 + 2s), X",
+      "ratio": null,
+      "raw": "9674",
+      "tex": "9674",
+      "word": "nine thousand six hundred seventy-four"
+    },
+    "c0W": {
+      "auxiliary": false,
+      "key": "c0W",
+      "note": "Offset c_0 of specW",
+      "ratio": null,
+      "raw": "672",
+      "tex": "672",
+      "word": "six hundred seventy-two"
+    },
+    "c0W_mod_s": {
+      "auxiliary": false,
+      "key": "c0W_mod_s",
+      "note": "c_0 mod s for W",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "c0X": {
+      "auxiliary": false,
+      "key": "c0X",
+      "note": "Offset c_0 of specX",
+      "ratio": null,
+      "raw": "2487",
+      "tex": "2487",
+      "word": "two thousand four hundred eighty-seven"
+    },
+    "c0X_mod_s": {
+      "auxiliary": false,
+      "key": "c0X_mod_s",
+      "note": "c_0 mod s for X",
+      "ratio": null,
+      "raw": "137",
+      "tex": "137",
+      "word": "one hundred thirty-seven"
+    },
+    "census_classes": {
+      "auxiliary": false,
+      "key": "census_classes",
+      "note": "Connected simple cubic graphs with n < 12",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "census_g3": {
+      "auxiliary": true,
+      "key": "census_g3",
+      "note": "Graphs with (gon, mfgon) = (3, 3)",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "census_g4": {
+      "auxiliary": true,
+      "key": "census_g4",
+      "note": "Graphs with (gon, mfgon) = (4, 4)",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "census_gaps": {
+      "auxiliary": true,
+      "key": "census_gaps",
+      "note": "Gaps among them",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "census_leaves": {
+      "auxiliary": true,
+      "key": "census_leaves",
+      "note": "Total BFS leaves, n < 12",
+      "ratio": null,
+      "raw": "519",
+      "tex": "519",
+      "word": "five hundred nineteen"
+    },
+    "char_replay_k": {
+      "auxiliary": false,
+      "key": "char_replay_k",
+      "note": "Characters replayed for k = 1..9 in both families",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "classes_n10": {
+      "auxiliary": false,
+      "key": "classes_n10",
+      "note": "Iso classes for n = 10",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "classes_n4": {
+      "auxiliary": false,
+      "key": "classes_n4",
+      "note": "Iso classes for n = 4",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "classes_n6": {
+      "auxiliary": false,
+      "key": "classes_n6",
+      "note": "Iso classes for n = 6",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "classes_n8": {
+      "auxiliary": false,
+      "key": "classes_n8",
+      "note": "Iso classes for n = 8",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "core_w_edges": {
+      "auxiliary": false,
+      "key": "core_w_edges",
+      "note": "Edges of core H_W",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "core_w_order": {
+      "auxiliary": false,
+      "key": "core_w_order",
+      "note": "Order b of core H_W",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "core_x_edges": {
+      "auxiliary": false,
+      "key": "core_x_edges",
+      "note": "Edges of core H_X",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "core_x_order": {
+      "auxiliary": false,
+      "key": "core_x_order",
+      "note": "Order b of core H_X",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "exhaustive_divisors": {
+      "auxiliary": false,
+      "key": "exhaustive_divisors",
+      "note": "Rank tests in the two lower-bound searches",
+      "ratio": null,
+      "raw": "208792",
+      "tex": "208{,}792",
+      "word": "two hundred eight thousand seven hundred ninety-two"
+    },
+    "exhaustive_graphs": {
+      "auxiliary": false,
+      "key": "exhaustive_graphs",
+      "note": "Graphs W_0..W_5 and X_0..X_5 checked exhaustively",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "exhaustive_max_order": {
+      "auxiliary": false,
+      "key": "exhaustive_max_order",
+      "note": "Largest order among exhaustively replayed graphs",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "fig_t_max": {
+      "auxiliary": false,
+      "key": "fig_t_max",
+      "note": "Largest t plotted in Figure 2B",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "fold_moves_total": {
+      "auxiliary": false,
+      "key": "fold_moves_total",
+      "note": "Explicit subset firings replayed for t = 0..8",
+      "ratio": null,
+      "raw": "297",
+      "tex": "297",
+      "word": "two hundred ninety-seven"
+    },
+    "fold_replay_t": {
+      "auxiliary": false,
+      "key": "fold_replay_t",
+      "note": "Largest t with every fold move replayed (t = 0..8)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "fourSW": {
+      "auxiliary": false,
+      "key": "fourSW",
+      "note": "Slope 4s of N_W(k)",
+      "ratio": null,
+      "raw": "508",
+      "tex": "508",
+      "word": "five hundred eight"
+    },
+    "fourSX": {
+      "auxiliary": false,
+      "key": "fourSX",
+      "note": "Slope 4s of N_X(k)",
+      "ratio": null,
+      "raw": "1880",
+      "tex": "1880",
+      "word": "one thousand eight hundred eighty"
+    },
+    "gon_K33": {
+      "auxiliary": false,
+      "key": "gon_K33",
+      "note": "gon = mfgon of K33",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "gon_K4": {
+      "auxiliary": false,
+      "key": "gon_K4",
+      "note": "gon = mfgon of K4",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "gon_cube": {
+      "auxiliary": false,
+      "key": "gon_cube",
+      "note": "gon = mfgon of cube",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "gon_petersen": {
+      "auxiliary": false,
+      "key": "gon_petersen",
+      "note": "gon = mfgon of petersen",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "gon_prism": {
+      "auxiliary": false,
+      "key": "gon_prism",
+      "note": "gon = mfgon of prism",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "hvW0": {
+      "auxiliary": false,
+      "key": "hvW0",
+      "note": "-H_v^(W)(0)",
+      "ratio": null,
+      "raw": "418",
+      "tex": "418",
+      "word": "four hundred eighteen"
+    },
+    "hvW1": {
+      "auxiliary": false,
+      "key": "hvW1",
+      "note": "-H_v^(W)(1)",
+      "ratio": null,
+      "raw": "184",
+      "tex": "184",
+      "word": "one hundred eighty-four"
+    },
+    "hvW2": {
+      "auxiliary": true,
+      "key": "hvW2",
+      "note": "-H_v^(W)(2)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "hvW3": {
+      "auxiliary": false,
+      "key": "hvW3",
+      "note": "-H_v^(W)(3)",
+      "ratio": null,
+      "raw": "286",
+      "tex": "286",
+      "word": "two hundred eighty-six"
+    },
+    "hvW4": {
+      "auxiliary": false,
+      "key": "hvW4",
+      "note": "-H_v^(W)(4)",
+      "ratio": null,
+      "raw": "146",
+      "tex": "146",
+      "word": "one hundred forty-six"
+    },
+    "hvW5": {
+      "auxiliary": false,
+      "key": "hvW5",
+      "note": "-H_v^(W)(5)",
+      "ratio": null,
+      "raw": "296",
+      "tex": "296",
+      "word": "two hundred ninety-six"
+    },
+    "hvW6": {
+      "auxiliary": false,
+      "key": "hvW6",
+      "note": "-H_v^(W)(6)",
+      "ratio": null,
+      "raw": "144",
+      "tex": "144",
+      "word": "one hundred forty-four"
+    },
+    "hvW7": {
+      "auxiliary": false,
+      "key": "hvW7",
+      "note": "-H_v^(W)(7)",
+      "ratio": null,
+      "raw": "110",
+      "tex": "110",
+      "word": "one hundred ten"
+    },
+    "hvX0": {
+      "auxiliary": false,
+      "key": "hvX0",
+      "note": "-H_v^(X)(0)",
+      "ratio": null,
+      "raw": "1096",
+      "tex": "1096",
+      "word": "one thousand ninety-six"
+    },
+    "hvX1": {
+      "auxiliary": false,
+      "key": "hvX1",
+      "note": "-H_v^(X)(1)",
+      "ratio": null,
+      "raw": "544",
+      "tex": "544",
+      "word": "five hundred forty-four"
+    },
+    "hvX10": {
+      "auxiliary": false,
+      "key": "hvX10",
+      "note": "-H_v^(X)(10)",
+      "ratio": null,
+      "raw": "540",
+      "tex": "540",
+      "word": "five hundred forty"
+    },
+    "hvX11": {
+      "auxiliary": false,
+      "key": "hvX11",
+      "note": "-H_v^(X)(11)",
+      "ratio": null,
+      "raw": "683",
+      "tex": "683",
+      "word": "six hundred eighty-three"
+    },
+    "hvX12": {
+      "auxiliary": false,
+      "key": "hvX12",
+      "note": "-H_v^(X)(12)",
+      "ratio": null,
+      "raw": "531",
+      "tex": "531",
+      "word": "five hundred thirty-one"
+    },
+    "hvX13": {
+      "auxiliary": false,
+      "key": "hvX13",
+      "note": "-H_v^(X)(13)",
+      "ratio": null,
+      "raw": "1547",
+      "tex": "1547",
+      "word": "one thousand five hundred forty-seven"
+    },
+    "hvX2": {
+      "auxiliary": true,
+      "key": "hvX2",
+      "note": "-H_v^(X)(2)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "hvX3": {
+      "auxiliary": false,
+      "key": "hvX3",
+      "note": "-H_v^(X)(3)",
+      "ratio": null,
+      "raw": "538",
+      "tex": "538",
+      "word": "five hundred thirty-eight"
+    },
+    "hvX4": {
+      "auxiliary": false,
+      "key": "hvX4",
+      "note": "-H_v^(X)(4)",
+      "ratio": null,
+      "raw": "538",
+      "tex": "538",
+      "word": "five hundred thirty-eight"
+    },
+    "hvX5": {
+      "auxiliary": false,
+      "key": "hvX5",
+      "note": "-H_v^(X)(5)",
+      "ratio": null,
+      "raw": "535",
+      "tex": "535",
+      "word": "five hundred thirty-five"
+    },
+    "hvX6": {
+      "auxiliary": false,
+      "key": "hvX6",
+      "note": "-H_v^(X)(6)",
+      "ratio": null,
+      "raw": "1058",
+      "tex": "1058",
+      "word": "one thousand fifty-eight"
+    },
+    "hvX7": {
+      "auxiliary": false,
+      "key": "hvX7",
+      "note": "-H_v^(X)(7)",
+      "ratio": null,
+      "raw": "409",
+      "tex": "409",
+      "word": "four hundred nine"
+    },
+    "hvX8": {
+      "auxiliary": false,
+      "key": "hvX8",
+      "note": "-H_v^(X)(8)",
+      "ratio": null,
+      "raw": "537",
+      "tex": "537",
+      "word": "five hundred thirty-seven"
+    },
+    "hvX9": {
+      "auxiliary": false,
+      "key": "hvX9",
+      "note": "-H_v^(X)(9)",
+      "ratio": null,
+      "raw": "537",
+      "tex": "537",
+      "word": "five hundred thirty-seven"
+    },
+    "jac_replay_t": {
+      "auxiliary": false,
+      "key": "jac_replay_t",
+      "note": "Closed forms checked for t = 0..8",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "jac_w0": {
+      "auxiliary": true,
+      "key": "jac_w0",
+      "note": "|Jac(W_0)| = number of spanning trees",
+      "ratio": null,
+      "raw": "4720",
+      "tex": "4720",
+      "word": "four thousand seven hundred twenty"
+    },
+    "l5_edges": {
+      "auxiliary": false,
+      "key": "l5_edges",
+      "note": "Edges of L_5 (with multiplicity)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "l5_genus": {
+      "auxiliary": false,
+      "key": "l5_genus",
+      "note": "Genus |E| - |V| + 1 of L_5",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "l5_gon": {
+      "auxiliary": false,
+      "key": "l5_gon",
+      "note": "gon(L_5) = mfgon(L_5)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "l5_members": {
+      "auxiliary": false,
+      "key": "l5_members",
+      "note": "Effective members of the class of (1) + 3(2) on L_5",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "l5_order": {
+      "auxiliary": false,
+      "key": "l5_order",
+      "note": "Vertices of L_5",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "lapW_p": {
+      "auxiliary": false,
+      "key": "lapW_p",
+      "note": "(L_H H_v)(p) = 2s on H_W",
+      "ratio": null,
+      "raw": "254",
+      "tex": "254",
+      "word": "two hundred fifty-four"
+    },
+    "lapX_p": {
+      "auxiliary": false,
+      "key": "lapX_p",
+      "note": "(L_H H_v)(p) = 2s on H_X",
+      "ratio": null,
+      "raw": "940",
+      "tex": "940",
+      "word": "nine hundred forty"
+    },
+    "lb_eff3_total": {
+      "auxiliary": false,
+      "key": "lb_eff3_total",
+      "note": "Effective degree-3 divisors tested (gon >= 4 search)",
+      "ratio": null,
+      "raw": "34464",
+      "tex": "34{,}464",
+      "word": "thirty-four thousand four hundred sixty-four"
+    },
+    "lb_mf4_total": {
+      "auxiliary": false,
+      "key": "lb_mf4_total",
+      "note": "0/1 degree-4 divisors tested (mfgon >= 5 search)",
+      "ratio": null,
+      "raw": "174328",
+      "tex": "174{,}328",
+      "word": "one hundred seventy-four thousand three hundred twenty-eight"
+    },
+    "lean_abstract": {
+      "auxiliary": true,
+      "key": "lean_abstract",
+      "note": "Abstract claims proved in Lean",
+      "ratio": "6 of 6",
+      "raw": "6/6",
+      "tex": "6 of 6",
+      "word": null
+    },
+    "lean_main": {
+      "auxiliary": false,
+      "key": "lean_main",
+      "note": "Main results proved in Lean",
+      "ratio": "6 of 6",
+      "raw": "6/6",
+      "tex": "6 of 6",
+      "word": null
+    },
+    "leaves_n10": {
+      "auxiliary": false,
+      "key": "leaves_n10",
+      "note": "BFS leaves for n = 10",
+      "ratio": null,
+      "raw": "483",
+      "tex": "483",
+      "word": "four hundred eighty-three"
+    },
+    "leaves_n4": {
+      "auxiliary": false,
+      "key": "leaves_n4",
+      "note": "BFS leaves for n = 4",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "leaves_n6": {
+      "auxiliary": false,
+      "key": "leaves_n6",
+      "note": "BFS leaves for n = 6",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "leaves_n8": {
+      "auxiliary": false,
+      "key": "leaves_n8",
+      "note": "BFS leaves for n = 8",
+      "ratio": null,
+      "raw": "33",
+      "tex": "33",
+      "word": "thirty-three"
+    },
+    "main_count": {
+      "auxiliary": false,
+      "key": "main_count",
+      "note": "Number of main results",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "moebius_max_n": {
+      "auxiliary": false,
+      "key": "moebius_max_n",
+      "note": "Largest Moebius ladder order",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "multi_classes": {
+      "auxiliary": false,
+      "key": "multi_classes",
+      "note": "Connected loopless cubic multigraphs with n <= 10",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "multi_classes_n10": {
+      "auxiliary": false,
+      "key": "multi_classes_n10",
+      "note": "Connected loopless cubic multigraphs, n = 10",
+      "ratio": null,
+      "raw": "91",
+      "tex": "91",
+      "word": "ninety-one"
+    },
+    "multi_classes_n2": {
+      "auxiliary": false,
+      "key": "multi_classes_n2",
+      "note": "Connected loopless cubic multigraphs, n = 2",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "multi_classes_n4": {
+      "auxiliary": false,
+      "key": "multi_classes_n4",
+      "note": "Connected loopless cubic multigraphs, n = 4",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "multi_classes_n6": {
+      "auxiliary": false,
+      "key": "multi_classes_n6",
+      "note": "Connected loopless cubic multigraphs, n = 6",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "multi_classes_n8": {
+      "auxiliary": false,
+      "key": "multi_classes_n8",
+      "note": "Connected loopless cubic multigraphs, n = 8",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "multi_max_gon": {
+      "auxiliary": false,
+      "key": "multi_max_gon",
+      "note": "Largest gonality among them",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "multi_nonsimple": {
+      "auxiliary": false,
+      "key": "multi_nonsimple",
+      "note": "Non-simple ones among them",
+      "ratio": null,
+      "raw": "93",
+      "tex": "93",
+      "word": "ninety-three"
+    },
+    "port_x_q": {
+      "auxiliary": false,
+      "key": "port_x_q",
+      "note": "Port q of H_X (degree-2 vertex)",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "rank_inputs_distinct": {
+      "auxiliary": false,
+      "key": "rank_inputs_distinct",
+      "note": "Distinct graph/divisor inputs across the three loops",
+      "ratio": null,
+      "raw": "218770",
+      "tex": "218{,}770",
+      "word": "two hundred eighteen thousand seven hundred seventy"
+    },
+    "rank_tests_total": {
+      "auxiliary": false,
+      "key": "rank_tests_total",
+      "note": "Rank tests in all three loops",
+      "ratio": null,
+      "raw": "243256",
+      "tex": "243{,}256",
+      "word": "two hundred forty-three thousand two hundred fifty-six"
+    },
+    "s4b_hits_W": {
+      "auxiliary": false,
+      "key": "s4b_hits_W",
+      "note": "Step 4(b) congruence hits, W",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "s4b_hits_X": {
+      "auxiliary": false,
+      "key": "s4b_hits_X",
+      "note": "Step 4(b) congruence hits, X",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "s4b_triples_W": {
+      "auxiliary": false,
+      "key": "s4b_triples_W",
+      "note": "Unordered triples with repetition in T_0, W",
+      "ratio": null,
+      "raw": "220",
+      "tex": "220",
+      "word": "two hundred twenty"
+    },
+    "s4b_triples_X": {
+      "auxiliary": false,
+      "key": "s4b_triples_X",
+      "note": "Unordered triples with repetition in T_0, X",
+      "ratio": null,
+      "raw": "816",
+      "tex": "816",
+      "word": "eight hundred sixteen"
+    },
+    "s4b_valid_W": {
+      "auxiliary": false,
+      "key": "s4b_valid_W",
+      "note": "Step 4(b) survivors, W",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "s4b_valid_X": {
+      "auxiliary": false,
+      "key": "s4b_valid_X",
+      "note": "Step 4(b) survivors, X",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "s5_nb0_W": {
+      "auxiliary": false,
+      "key": "s5_nb0_W",
+      "note": "Step 5 core 4-sets, W",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "s5_nb0_X": {
+      "auxiliary": false,
+      "key": "s5_nb0_X",
+      "note": "Step 5 core 4-sets, X",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "s5_nb1_W": {
+      "auxiliary": false,
+      "key": "s5_nb1_W",
+      "note": "Step 5 boundary pairs, W",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "s5_nb1_X": {
+      "auxiliary": false,
+      "key": "s5_nb1_X",
+      "note": "Step 5 boundary pairs, X",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "sW": {
+      "auxiliary": false,
+      "key": "sW",
+      "note": "Scale s of specW",
+      "ratio": null,
+      "raw": "127",
+      "tex": "127",
+      "word": "one hundred twenty-seven"
+    },
+    "sX": {
+      "auxiliary": false,
+      "key": "sX",
+      "note": "Scale s of specX",
+      "ratio": null,
+      "raw": "470",
+      "tex": "470",
+      "word": "four hundred seventy"
+    },
+    "t0_tags_W": {
+      "auxiliary": true,
+      "key": "t0_tags_W",
+      "note": "|T_0| tags b + 2, W",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "t0_tags_X": {
+      "auxiliary": true,
+      "key": "t0_tags_X",
+      "note": "|T_0| tags b + 2, X",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "uniq_overlap": {
+      "auxiliary": false,
+      "key": "uniq_overlap",
+      "note": "Uniqueness inputs that are 0/1, repeated from the mf4 loop",
+      "ratio": null,
+      "raw": "24486",
+      "tex": "24{,}486",
+      "word": "twenty-four thousand four hundred eighty-six"
+    },
+    "uniq_tests": {
+      "auxiliary": false,
+      "key": "uniq_tests",
+      "note": "Effective degree-4 divisors with a chip on 0 (uniqueness)",
+      "ratio": null,
+      "raw": "34464",
+      "tex": "34{,}464",
+      "word": "thirty-four thousand four hundred sixty-four"
+    },
+    "w0_edges": {
+      "auxiliary": false,
+      "key": "w0_edges",
+      "note": "Edges of W_0",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "w0_eff3": {
+      "auxiliary": false,
+      "key": "w0_eff3",
+      "note": "Effective degree-3 divisors on W_0 (all multisets)",
+      "ratio": null,
+      "raw": "364",
+      "tex": "364",
+      "word": "three hundred sixty-four"
+    },
+    "w0_fold_size": {
+      "auxiliary": false,
+      "key": "w0_fold_size",
+      "note": "Listed fold-class members on W_0",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "w0_mf4": {
+      "auxiliary": false,
+      "key": "w0_mf4",
+      "note": "0/1 degree-4 divisors on W_0",
+      "ratio": null,
+      "raw": "495",
+      "tex": "495",
+      "word": "four hundred ninety-five"
+    },
+    "w0_mf5_tot": {
+      "auxiliary": false,
+      "key": "w0_mf5_tot",
+      "note": "All 0/1 degree-5 divisors on W_0",
+      "ratio": null,
+      "raw": "792",
+      "tex": "792",
+      "word": "seven hundred ninety-two"
+    },
+    "w0_mf5_win": {
+      "auxiliary": false,
+      "key": "w0_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on W_0 (Figure 2B point)",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "w0_mf_last": {
+      "auxiliary": true,
+      "key": "w0_mf_last",
+      "note": "Largest vertex of W_0 mf5 witness",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "w0_order": {
+      "auxiliary": false,
+      "key": "w0_order",
+      "note": "Order of W_0 (= min order with a gap)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "w0_pos4_at0": {
+      "auxiliary": true,
+      "key": "w0_pos4_at0",
+      "note": "Positive-rank effective degree-4 divisors on W_0 with D(0)>=1",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "w1_mf5_tot": {
+      "auxiliary": false,
+      "key": "w1_mf5_tot",
+      "note": "All 0/1 degree-5 divisors on W_1",
+      "ratio": null,
+      "raw": "4368",
+      "tex": "4368",
+      "word": "four thousand three hundred sixty-eight"
+    },
+    "w1_mf5_win": {
+      "auxiliary": false,
+      "key": "w1_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on W_1 (Figure 2B point)",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "w2_mf5_tot": {
+      "auxiliary": false,
+      "key": "w2_mf5_tot",
+      "note": "All 0/1 degree-5 divisors on W_2",
+      "ratio": null,
+      "raw": "15504",
+      "tex": "15{,}504",
+      "word": "fifteen thousand five hundred four"
+    },
+    "w2_mf5_win": {
+      "auxiliary": false,
+      "key": "w2_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on W_2 (Figure 2B point)",
+      "ratio": null,
+      "raw": "101",
+      "tex": "101",
+      "word": "one hundred one"
+    },
+    "w3_mf5_tot": {
+      "auxiliary": false,
+      "key": "w3_mf5_tot",
+      "note": "All 0/1 degree-5 divisors on W_3",
+      "ratio": null,
+      "raw": "42504",
+      "tex": "42{,}504",
+      "word": "forty-two thousand five hundred four"
+    },
+    "w3_mf5_win": {
+      "auxiliary": false,
+      "key": "w3_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on W_3 (Figure 2B point)",
+      "ratio": null,
+      "raw": "147",
+      "tex": "147",
+      "word": "one hundred forty-seven"
+    },
+    "w4_mf5_win": {
+      "auxiliary": true,
+      "key": "w4_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on W_4 (Figure 2B point)",
+      "ratio": null,
+      "raw": "199",
+      "tex": "199",
+      "word": "one hundred ninety-nine"
+    },
+    "w5_mf5_win": {
+      "auxiliary": true,
+      "key": "w5_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on W_5 (Figure 2B point)",
+      "ratio": null,
+      "raw": "261",
+      "tex": "261",
+      "word": "two hundred sixty-one"
+    },
+    "w6_mf5_win": {
+      "auxiliary": true,
+      "key": "w6_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on W_6 (Figure 2B point)",
+      "ratio": null,
+      "raw": "329",
+      "tex": "329",
+      "word": "three hundred twenty-nine"
+    },
+    "w_last_order": {
+      "auxiliary": true,
+      "key": "w_last_order",
+      "note": "Order of the last W_t replayed exhaustively",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "w_t_max": {
+      "auxiliary": false,
+      "key": "w_t_max",
+      "note": "Largest t replayed exhaustively",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "winW_h": {
+      "auxiliary": false,
+      "key": "winW_h",
+      "note": "Width 2c_0 + 2s (W)",
+      "ratio": null,
+      "raw": "1598",
+      "tex": "1598",
+      "word": "one thousand five hundred ninety-eight"
+    },
+    "winW_t0": {
+      "auxiliary": false,
+      "key": "winW_t0",
+      "note": "Width c_0 + 2s on T_0 (W)",
+      "ratio": null,
+      "raw": "926",
+      "tex": "926",
+      "word": "nine hundred twenty-six"
+    },
+    "winX_h": {
+      "auxiliary": false,
+      "key": "winX_h",
+      "note": "Width 2c_0 + 2s (X)",
+      "ratio": null,
+      "raw": "5914",
+      "tex": "5914",
+      "word": "five thousand nine hundred fourteen"
+    },
+    "winX_t0": {
+      "auxiliary": false,
+      "key": "winX_t0",
+      "note": "Width c_0 + 2s on T_0 (X)",
+      "ratio": null,
+      "raw": "3427",
+      "tex": "3427",
+      "word": "three thousand four hundred twenty-seven"
+    },
+    "x0_edges": {
+      "auxiliary": false,
+      "key": "x0_edges",
+      "note": "Edges of X_0",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "x0_fold_size": {
+      "auxiliary": false,
+      "key": "x0_fold_size",
+      "note": "Listed fold-class members on X_0",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "x0_mf5_tot": {
+      "auxiliary": false,
+      "key": "x0_mf5_tot",
+      "note": "All 0/1 degree-5 divisors on X_0",
+      "ratio": null,
+      "raw": "2002",
+      "tex": "2002",
+      "word": "two thousand two"
+    },
+    "x0_mf5_win": {
+      "auxiliary": false,
+      "key": "x0_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on X_0 (Figure 2B point)",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "x0_order": {
+      "auxiliary": false,
+      "key": "x0_order",
+      "note": "Order of X_0",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "x1_mf5_tot": {
+      "auxiliary": false,
+      "key": "x1_mf5_tot",
+      "note": "All 0/1 degree-5 divisors on X_1",
+      "ratio": null,
+      "raw": "8568",
+      "tex": "8568",
+      "word": "eight thousand five hundred sixty-eight"
+    },
+    "x1_mf5_win": {
+      "auxiliary": false,
+      "key": "x1_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on X_1 (Figure 2B point)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "x2_mf5_tot": {
+      "auxiliary": false,
+      "key": "x2_mf5_tot",
+      "note": "All 0/1 degree-5 divisors on X_2",
+      "ratio": null,
+      "raw": "26334",
+      "tex": "26{,}334",
+      "word": "twenty-six thousand three hundred thirty-four"
+    },
+    "x2_mf5_win": {
+      "auxiliary": false,
+      "key": "x2_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on X_2 (Figure 2B point)",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "x3_mf5_tot": {
+      "auxiliary": false,
+      "key": "x3_mf5_tot",
+      "note": "All 0/1 degree-5 divisors on X_3",
+      "ratio": null,
+      "raw": "65780",
+      "tex": "65{,}780",
+      "word": "sixty-five thousand seven hundred eighty"
+    },
+    "x3_mf5_win": {
+      "auxiliary": false,
+      "key": "x3_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on X_3 (Figure 2B point)",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "x4_mf5_win": {
+      "auxiliary": true,
+      "key": "x4_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on X_4 (Figure 2B point)",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "x5_mf5_win": {
+      "auxiliary": true,
+      "key": "x5_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on X_5 (Figure 2B point)",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "x6_mf5_win": {
+      "auxiliary": true,
+      "key": "x6_mf5_win",
+      "note": "Positive-rank 0/1 degree-5 divisors on X_6 (Figure 2B point)",
+      "ratio": null,
+      "raw": "91",
+      "tex": "91",
+      "word": "ninety-one"
+    },
+    "x_last_order": {
+      "auxiliary": true,
+      "key": "x_last_order",
+      "note": "Order of the last X_t replayed exhaustively",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "x_mf_chain_vertex": {
+      "auxiliary": true,
+      "key": "x_mf_chain_vertex",
+      "note": "Chain vertex a_0 in the X_t mf5 witness for t >= 1",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    }
+  }
+}
